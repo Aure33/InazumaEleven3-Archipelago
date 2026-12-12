@@ -66,8 +66,11 @@ Premier regard sur les ROM : [research/etude_rom.md](research/etude_rom.md). Dé
   télécommande sur le domaine `FCRAM` (lecture, écriture, stylet, états, photos) ; **pas de traçage** sur ce cœur
   (remplacé par `watch`) ; **adresses stables** après redémarrage complet et en français ; code de carte en cours à
   FCRAM 0x72DF008 / 0x72DF3B8 (🟡) ; le connecteur Archipelago se branche (système `3DS`).
-  - **À faire ensuite** : #3 (étude de faisabilité, à présenter à l'utilisateur), puis #5–#8 (données de la ROM) et
-    #9–#11 (carte mémoire ; *Bomb Blast* et *Lightning Bolt* sont copiées).
+- 2026-12-12 : **#3 fait**, étude de faisabilité validée (D17–D21) : v1 = coffres, matchs, fins de chapitre, dons ;
+  fin de l'histoire ; un world pour les 3 versions (Ogre d'abord) ; les 3 cartouches ont le même module (C16) ;
+  356 coffres posés (C17).
+  - **À faire ensuite** : #5–#8 (dater les coffres, clés / tickets / cartes de région, graphe des cartes, ordre de
+    l'histoire), puis #9–#11 en jeu (*Bomb Blast* et *Lightning Bolt* sont copiées).
 
 ## Gestion de projet
 - Kanban : <https://github.com/users/Aure33/projects/5>.
