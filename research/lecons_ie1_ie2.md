@@ -341,6 +341,17 @@ documentée. Noms d'options **identiques** à IE1 / IE2 quand le sens est le mê
 
 ## 9. Ce qui change avec IE3
 
+> **Mise à jour du 2026-12-12 (D10–D13)** : le world vise finalement le **jeu 3DS européen** *Team Ogre Attacks!*
+> (`AXGP`, anglais / français / allemand), copié par l'utilisateur depuis sa cartouche. Les points ci-dessous sur les
+> ROM DS japonaises restent vrais, mais ces ROM ne sont plus qu'une **référence**. Nouveau pour ce projet :
+> - **Premier jeu 3DS** : processeur ARM11, autre mémoire, cœur *Encore* de BizHawk. La télécommande, `trace.lua`,
+>   `ram_diff.py` sont écrits pour le cœur DS (domaine « Main RAM », stylet `Touch X` / `Touch Y`) : à adapter (#18).
+> - Données dans une archive Level-5 `B123` (`archive_op.fa`), code dans `.code` et des modules `.cro` (C6) : les
+>   outils `ndspy` ne s'appliquent pas à la ROM 3DS.
+> - Les leçons §1–§8 (méthode, sécurité, DeathLink, logique fine, `.apie3`, PopTracker…) valent toutes.
+> - Plus de question de langue : les noms officiels anglais et français sont dans la ROM.
+
+
 - **Trois ROM japonaises** (C1) : Spark `BE8J`, Bomber `BEZJ`, The Ogre `BOEJ`. Il n'y a jamais eu de version
   européenne sur DS (l'Europe a eu IE3 sur 3DS : *Lightning Bolt*, *Bomb Blast*, *Team Ogre Attacks!*). Les
   textes sont en japonais (Shift-JIS, furigana `[漢字/かな]`).

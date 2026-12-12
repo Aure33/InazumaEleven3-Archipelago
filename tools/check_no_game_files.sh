@@ -5,7 +5,7 @@ set -euo pipefail
 cd "$(git rev-parse --show-toplevel)"
 
 patterns=(
-  '*.nds' '*.srl' '*.dsi' '*.zip' '*.7z'
+  '*.nds' '*.srl' '*.dsi' '*.3ds' '*.cci' '*.cia' '*.cxi' '*.fa' '*.cro' '*.zip' '*.7z'
   '*.sav' '*.dsv' '*.SaveRAM' '*.saveram' '*.bak'
   '*.State' '*.state' '*.ds[0-9]' '*.mln'
   '*.bin' '*.bdat'

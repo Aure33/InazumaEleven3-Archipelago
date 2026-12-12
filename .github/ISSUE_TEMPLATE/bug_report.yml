@@ -15,10 +15,10 @@ body:
     attributes:
       label: Game version
       options:
-        - Spark (BE8J)
-        - Bomber (BEZJ)
-        - The Ogre (BOEJ)
-        - Other (fan translation: say which)
+        - Team Ogre Attacks! - 3DS Europe (AXGP), English
+        - Team Ogre Attacks! - 3DS Europe (AXGP), French
+        - Team Ogre Attacks! - 3DS Europe (AXGP), German
+        - Other (say which)
     validations:
       required: true
   - type: input

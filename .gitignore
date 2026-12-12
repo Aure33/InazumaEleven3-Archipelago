@@ -1,6 +1,13 @@
 # --- Fichiers du jeu : JAMAIS dans Git ---
 # ROM DS (et variantes)
 *.nds
+# ROM 3DS et fichiers extraits
+*.3ds
+*.cci
+*.cia
+*.cxi
+*.fa
+*.cro
 *.srl
 *.dsi
 *.zip
