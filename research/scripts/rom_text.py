@@ -1,13 +1,17 @@
 """Décodage du texte des ROM d'IE3.
 
-Les trois ROM d'IE3 sont **japonaises** (C3) : le texte est en Shift-JIS, avec des furigana sous la forme
-« [漢字/かな] » (`plain` garde le kanji). Les octets 0xA1–0xDF sont alors des katakana demi-largeur.
+Deux cas :
+- le jeu 3DS européen (la cible, D10) : `accents=True`, voir plus bas ;
+- les ROM DS japonaises (référence, D11, C3) : texte en Shift-JIS, avec des furigana sous la forme « [漢字/かな] »
+  (`plain` garde le kanji). Les octets 0xA1–0xDF sont alors des katakana demi-largeur (défaut, `accents=False`).
 
-`accents=True` garde le décodage d'IE1 / IE2 (ROM européennes, utile pour une ROM traduite par des fans, à revérifier) :
+`accents=True` : décodage d'IE1 / IE2 (ROM européennes), valable pour le jeu 3DS européen (C9) :
 texte en ASCII, avec :
 - les lettres accentuées sur un octet, de 0xB1 à 0xCF : c'est le Latin-1 minuscule décalé (0xB1–0xC7 = à…ö,
   0xC8–0xCF = ø…ÿ ; le signe ÷ est sauté). Vues dans les textes : à â ç è é ê ë î ï ô ù û. Les autres codes de la
-  plage sont déduits, pas encore vus. Aucune majuscule accentuée trouvée (« Etrange machine », « Equipe ») ;
+  plage sont déduits, pas encore vus ;
+- les majuscules accentuées du jeu 3DS, de 0xD0 à 0xDF : Latin-1 0xC0–0xCF décalé de 0x10 (vues : 0xD2 « Â »,
+  0xD9 « É », 0xDA « Ê » dans « Âge », « Étoffe », « Êtes-vous », C9). Les ROM DS d'IE1 / IE2 n'en avaient pas ;
 - quelques symboles sur deux octets en Shift-JIS (ex. 0x8169 / 0x816A « （ » « ） », 0x8168 « ” »), et les textes
   restés en japonais, en Shift-JIS.
 """
@@ -15,7 +19,8 @@ from __future__ import annotations
 
 import re
 
-ACCENTS: dict[int, str] = {0xB1 + i: chr(0xE0 + i) for i in range(0x17)} | {0xC8 + i: chr(0xF8 + i) for i in range(8)}
+ACCENTS: dict[int, str] = ({0xB1 + i: chr(0xE0 + i) for i in range(0x17)} | {0xC8 + i: chr(0xF8 + i) for i in range(8)}
+                           | {0xD0 + i: chr(0xC0 + i) for i in range(0x10)})
 SEEN_ACCENTS = "àâçèéêëîïôùû"
 
 

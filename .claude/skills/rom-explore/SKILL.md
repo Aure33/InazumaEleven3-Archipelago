@@ -8,14 +8,23 @@ description: Méthode pour lire la ROM d'Inazuma Eleven 3 sans émulateur : jeu 
 ## 0. Le jeu 3DS (la cible, D10)
 - Fichier : `/mnt/c/Users/aurej/archipelago/ie3_research/ie3_ogre_eu.3ds` (`paths.ROMS["ogre3ds"]`), jamais
   `D:\ROM _3ds`. Image NCSD décryptée ; partition 0 = NCCH `CTR-P-AXGP` à 0x4000 (C5).
-- RomFS : offset dans l'en-tête NCCH (+0x1B0, en unités de 0x200), en-tête IVFC, données au niveau 3 (C6). Pas
-  encore d'outil dans le dépôt : en écrire un (`research/scripts/`, avec test) ou utiliser une bibliothèque
-  (ex. `pyctr`, à ajouter à `requirements.txt`).
-- Données : `archive_op.fa` (signature `B123`, archive Level-5 ; tables de noms probablement compressées). À
-  comprendre (#4), puis y chercher les fichiers `data_iz` connus du DS (même nom ? même format ?).
-- Code : `.code` de l'ExeFS (ARM11, souvent compressé en « LZ inversé ») et `cro/ina_main3ogre.cro`,
-  `cro/ina_menu.cro` (modules relogeables, signature `CRO0` à +0x80). Désassembler avec capstone (ARM / Thumb).
-- Textes : anglais, français, allemand (où et comment : à trouver).
+- **Lire un fichier** (C7, D14) :
+  ```python
+  from rom3ds import Game
+  game = Game()
+  item = game.get("logic/item.dat", "en")      # en/inazuma3_ogre/data_iz/logic/item.dat
+  chests = game.get("script/treasurebox.dat")  # inazuma3_ogre/data_iz/script/… (commun aux langues)
+  eve = game.pack("eve", "en")                 # n° de script → SSD (ssd.parse)
+  ```
+  En ligne de commande : `rom3ds.py ls [préfixe]`, `rom3ds.py find "<texte>"`, `ctr.py info` / `ls` / `exefs`.
+- **Mêmes fichiers et formats que le DS** (C9) : `treasurebox.dat` et `mr.pkh` identiques à la ROM DS de The Ogre ;
+  `ssd.py` et les lecteurs d'IE2 marchent. Fiches d'`item.dat` brouillées : `level5.unscramble(fiche de 44 octets)`
+  (C8). Texte : `rom_text.decode(…, accents=True)` (majuscules accentuées 0xD0–0xDF).
+- Noms : `research/rom_names.md` (généré par `extract_rom_data.py`, jamais à la main).
+- Code : `Game().cart.code()` = `.code` décompressé, chargé à 0x00100000 (`.text`), 0x0025F000 (`.rodata`),
+  0x002A9000 (`.data`) ; modules `cro/ina_main3ogre.cro` (le jeu) et `cro/ina_menu.cro`, chargés à l'exécution
+  (adresse en mémoire à lire en jeu, #18). Désassembler en ARM (et Thumb au besoin) avec capstone. Chercher une
+  fonction par une instruction ou une constante (ex. `eor …, #0xAD`, C8), puis ses appelants (`bl`).
 - Les sections suivantes décrivent les **ROM DS japonaises**, utiles comme référence (D11).
 
 Toujours sur les **copies de Claude** (`/mnt/c/Users/aurej/archipelago/ie3_research/ie3_*.nds`), jamais sur

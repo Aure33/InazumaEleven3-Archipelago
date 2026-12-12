@@ -12,8 +12,25 @@ Date : 2026-12-12. Lu en Python simple (en-têtes NCSD / NCCH, RomFS), rien vu e
 - RomFS (C6) : 1 723 fichiers ; `archive_op.fa` (1,01 Go, signature `B123`) contient l'essentiel des données ;
   dossiers `en/`, `fr/`, `de/` (sons et voix) ; code dans `.code` et `cro/ina_main3ogre.cro`, `cro/ina_menu.cro`.
 - Les autres versions européennes (*Lightning Bolt* = Spark, *Bomb Blast* = Bomber) ne sont pas copiées.
-- À faire : lire `archive_op.fa` (#4), puis vérifier si on y retrouve les fichiers `data_iz` du DS (`item.dat`,
-  `treasurebox.dat`, scripts SSD…).
+
+### Lire les fichiers (#4, C7–C9)
+- `research/scripts/ctr.py` : image NCSD → NCCH → ExeFS (`.code` décompressé) et RomFS (`ctr.py info`, `ls`, `exefs`).
+- `research/scripts/level5.py` : archive `B123` (`archive_op.fa`) et fiches brouillées (`unscramble`).
+- `research/scripts/rom3ds.py` : `Game().get("logic/item.dat", "en")`, `Game().pack("eve", "en")` ; en ligne de commande
+  `rom3ds.py ls [préfixe]`, `find "<texte>"`, `extract <chemin> <fichier>` (hors du dépôt).
+- `research/scripts/extract_rom_data.py` → `research/rom_names.md` (objets, coffres, boutiques, techniques, équipes,
+  débuts de chapitre ; anglais et français).
+
+| Où | Quoi |
+|---|---|
+| `en/`, `fr/`, `de/inazuma3_ogre/data_iz/logic/` | tables par langue : `item.dat` (brouillé), `item.STR`, `command.dat` / `.STR`, `team.pkh` / `.pkb`, `unitbase.dat` / `.STR`, `ShopName.dat`, `shop.dat`, `JinmyakuData.dat`, `TournamentName01–16.dat`… |
+| `en/`, `fr/`, `de/inazuma3_ogre/data_iz/script/` | scripts SSD par langue : `eve`, `evet`, `mch`, `mcht`, `blogpost.dat` |
+| `inazuma3_ogre/data_iz/script/` | commun : `mr` / `mrobj` (cartes, même paquet que le DS), `act`, `help`, `treasurebox.dat`, `dgntreasure.dat`, `dgnmatch.dat`, `rpgencountf.dat` |
+| `inazuma3_ogre/data_iz/` | fichiers de développement : `EVENTINFO.TXT`, `SCRIPTINFO.TXT`, `SCRIPTINFOMAP.TXT`, `DEBUG_SCRIPT_LIST.txt`, `DEBUG_MAPJUMP_LIST.TXT`, `INAZUMA.INI` ; `logic/games.dat` / `.STR` (matchs) |
+| `inazuma3/`, `<lang>/inazuma3/` | données de Spark / Bomber (*Lightning Bolt* / *Bomb Blast*) aussi présentes sur cette cartouche |
+| `cro/ina_main3ogre.cro` | code principal du jeu (module CRO) ; fonction de déchiffrement des fiches à 0x18B138 (C8) |
+
+Reste à comprendre : la forme de `mr.pkh` (cartes, même fichier que sur DS, #5 / #7), `games.dat` (matchs, #8).
 
 ## Les ROM DS japonaises (référence seulement, D11)
 
