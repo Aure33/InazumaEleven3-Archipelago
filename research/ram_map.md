@@ -32,6 +32,18 @@ IE1 C81)**, score et chrono, compteurs de Défis, points (motivation / amitié o
 | Carte en cours (texte `mrXXyYY`, vide à l'écran titre) — candidat 1 | FCRAM | 0x72DF008 | 8 | 🟡 | photos titre / prologue, 3 lancements EN, EN, FR (C13) ; reste à voir un changement de carte (#10) | 2026-12-12 |
 | Carte en cours — candidat 2 | FCRAM | 0x72DF3B8 | 8 | 🟡 | idem (C13) | 2026-12-12 |
 
+## Langues et versions (#11, C27)
+
+Vérifié en jeu le 2026-12-12 : **mêmes adresses** pour l'étape (0x72D5018), la carte en cours (0x72DF008), la table des
+coffres (0x72DEA38 / 0x72DEA40), le compteur libre (0x72DEABE), la scène (0x72DEA18 / 0x72DEA30), l'inventaire
+(0x72E7B10) et les points (0x72E7F30 / 0x72E7F34) :
+- *Team Ogre Attacks!* **en français** (`CFGSystemLanguage` 2, état `ogre_ch01_01_futur_fr`) : lectures identiques, écriture
+  dans l'inventaire → « Eau minérale 7 » au sac ;
+- ***Bomb Blast*** (`AXBP`, empreinte BizHawk `D8FDAA1E534615722D4D27DC2F50DCDF`) : nouvelle partie ; étape 10050 puis
+  10070 au contrôle, carte `mr88b02`, même inventaire de départ, écriture → « Mineral water 4 » au sac ;
+- ***Lightning Bolt*** (`AXSP`, `8B14A79B9726D0D62AB903F99CCC7831`) : nouvelle partie ; étape 10050, carte `mr24b02`,
+  même inventaire de départ, table des coffres, points et scène aux mêmes adresses (contrôle pas encore atteint).
+
 ## États nommés de Claude
 
 Dossier `ie3_research\states\` (ordres `save <nom>` / `load <nom>`). Un état par étape de l'histoire, nommé
@@ -42,4 +54,6 @@ Dossier `ie3_research\states\` (ordres `save <nom>` / `load <nom>`). Un état pa
 | `ogre_00_titre` | Team Ogre Attacks! EN | écran titre (« New Game ») | — | réglages D16 |
 | `ogre_ch01_01_futur` | Team Ogre Attacks! EN | ch. 1, étape 10040, contrôle de Mark (nom « AP ») | `mr88b41` Future - Street | |
 | (SaveRAM de recherche) | Team Ogre Attacks! EN | ch. 1, étape 10040, sauvegarde en jeu « a[ » | `mr88b41` | coffre 1 (bit) posé et compteur `AD DE` écrits avant la sauvegarde (C26) |
+| `bomb_00_titre` / `bolt_00_titre` | Bomb Blast / Lightning Bolt EN | écran titre (New Game) | — | |
+| `bomb_ch01_01_foret` | Bomb Blast EN | étape 10070, contrôle (Helio) | `mr88b02` « ??? » | |
 | `ogre_ch01_01_futur_fr` | Team Ogre Attacks! FR (`CFGSystemLanguage` 2) | idem | `mr88b41` Futur - Rue | ne se charge qu'en français (C14) |
