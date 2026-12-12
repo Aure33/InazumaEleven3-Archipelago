@@ -3,6 +3,9 @@
 -- « X 02076620 » (exécution). Tant que ce fichier existe, chaque accès nouveau (même pc / lr) est écrit dans
 -- remote/trace.txt avec l'image, le registre pc (r15, l'instruction en cours), lr (r14, d'où vient l'appel) et r0–r6
 -- (arguments des fonctions : r0, r1… à l'entrée d'une fonction tracée en « X »).
+-- Cœurs : melonDS (DS) a les rappels mémoire et les registres « ARM9 rN ». Encore (3DS) n'exporte ni rappels ni
+-- registres (lu dans encore.dll, #18) : si le cœur refuse, la raison est écrite dans trace.txt ; utiliser alors
+-- l'ordre « watch » de remote.lua (image où la valeur change) et la lecture du code ARM11.
 -- Dossier du script (ie3_research\), trouvé d'après son propre emplacement : aucun nom d'utilisateur en dur.
 local HERE = (debug.getinfo(1, "S").source:match("^@?(.*[/\\])") or ""):gsub("\\", "/")
 local DIR = HERE .. "remote/"
@@ -11,15 +14,26 @@ local enabled = false
 local current = nil -- contenu de trace_on.txt actuellement appliqué
 local seen = {}
 local names = {}
+local function registers()
+    local ok, r = pcall(emu.getregisters)
+    if not ok or r == nil then
+        return {}
+    end
+    return r
+end
+-- Préfixe des registres du processeur principal : « ARM9 r15 » (melonDS), sinon « r15 » ou autre (à lire en jeu).
+local function reg(r, n)
+    return r["ARM9 r" .. n] or r["ARM11 r" .. n] or r["r" .. n] or r["R" .. n] or -1
+end
 local function cb(kind, address)
     return function(addr, val, flags)
-        local r = emu.getregisters()
-        local p, lr = r["ARM9 r15"] or -1, r["ARM9 r14"] or -1
+        local r = registers()
+        local p, lr = reg(r, 15), reg(r, 14)
         local key = kind .. address .. ":" .. p .. ":" .. lr
         if not seen[key] then
             seen[key] = true
             local regs = {}
-            for i = 0, 6 do regs[#regs + 1] = string.format("r%d %08X", i, r["ARM9 r" .. i] or 0) end
+            for i = 0, 6 do regs[#regs + 1] = string.format("r%d %08X", i, math.max(reg(r, i), 0)) end
             f:write(string.format("%s %08X frame %d pc %08X lr %08X val %08X %s\n", kind, address, emu.framecount(), p, lr,
                 val or 0, table.concat(regs, " ")))
             f:flush()
@@ -43,10 +57,14 @@ event.onframeend(function()
                 if kind then
                     local address = tonumber(hex, 16)
                     local name = "tr" .. kind .. hex
-                    if kind == "R" then event.on_bus_read(cb("R", address), address, name)
-                    elseif kind == "X" then event.on_bus_exec(cb("X", address), address, name)
-                    else event.on_bus_write(cb("W", address), address, name) end
-                    names[#names + 1] = name
+                    local hook = (kind == "R" and event.on_bus_read) or (kind == "X" and event.on_bus_exec)
+                                 or event.on_bus_write
+                    local ok, problem = pcall(hook, cb(kind, address), address, name)
+                    if ok then
+                        names[#names + 1] = name
+                    else
+                        f:write("ERREUR " .. line .. " : " .. tostring(problem) .. "\n"); f:flush()
+                    end
                 end
             end
             f:write("ON " .. emu.framecount() .. "\n"); f:flush()

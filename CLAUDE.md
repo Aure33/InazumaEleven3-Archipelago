@@ -62,9 +62,12 @@ Premier regard sur les ROM : [research/etude_rom.md](research/etude_rom.md). Dé
 - 2026-12-12 : **#4 fait** (C7–C9, D14) : `ctr.py` (image 3DS), `level5.py` (archive `B123`, fiches brouillées),
   `rom3ds.py` (fichiers par langue), `research/rom_names.md` (noms anglais et français). Les fichiers `data_iz` du DS
   sont dans l'archive, mêmes formats : les outils DS (`ssd.py`, lecteurs d'IE2) servent tels quels.
-  - Préparation de #18 (sans émulateur) : le cœur Encore a les domaines `FCRAM`, `VRAM`, `DSP RAM`, `N3DS Extra RAM`,
-    **sans rappels mémoire ni registres** (traçage sans doute impossible : surveiller une adresse image par image et
-    lire le code ARM11 à la place) ; stylet 3DS relié à la souris dans `config.ini` (« 3DS Controller »).
+- 2026-12-12 : **#18 fait** (C10–C15, D15–D16) : le jeu tourne dans le BizHawk de recherche à pleine vitesse ;
+  télécommande sur le domaine `FCRAM` (lecture, écriture, stylet, états, photos) ; **pas de traçage** sur ce cœur
+  (remplacé par `watch`) ; **adresses stables** après redémarrage complet et en français ; code de carte en cours à
+  FCRAM 0x72DF008 / 0x72DF3B8 (🟡) ; le connecteur Archipelago se branche (système `3DS`).
+  - **À faire ensuite** : #3 (étude de faisabilité, à présenter à l'utilisateur), puis #5–#8 (données de la ROM) et
+    #9–#11 (carte mémoire ; *Bomb Blast* et *Lightning Bolt* sont copiées).
 
 ## Gestion de projet
 - Kanban : <https://github.com/users/Aure33/projects/5>.
@@ -106,7 +109,7 @@ Premier regard sur les ROM : [research/etude_rom.md](research/etude_rom.md). Dé
 | Archipelago de l'utilisateur (Windows) | `C:\ProgramData\Archipelago` (`custom_worlds\`, `Players\`, `output\`) : **le sien**. N'y toucher que s'il le demande, et jamais pendant que son BizHawk Client est ouvert |
 | Archipelago de Claude (Windows) | `C:\Users\me\archipelago\Archipelago-research` : copie 0.6.8 pour les essais réels, partagée avec IE1 / IE2 ; son `host.yaml` est à Claude |
 | BizHawk de l'utilisateur | `C:\Users\me\Downloads\BizHawk-2.11.1-win-x64\EmuHawk.exe` : **le sien**, n'y pas toucher |
-| BizHawk de recherche (à Claude) | `C:\Users\me\archipelago\BizHawk-research\EmuHawk.exe`, **partagé avec IE1 et IE2**. Version 2.11.1, qui a un **cœur 3DS (*Encore*, dérivé de Citra)**. Cœur DS (melonDS) : stylet détaché de la souris, horloge fixée au 2010-01-01 (IE1 C36, C37, D29) : ne pas changer ces réglages, IE1 et IE2 en dépendent. Les réglages du cœur 3DS sont à découvrir (#18) ; les changer seulement pour IE3, en les notant. Ses SaveRAM et états portent le nom du jeu, donc les jeux ne se mélangent pas |
+| BizHawk de recherche (à Claude) | `C:\Users\me\archipelago\BizHawk-research\EmuHawk.exe`, **partagé avec IE1 et IE2**. Version 2.11.1, qui a un **cœur 3DS (*Encore*, dérivé de Citra)**. Cœur DS (melonDS) : stylet détaché de la souris, horloge fixée au 2010-01-01 (IE1 C36, C37, D29) : ne pas changer ces réglages, IE1 et IE2 en dépendent. Cœur 3DS (IE3 seulement, D16, C14) : par défaut, sauf stylet / inclinaison détachés de la souris et `UseRealTime` = false ; langue = `CFGSystemLanguage` de `config.ini` (1 anglais, 2 français), à changer **BizHawk fermé** (fermeture propre : `closewin.ps1 -ProcessId <pid>`, qui enregistre `config.ini`). Un état ne se charge qu'avec les réglages où il a été pris, sinon fenêtre bloquante. Sauvegarde du jeu 3DS : dossier `3DS\User` du cœur (à confirmer à la 1re sauvegarde en jeu). Ses SaveRAM et états portent le nom du jeu, donc les jeux ne se mélangent pas |
 | PopTracker de Claude | `C:\Users\me\archipelago\PopTracker-research\poptracker.exe` (prêté à l'utilisateur : sauvegarder puis remettre sa config, skill `live-test`) |
 | melonDS | `C:\Users\me\Downloads\melonDS.exe` : à l'utilisateur, **ne pas y toucher**, ni à ses sauvegardes |
 | **ROM 3DS de l'utilisateur (le jeu du world)** | `D:\ROMs\Inazuma Eleven 3 - Team Ogre Attacks! (Europe) (En,Fr,De).3ds` (copie de sa cartouche, décryptée, SHA-1 `1622f3d8…6492`, C5) : **jamais dans Git**, **lecture seule** |
@@ -127,20 +130,22 @@ BizHawk, autres conversations) reste ouvert. Deux EmuHawk de recherche peuvent t
 parler au BizHawk Client** (port 43055) : avant un essai réel, vérifier qu'aucun autre essai ne tourne.
 
 On le pilote ensuite avec `python3 research/scripts/remote.py "shot ecran" "read <offset hex> <octets>"`.
-- Ordres : `press`, `wait`, `shot`, `dump`, `read`, `write`, `save`, `load`, `touch`, `swipe`, `buttons`, `frame`,
-  `speed`, `saveram`, `reboot`.
-- **La télécommande vient d'IE2 et parle encore « DS »** : domaine mémoire `"Main RAM"`, adresses `0x02…`, stylet
-  `Touch X` / `Touch Y`. Pour la 3DS, il faut d'abord lire les domaines du cœur Encore
-  (`memory.getmemorydomainlist()`), les noms de ses boutons (`joypad.get()`), et adapter `remote.lua`, `trace.lua`,
-  `ram_diff.py` (#18). Ne rien supposer.
-- Avec la ROM DS : `read` / `write` prennent un **offset « Main RAM »** (sans `02`) ; `trace.py` prend une **adresse
-  DS** (avec `02`). `write` veut des octets séparés par des espaces.
+- Ordres : `press`, `wait`, `shot`, `dump`, `read`, `write`, `save`, `load`, `touch`, `swipe`, `analog`, `watch`,
+  `buttons`, `domains`, `system`, `frame`, `speed`, `saveram`, `reboot` (détail en tête de `remote.lua`).
+- **Jeu 3DS (C10–C15)** : domaine **`FCRAM`**, adresses = **offsets FCRAM** (`read 72DF008 8`) ; `dump <nom>` = 128
+  Mio (16 s pour 256), ou `dump <nom> <début> <taille>`. Stylet : point de l'écran tactile = capture − (40, 240).
+  **Pas de traçage** (pas de rappels mémoire) : `watch <adresse> <taille> <images>` note l'image de chaque
+  changement, en même temps que les ordres suivants. `speed 400` ≈ 160 images/s.
+- ROM DS de référence : `read` / `write` prennent un **offset « Main RAM »** (sans `02`) ; `trace.py` prend une
+  **adresse DS** (avec `02`). `write` veut des octets séparés par des espaces.
 - **Jamais deux `remote.py` en même temps** (même fichier d'ordres).
 - Les `.lua`, `.ps1` de `research/scripts/` sont recopiés dans `ie3_research\` : BizHawk et PowerShell lisent ces
   copies. Après une modification, recopier.
 - La ROM de travail des scripts Python se choisit avec `IE3_ROM=ogre3ds|spark|bomber|ogre` (`ogre3ds` par défaut,
-  D10). Les outils DS (`rom_find.py`, `ssd.py` sur la ROM entière) ne lisent que les ROM DS : pour la 3DS, il faut un
-  lecteur de RomFS et de l'archive `B123` (#4).
+  D10). Jeu 3DS : `rom3ds.Game` (fichiers de l'archive, par langue), `ctr.py`, `level5.py` (#4) ; `rom_find.py` ne lit
+  que les ROM DS.
+- Copies de Claude des deux autres versions 3DS (#11) : `ie3_bomb_eu.3ds` (*Bomb Blast*) et `ie3_bolt_eu.3ds`
+  (*Lightning Bolt*, extraite du zip de l'utilisateur), dans `ie3_research\`.
 
 ## Sécurité (règles absolues, apprises sur les 4 jeux précédents)
 - L'utilisateur joue sur le même PC. **Ne jamais lancer d'essai pendant qu'il joue** : le lui demander. Un accord
