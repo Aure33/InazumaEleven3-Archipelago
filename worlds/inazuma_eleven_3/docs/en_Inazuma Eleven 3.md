@@ -1,6 +1,6 @@
 # Inazuma Eleven 3
 
-**Development version: the world generates, but there is no game client yet. It cannot be played in a multiworld.**
+**Development version: a first client exists and has been tried by the developer only. Not ready for a multiworld.**
 
 ## What is randomized?
 
