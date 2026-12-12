@@ -1233,6 +1233,77 @@ Par chapitre : 1 : 47, 2 : 40, 3 : 5, 4 : 15, 5 : 37, 6 : 29, 7 : 9, 8 : 14, 9 :
 | 996 | mr16i39 | Laboratory 3F | ? | inconnu | Power Element |  |
 | 1001 | mr16i40 | Laboratory 3F | ? | inconnu | Cosmos bracelet |  |
 
+## Objets clés et accès
+
+Sources : portes `0x4021` des scripts de carte (clé = argument 22) ; scripts lancés quand on utilise un objet du sac (`eve35500001`–`35500021`, C20) ; commandes d'inventaire `0x404B` / `0x404C` (donne), `0x409D` (compte), `0x40A5` (retire) ; coffres et boutiques. Les scripts de débogage (`eve39…`) sont ignorés.
+
+### Portes fermées à clé (4)
+
+| Porte | Clé | Coffres derrière | D'où vient la clé |
+|---|---|---|---|
+| mr16i07 (Laboratory Car Park) → mr16i10 (Laboratory GF) | Laboratory key | 911, 916, 917, 926, 927, 931, 936, 941, 946, 951, 952, 956, 961, 966, 971, 976, 977, 981, 986, 991, 996, 1001 | ? |
+| mr19b02 (Raimon Gym) → mr19b03 (Sweet Shop Area) | Sweet shop key | 711, 712 | boutique 3 (Kool Kit - Inazuma) |
+| mr19b02 (Raimon Gym) → mr01i19 (Gym) | Gym key | 706, 707 | ? |
+| mr19i08 (Club Room) → mr19i07 (Storage Room) | Club room key | 716, 717 | boutique 3 (Kool Kit - Inazuma) |
+
+### Objets à utiliser depuis le sac (20)
+
+| Objet | Script | Effet | Condition | Message | D'où il vient |
+|---|---|---|---|---|---|
+| Map of Osaka (31) | eve35500001 | ouvre la région 6 (carte du Japon) |  | You can now go to Osaka. | coffre 177 (mr20b06, ch. 3) |
+| Map of Naniwa Land (32) | eve35500002 | ouvre la région 6 (carte du Japon) |  | You can now go to Naniwa Land. | boutique 36 (G-Mart - Nara) |
+| Map of Nara (33) | eve35500003 | ouvre la région 2 (carte du Japon) |  | You can now go to Nara. | coffre 181 (mr02b02, ch. 4) |
+| Map of Okinawa (34) | eve35500004 | ouvre la région 8 (carte du Japon) |  | You can now go to Okinawa. | coffre 677 (mr21i06, ch. 5) |
+| Map of Fukuoka (35) | eve35500005 | ouvre la région 7 (carte du Japon) |  | You can now go to Fukuoka. | boutique 22 (Magic Moves - Brazilian Camp) |
+| Warriors’ Pride (36) | eve35500006 | parcours de compétition, équipe(s) 3 |  | What is this? Such fierce fervour!\nSuch eager emotion! The intense\nheat of ambition engu | ? |
+| Memories of Asia (37) | eve35500007 | parcours de compétition, équipe(s) 9 |  | Your mind is flooded with memories of Asia!\nSomething has changed on the Extra\nCompetiti | ? |
+| Royal Redux Ticket (38) | eve35500008 | parcours de compétition, équipe(s) 2 | étape ≥ 50000 | Something has changed on the\nExtra Competition Route under\nRaimon Junior High! | coffre 633 (mr12b06, ch. ?) |
+| Zeus Ticket (39) | eve35500009 | parcours de compétition, équipe(s) 3 | étape ≥ 50000 | Something has changed on the\nExtra Competition Route underneath\nRaimon Junior High! | boutique 22 (Magic Moves - Brazilian Camp) |
+| Fallen Zeus Ticket (40) | eve35500010 | parcours de compétition, équipe(s) 4 | étape ≥ 50000 | Something has changed on the\nExtra Competition Route underneath\nRaimon Junior High! | boutique 4 (Merchant - FF Stadium) |
+| Gemini Ticket (41) | eve35500011 | parcours de compétition, équipe(s) 7 | étape ≥ 50000 | Something has changed on the\nExtra Competition Route underneath\nRaimon Junior High! | coffre 132 (mr08b01, ch. ?) |
+| Epsilon Ticket (42) | eve35500012 | parcours de compétition, équipe(s) 8 | étape ≥ 50000 | Something has changed on the\nExtra Competition Route underneath\nRaimon Junior High! | coffre 644 (mr13b02, ch. ?) |
+| Advanced Epsilon Ticket (43) | eve35500013 | parcours de compétition, équipe(s) 9 | étape ≥ 50000 | Something has changed on the\nExtra Competition Route underneath\nRaimon Junior High! | ? |
+| Genesis Ticket (44) | eve35500014 | parcours de compétition, équipe(s) 10 | étape ≥ 50000 | Something has changed on the\nExtra Competition Route underneath\nRaimon Junior High! | boutique 4 (Merchant - FF Stadium) |
+| Ticket from the Future (45) | eve35500015 | parcours de compétition, équipe(s) 11 | étape ≥ 110200 | Something has changed on the\nExtra Competition Route underneath\nRaimon Junior High! | coffre 712 (mr19b03, ch. 2) |
+| Ticket of Darkness (47) | eve35500017 |  |  | Something has changed on one of\nthe Competition Routes! | boutique 3 (Kool Kit - Inazuma) |
+| Concert Ticket (48) | eve35500018 |  |  | What an incredible noise!\nIt sounds like a concert’s just started... | coffre 477 (mr32b17, ch. 1) |
+| Inazuma Ticket (49) | eve35500019 |  |  | Where’s that cheering coming from?\nSomething has changed on one of\nthe Competition Route | coffre 16 (mr19i02, ch. 2) |
+| Allstars Ticket (50) | eve35500020 |  |  | Where’s that cheering coming from?\nSomething has changed on one of\nthe Competition Route | boutique 3 (Kool Kit - Inazuma) |
+| Card Ticket (51) | eve35500021 |  |  | Huh?\nSomething has changed on one of\nthe Competition Routes! | ? |
+
+### Autres objets clés et objets de l'histoire (28)
+
+| Objet | Catégorie | Scripts | D'où il vient |
+|---|---|---|---|
+| Final Notebook Vol. 1 (52) | objet de l'histoire | aucun script | coffre 536 (mr33b19, ch. 9) |
+| Final Notebook Vol. 2 (53) | objet de l'histoire | aucun script | ? |
+| Final Notebook Vol. 3 (54) | objet de l'histoire | aucun script | ? |
+| Final Notebook Vol. 4 (55) | objet de l'histoire | aucun script | ? |
+| Final Notebook Vol. 5 (56) | objet de l'histoire | aucun script | ? |
+| Final Notebook Vol. 6 (57) | objet de l'histoire | aucun script | coffre 782 (mr34i01, ch. après la fin) |
+| Final Notebook Vol. 7 (58) | objet de l'histoire | aucun script | ? |
+| Final Notebook Vol. 8 (59) | objet de l'histoire | aucun script | coffre 553 (mr28b02, ch. 10) |
+| Final Notebook Vol. 9 (60) | objet de l'histoire | aucun script | coffre 22 (mr19i04, ch. 2) |
+| Final Notebook Vol. 10 (61) | objet de l'histoire | donne : 32081300 | eve32081300 (ch. 8) |
+| Final Notebook Vol. 11 (62) | objet de l'histoire | aucun script | ? |
+| Canon’s communicator (63) | objet de l'histoire | donne : 32112000 | eve32112000 |
+| Club room key (77) | objet clé | aucun script | boutique 3 (Kool Kit - Inazuma) |
+| Gym key (78) | objet clé | aucun script | ? |
+| Sweet shop key (79) | objet clé | aucun script | boutique 3 (Kool Kit - Inazuma) |
+| Laboratory key (80) | objet clé | aucun script | ? |
+| Canon’s house key (84) | objet clé | donne : 32112100 | eve32112100 |
+| Tunnel key (85) | objet clé | donne : 32112200 | eve32112200 |
+| Key of Legends (86) | objet clé | donne : 32110300 | eve32110300 |
+| Additional proof (87) | objet clé | retire : 32091550 | ? |
+| Incriminating evidence (88) | objet clé | retire : 32090550, 32090800, 32091200 | ? |
+| Quagmire’s move manuals (89) | objet clé | donne : 32040500; retire : 32041600 | eve32040500 (ch. 4) |
+| Healing herb (90) | objet clé | retire : 35130483 | ? |
+| Shadow lizard (91) | objet clé | aucun script | ? |
+| Old pin badge (96) | objet clé | donne : 32051300; compte : 35130484 | coffre 266 (mr23b01, ch. 5); coffre 413 (mr31b12, ch. 1); coffre 466 (mr32b15, ch. 1); coffre 856 (mr16b17, ch. après la fin); coffre 986 (mr16i30, ch. ?); eve32051300 (ch. 5) |
+| Red token (97) | objet clé | aucun script | coffre 1 (mr07b03, ch. 4); coffre 62 (mr02b07, ch. 1); coffre 76 (mr02b10, ch. 1); coffre 176 (mr20b06, ch. 3); coffre 236 (mr21b03, ch. 5); coffre 281 (mr29b11, ch. 8) |
+| Blue token (98) | objet clé | aucun script | coffre 43 (mr02b04, ch. 1); coffre 146 (mr20b04, ch. 2); coffre 206 (mr01i29, ch. 2); coffre 222 (mr19i05, ch. 2); coffre 301 (mr29b15, ch. 8); coffre 316 (mr24b02, ch. 6) |
+| Yellow token (99) | objet clé | aucun script | coffre 4 (mr07b03, ch. 4); coffre 86 (mr02b12, ch. 2); coffre 141 (mr20i01, ch. 2); coffre 151 (mr20b05, ch. 2); coffre 192 (mr01b07, ch. 4); coffre 211 (mr19b02, ch. 4) |
+
 ## Cartes
 
 Source : paquet `mr` (`mrXXyYY.mbld`, C17) ; nom du lieu = texte du repère de mini-carte `0x4037` des scripts `eve` ; sorties `0x4027` et portes `0x4021` (24 arguments, clé = argument 22, à revoir au #6). Chapitre et source : voir « Coffres ».

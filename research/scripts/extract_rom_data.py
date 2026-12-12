@@ -66,6 +66,16 @@ AFTER_ENDING = 11
 CHAPTER_START = 31  # eve31CC0000 : début du chapitre CC (EVENTINFO.TXT) ; 31120000 = prologue
 STORY_SCENE = 32  # eve32CCxxxx : scène du chapitre CC ; 3250xxxx / 3251xxxx : scènes propres à The Ogre
 PROLOGUE_START = 12
+OP_GIVE = (0x404B, 0x404C)
+OP_COUNT = 0x409D
+OP_REMOVE = 0x40A5
+OP_FLAGS = 0x4054  # (1, k, k) : ouvre la région k de la carte du Japon (comme IE2 C26)
+OP_TEAM = 0x40BE  # (n, 2, 0|1, 0) : change une équipe d'un parcours de compétition (C21, hypothèse)
+OP_NOT_LESS = 0x7006  # (a, b) : a ≤ b
+STORY_STEP = 65541  # variable : étape de l'histoire (chapitre × 10 000 + étape), comme IE2
+EXCHANGES = range(35500001, 35500100)
+"""Scripts lancés quand on « utilise » un objet du sac (cartes de région, tickets…), un par objet (C20)."""
+WORLD_MAP_FLAG = 1
 
 CATEGORIES = {
     0x00: "points", 0x01: "boisson", 0x02: "barre", 0x03: "nourriture", 0x09: "objet de l'histoire",
@@ -293,6 +303,18 @@ def spread_dates(dated: dict[str, tuple[int, str]], links: dict[str, list[tuple[
     return out
 
 
+def reachable(start: str, links: dict[str, list[tuple[str, int]]], avoid: Iterable[str] = ()) -> set[str]:
+    """Cartes atteintes depuis start par les sorties et portes sans clé, sans passer par avoid."""
+    skip, seen, todo = set(avoid), {start}, [start]
+    while todo:
+        current = todo.pop()
+        for target, key in links.get(current, ()):
+            if not key and target not in seen | skip:
+                seen.add(target)
+                todo.append(target)
+    return seen
+
+
 def after_ending_maps(script_info_map: str) -> set[str]:
     """Cartes marquées « クリア後 » (après la fin) dans SCRIPTINFOMAP.TXT."""
     return {line[:7] for line in script_info_map.splitlines() if "クリア後" in line and MAP_CODE.fullmatch(line[:7])}
@@ -341,6 +363,35 @@ def minimap_names(code: list[Instruction], texts: dict[int, list[tuple[int, byte
             if file_name.endswith("_mn") and MAP_CODE.fullmatch(file_name[:-3]):
                 names.setdefault(file_name[:7], text(second))
     return names
+
+
+def item_operations(code: list[Instruction]) -> list[tuple[str, int]]:
+    """(donne / compte / retire, n° d'objet) des commandes d'inventaire à objet constant d'un script."""
+    names = {OP_COUNT: "compte", OP_REMOVE: "retire"} | dict.fromkeys(OP_GIVE, "donne")
+    return [(names[ins.opcode], ins.args[0]) for ins in code
+            if ins.opcode in names and ins.args and ins.types and ins.types[0] == 1]
+
+
+@dataclass(frozen=True)
+class Exchange:
+    """Ce que fait un objet « utilisé » depuis le sac (script 3550xxxx, C20)."""
+    script: int
+    item: int
+    regions: tuple[int, ...]
+    teams: tuple[int, ...]
+    min_step: int | None
+    message: str
+
+
+def read_exchange(number: int, code: list[Instruction], messages: list[str]) -> Exchange | None:
+    removed = [item for kind, item in item_operations(code) if kind == "retire"]
+    if not removed:
+        return None
+    regions = tuple(ins.args[1] for ins in code if ins.opcode == OP_FLAGS and len(ins.args) == 3
+                    and ins.args[0] == WORLD_MAP_FLAG and ins.args[1] == ins.args[2])
+    teams = tuple(sorted({ins.args[0] for ins in code if ins.opcode == OP_TEAM and ins.args}))
+    steps = [ins.args[0] for ins in code if ins.opcode == OP_NOT_LESS and len(ins.args) == 2 and ins.args[1] == STORY_STEP]
+    return Exchange(number, removed[0], regions, teams, min(steps) if steps else None, messages[0] if messages else "")
 
 
 @dataclass(frozen=True)
@@ -451,6 +502,52 @@ class Rom:
                 mentions.append(Mention(chapter, start is not None, frozenset(maps)))
         after = after_ending_maps(self.get("SCRIPTINFOMAP.TXT").decode("cp932"))
         return spread_dates(date_maps(self.map_scripts, mentions, after), self.links)
+
+    @cached_property
+    def exchanges(self) -> dict[int, Exchange]:
+        """N° d'objet → ce que fait son utilisation."""
+        out = {}
+        for number in EXCHANGES:
+            if number in self.eve:
+                messages = [text(raw) for entries in text_records(self.evet.get(number, b"")).values() for _, raw in entries]
+                exchange = read_exchange(number, self.script_texts(number)[0], messages)
+                if exchange:
+                    out.setdefault(exchange.item, exchange)
+        return out
+
+    @cached_property
+    def item_scripts(self) -> dict[int, dict[str, list[str]]]:
+        """N° d'objet → {donne / compte / retire : scripts (eve n°, ou carte)}."""
+        out: dict[int, dict[str, list[str]]] = {}
+        sources = [(str(n), parse(data)[0]) for n, data in sorted(self.eve.items())]
+        sources += [(code, script[0]) for code, script in sorted(self.map_scripts.items())]
+        for where, code in sources:
+            for kind, item in item_operations(code):
+                places = out.setdefault(item, {}).setdefault(kind, [])
+                if where not in places:
+                    places.append(where)
+        return out
+
+    def item_sources(self, item: int) -> list[str]:
+        """D'où vient un objet : coffres (avec leur chapitre), boutiques, scènes qui le donnent."""
+        found = [f"coffre {c.number} ({c.maps[0]}, ch. {chapter_label(c.chapter)})"
+                 for c in self.chests.values() if c.content and c.content[0] == item]
+        found += [f"boutique {n} ({self.shop_names['en'][n]})" for n, items in self.shops.items() if item in items]
+        given = self.item_scripts.get(item, {}).get("donne", [])
+        found += [f"eve{script}" + (f" (ch. {chapter_label(self.scenes[int(script)])})" if int(script) in self.scenes else "")
+                  for script in given if script.isdigit() and not script.startswith("39")]
+        return found
+
+    @cached_property
+    def doors(self) -> list[tuple[str, str, int, list[int]]]:
+        """(carte, carte derrière la porte, clé, coffres atteints derrière sans revenir par la porte)."""
+        out = []
+        for place, links in sorted(self.links.items()):
+            for target, key in links:
+                if key:
+                    behind = reachable(target, self.links, avoid=[place])
+                    out.append((place, target, key, [c.number for c in self.chests.values() if set(c.maps) & behind]))
+        return out
 
     @cached_property
     def chests(self) -> dict[int, Chest]:
@@ -584,6 +681,44 @@ def chests_section(rom: Rom) -> list[str]:
             *table(["Coffre", "Carte", "Lieu", "Chapitre", "Source", "Objet", "Autres paires"], rows), ""]
 
 
+def keys_section(rom: Rom) -> list[str]:
+    items = rom.items["en"]
+
+    def name(item: int) -> str:
+        return items[item].name if item in items else f"? ({item})"
+
+    door_rows = [(f"{place} ({rom.map_names.get(place, '')}) → {target} ({rom.map_names.get(target, '')})", name(key),
+                  ", ".join(map(str, behind)) or "aucun", "; ".join(rom.item_sources(key)) or "?")
+                 for place, target, key, behind in rom.doors]
+    exchange_rows = []
+    for item, exchange in sorted(rom.exchanges.items()):
+        effect = []
+        if exchange.regions:
+            effect.append("ouvre la région " + ", ".join(map(str, exchange.regions)) + " (carte du Japon)")
+        if exchange.teams:
+            effect.append("parcours de compétition, équipe(s) " + ", ".join(map(str, exchange.teams)))
+        condition = f"étape ≥ {exchange.min_step}" if exchange.min_step else ""
+        exchange_rows.append((f"{name(item)} ({item})", f"eve{exchange.script}", "; ".join(effect), condition,
+                              exchange.message[:90], "; ".join(rom.item_sources(item)) or "?"))
+    special = [i for i, item in items.items() if item.category in (0x09, 0x0C) and i not in rom.exchanges]
+    other_rows = []
+    for item in special:
+        uses = rom.item_scripts.get(item, {})
+        other_rows.append((f"{name(item)} ({item})", CATEGORIES.get(items[item].category, ""),
+                           "; ".join(f"{kind} : {', '.join(places[:6])}" for kind, places in uses.items()) or "aucun script",
+                           "; ".join(rom.item_sources(item)[:6]) or "?"))
+    return ["## Objets clés et accès", "",
+            ("Sources : portes `0x4021` des scripts de carte (clé = argument 22) ; scripts lancés quand on utilise un objet "
+            "du sac (`eve35500001`–`35500021`, C20) ; commandes d'inventaire `0x404B` / `0x404C` (donne), `0x409D` "
+            "(compte), `0x40A5` (retire) ; coffres et boutiques. Les scripts de débogage (`eve39…`) sont ignorés."), "",
+            f"### Portes fermées à clé ({len(door_rows)})", "",
+            *table(["Porte", "Clé", "Coffres derrière", "D'où vient la clé"], door_rows), "",
+            f"### Objets à utiliser depuis le sac ({len(exchange_rows)})", "",
+            *table(["Objet", "Script", "Effet", "Condition", "Message", "D'où il vient"], exchange_rows), "",
+            f"### Autres objets clés et objets de l'histoire ({len(other_rows)})", "",
+            *table(["Objet", "Catégorie", "Scripts", "D'où il vient"], other_rows), ""]
+
+
 def maps_section(rom: Rom) -> list[str]:
     rows = []
     for code in sorted(rom.map_scripts):
@@ -614,6 +749,7 @@ def build_markdown(rom: Rom) -> str:
         *chapters_section(rom),
         *items_section(rom),
         *chests_section(rom),
+        *keys_section(rom),
         *maps_section(rom),
         *shops_section(rom),
         *techniques_section(rom),
