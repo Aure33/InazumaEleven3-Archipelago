@@ -21,9 +21,11 @@
 --   swipe <x1> <y1> <x2> <y2> [images] glisser le stylet de (x1, y1) à (x2, y2) (écran « Sortez votre stylet ! »)
 --   buttons                    lister les noms des boutons de la manette (et des axes : stylet, Circle Pad)
 --   domains                    lister les domaines mémoire du cœur et leur taille
+--   system                     système, empreinte et nom de la ROM vus par BizHawk (ce que lit le BizHawk Client)
 --   analog <Nom=valeur>[,…] <images> tenir des axes (espaces des noms écrits « _ » : Circle_Pad_X=127)
---   watch <adresse> <taille> <images> lire une valeur à chaque image et noter chaque changement (image, valeur) :
---                              remplace le traçage quand le cœur n'a pas de rappels mémoire (Encore)
+--   watch <adresse> <taille> <images> lire une valeur à chaque image et noter chaque changement (image, valeur),
+--                              en même temps que les ordres suivants (ex. « watch … 300 » « press Right 60 » « wait 240 ») :
+--                              remplace le traçage, le cœur Encore n'ayant pas de rappels mémoire (#18)
 --   frame                      numéro de l'image en cours
 --   saveram                    écrire la sauvegarde du jeu (SaveRAM) sur le disque tout de suite
 --   reboot                     redémarrer le jeu (comme une remise à zéro : la sauvegarde est relue)
@@ -36,7 +38,7 @@ local HERE = (debug.getinfo(1, "S").source:match("^@?(.*[/\\])") or ""):gsub("\\
 local REMOTE_DIR = HERE .. "remote/"
 local DUMP_DIR = HERE .. "dumps/"
 local STATE_DIR = HERE .. "states/" -- états nommés de Claude (issue #9)
-local DUMP_3DS = 0x04000000 -- 64 Mio : zone de l'application dans la FCRAM (hypothèse, à vérifier : #18)
+local DUMP_3DS = 0x08000000 -- 128 Mio : la FCRAM utilisée par le jeu va de 0 à 0x07F00000 (#18 ; 0x0E000000 = système)
 local READ_SIZE = 65536
 local WRITE_SIZE = 4096
 local POLL_EVERY = 10 -- images entre deux lectures de cmd.txt
@@ -185,6 +187,9 @@ local function run_order(words)
     elseif order == "reboot" then
         client.reboot_core()
         note("reboot ok")
+    elseif order == "system" then
+        note("system " .. tostring(emu.getsystemid()) .. " ; hash " .. tostring(gameinfo.getromhash()) .. " ; jeu "
+             .. tostring(gameinfo.getromname()))
     elseif order == "frame" then
         note("frame " .. emu.framecount())
     elseif order ~= nil then
@@ -195,7 +200,7 @@ end
 -- Exécute les ordres instantanés ; s'arrête sur un ordre qui dure plusieurs images.
 -- Un ordre mal écrit (ex. « press » sans bouton) est signalé dans le compte rendu au lieu d'arrêter le script.
 local function busy()
-    return hold ~= nil or waiting > 0 or watching ~= nil
+    return hold ~= nil or waiting > 0
 end
 
 local function run_queue()
@@ -277,7 +282,10 @@ while true do
         end
     elseif waiting > 0 then
         waiting = waiting - 1
-    elseif watching ~= nil then
+    elseif current_id == nil and emu.framecount() % POLL_EVERY == 0 then
+        poll()
+    end
+    if watching ~= nil then
         local bytes = memory.read_bytes_as_array(watching.address, watching.size, DOMAIN)
         local hex = {}
         for i = 1, #bytes do
@@ -292,8 +300,6 @@ while true do
         if watching.frames <= 0 then
             watching = nil
         end
-    elseif current_id == nil and emu.framecount() % POLL_EVERY == 0 then
-        poll()
     end
     run_queue()
     emu.frameadvance()
