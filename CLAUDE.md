@@ -73,7 +73,8 @@ Premier regard sur les ROM : [research/etude_rom.md](research/etude_rom.md). Dé
   - **#5 fait** : coffres posés, lieux, chapitres (hypothèse avec source, C18, C19, D22).
   - **#6 fait** : cartes de région = voyages (progression), tickets = équipes de compétition, 4 portes à clé (C20,
     C21, D23).
-  - **À faire ensuite** : #7–#8 (graphe des cartes et carte du Japon, ordre de l'histoire), puis
+  - **#7 fait** : carte générale (24 régions, ouvertures), chapitre des cartes par le graphe (C22, C23, D24).
+  - **À faire ensuite** : #8 (ordre de l'histoire), puis
     #9–#11 en jeu (*Bomb Blast* et *Lightning Bolt* sont copiées).
 
 ## Gestion de projet

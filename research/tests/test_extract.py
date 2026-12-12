@@ -172,3 +172,25 @@ def test_reachable_avoids_the_door_side() -> None:
 
     links = {"a": [("b", 0)], "b": [("a", 0), ("c", 0), ("d", 80)], "c": []}
     assert reachable("b", links, avoid=["a"]) == {"b", "c"}
+
+
+def test_world_map_spots_and_regions() -> None:
+    from extract_rom_data import region_flag, spot_region, world_map_spots
+    from ssd import Instruction
+
+    code = [Instruction(1, 0x600D, (1, 1), (2, 43)), Instruction(2, 0x4019, (1,), (22,)),
+            Instruction(3, 0x600D, (1, 1, 1), (2, 1, 2)), Instruction(4, 0x4019, (1,), (50,))]
+    texts = {2: [(1, b"mr09b01")], 4: [(1, b"mr88b04")]}
+    assert world_map_spots(code, texts) == {43: ["mr09b01"]}
+    assert spot_region(43) == 2 and spot_region(22) == 1 and spot_region(232) == 11
+    assert region_flag(2) == 2 and region_flag(11) == 211
+
+
+def test_opened_flags_skip_debug_functions() -> None:
+    from extract_rom_data import opened_flags
+    from ssd import Instruction
+
+    code = [Instruction(1, 0x3001, (1, 1), (1, 8192)), Instruction(2, 0x4054, (1, 1, 1), (1, 9, 9)),
+            Instruction(3, 0x3001, (1, 1), (1, 8193)), Instruction(4, 0x3070, (3,), (63,)),
+            Instruction(5, 0x4054, (1, 1, 1), (1, 2, 2)), Instruction(6, 0x4054, (1, 1, 5), (20, 20, 65542))]
+    assert opened_flags(code, {4: [(1, "■dbg_地図開示".encode("cp932"))]}) == {9}

@@ -76,6 +76,13 @@ STORY_STEP = 65541  # variable : étape de l'histoire (chapitre × 10 000 + éta
 EXCHANGES = range(35500001, 35500100)
 """Scripts lancés quand on « utilise » un objet du sac (cartes de région, tickets…), un par objet (C20)."""
 WORLD_MAP_FLAG = 1
+WORLD_MAP_SCRIPT = 35010100  # carte générale : un cas (0x600D) par point, 0x4019 = carte d'arrivée (texte), C22
+OP_CASE = 0x600D
+OP_WARP = 0x4019
+OP_DEBUG_TEXT = 0x3070
+DEBUG_MARK = b"dbg_"  # « ■dbg_地図開示 » : fonction de débogage (révèle toute la carte), à ignorer
+REGION_SPOTS = 21  # point p de la carte générale → région (p − 1) // 21 (C22)
+LIOCOTT_FLAG_BASE = 200  # drapeau d'ouverture : n° de région (Japon 1–10), 200 + n° (Liocott 11–23), hypothèse C22
 
 CATEGORIES = {
     0x00: "points", 0x01: "boisson", 0x02: "barre", 0x03: "nourriture", 0x09: "objet de l'histoire",
@@ -204,6 +211,12 @@ def scene_chapters(script_list: str) -> dict[int, int]:
             current = chapter
         chapters[number] = current
     return chapters
+
+
+def numbered_chapter(script: int) -> int | None:
+    """Chapitre d'une scène 32CCxxxx d'après son numéro (pour celles absentes de DEBUG_SCRIPT_LIST.txt)."""
+    prefix, chapter = divmod(script // 10000, 100)
+    return chapter if prefix == STORY_SCENE and 1 <= chapter <= AFTER_ENDING else None
 
 
 def chapter_start(script: int) -> int | None:
@@ -372,6 +385,50 @@ def item_operations(code: list[Instruction]) -> list[tuple[str, int]]:
             if ins.opcode in names and ins.args and ins.types and ins.types[0] == 1]
 
 
+def function_bodies(code: list[Instruction]) -> list[list[Instruction]]:
+    """Le code découpé en fonctions (chaque 0x3001 en ouvre une)."""
+    bodies: list[list[Instruction]] = [[]]
+    for ins in code:
+        if ins.opcode == 0x3001 and bodies[-1]:
+            bodies.append([])
+        bodies[-1].append(ins)
+    return bodies
+
+
+def is_debug(body: list[Instruction], texts: dict[int, list[tuple[int, bytes]]]) -> bool:
+    return any(DEBUG_MARK in raw for ins in body if ins.opcode == OP_DEBUG_TEXT for _, raw in texts.get(ins.number, []))
+
+
+def opened_flags(code: list[Instruction], texts: dict[int, list[tuple[int, bytes]]]) -> set[int]:
+    """Drapeaux posés par 0x4054 (1, k, k) à k constant, hors fonctions de débogage."""
+    return {ins.args[1] for body in function_bodies(code) if not is_debug(body, texts) for ins in body
+            if ins.opcode == OP_FLAGS and len(ins.args) == 3 and ins.args[0] == WORLD_MAP_FLAG
+            and ins.args[1] == ins.args[2] and ins.types[1] == 1}
+
+
+def world_map_spots(code: list[Instruction], texts: dict[int, list[tuple[int, bytes]]]) -> dict[int, list[str]]:
+    """Point de la carte générale → cartes d'arrivée (0x4019 après le cas 0x600D du point)."""
+    spots: dict[int, list[str]] = {}
+    current: tuple[int, ...] = ()
+    for ins in code:
+        if ins.opcode == OP_CASE:
+            current = ins.args[1:]
+        elif ins.opcode == OP_WARP and len(current) == 1:
+            for _, raw in texts.get(ins.number, []):
+                code_text = raw.decode("latin-1")
+                if MAP_CODE.fullmatch(code_text) and code_text not in spots.setdefault(current[0], []):
+                    spots[current[0]].append(code_text)
+    return spots
+
+
+def spot_region(spot: int) -> int:
+    return (spot - 1) // REGION_SPOTS
+
+
+def region_flag(region_number: int) -> int:
+    return region_number if region_number <= 10 else LIOCOTT_FLAG_BASE + region_number
+
+
 @dataclass(frozen=True)
 class Exchange:
     """Ce que fait un objet « utilisé » depuis le sac (script 3550xxxx, C20)."""
@@ -501,7 +558,11 @@ class Rom:
             if maps:
                 mentions.append(Mention(chapter, start is not None, frozenset(maps)))
         after = after_ending_maps(self.get("SCRIPTINFOMAP.TXT").decode("cp932"))
-        return spread_dates(date_maps(self.map_scripts, mentions, after), self.links)
+        dated = date_maps(self.map_scripts, mentions, after)
+        for code, graph in self.graph_chapters.items():
+            if dated.get(code, (None, ""))[1] not in ("vu en jeu", "après la fin"):
+                dated[code] = graph
+        return spread_dates(dated, self.links)
 
     @cached_property
     def exchanges(self) -> dict[int, Exchange]:
@@ -537,6 +598,66 @@ class Rom:
         found += [f"eve{script}" + (f" (ch. {chapter_label(self.scenes[int(script)])})" if int(script) in self.scenes else "")
                   for script in given if script.isdigit() and not script.startswith("39")]
         return found
+
+    @cached_property
+    def world_map(self) -> dict[int, dict[int, list[str]]]:
+        """Région → {point → cartes d'arrivée}."""
+        out: dict[int, dict[int, list[str]]] = {}
+        for spot, maps in world_map_spots(*self.script_texts(WORLD_MAP_SCRIPT)).items():
+            out.setdefault(spot_region(spot), {})[spot] = maps
+        return out
+
+    @cached_property
+    def region_openings(self) -> dict[int, list[tuple[str, int | None]]]:
+        """Drapeau → [(ce qui le pose : « eveN » ou nom d'objet, chapitre ou None)]."""
+        out: dict[int, list[tuple[str, int | None]]] = {}
+        names = {exchange.script: self.items["en"][item].name for item, exchange in self.exchanges.items()}
+        for number in sorted(self.eve):
+            if str(number).startswith("39"):
+                continue
+            start = chapter_start(number)
+            chapter = start if start is not None else self.scenes.get(number, numbered_chapter(number))
+            for flag in opened_flags(*self.script_texts(number)):
+                out.setdefault(flag, []).append((names.get(number, f"eve{number}"), chapter))
+        return out
+
+    def region_access(self, region_number: int) -> tuple[int | None, str]:
+        """(chapitre d'ouverture par l'histoire, ou None ; objets ou scènes qui l'ouvrent sinon)."""
+        openers = self.region_openings.get(region_flag(region_number), [])
+        story = [chapter for _, chapter in openers if chapter is not None]
+        others = [who for who, chapter in openers if chapter is None]
+        return (min(story) if story else None), ", ".join(others)
+
+    @cached_property
+    def graph_chapters(self) -> dict[str, tuple[int, str]]:
+        """Carte → (chapitre, « graphe : région r ») pour les cartes atteintes sans clé depuis une arrivée de la carte
+        générale dont la région s'ouvre par l'histoire ; le plus tôt des régions qui l'atteignent."""
+        out: dict[str, tuple[int, str]] = {}
+        for region_number, spots in self.world_map.items():
+            chapter, _ = self.region_access(region_number)
+            if chapter is None:
+                continue
+            for arrivals in spots.values():
+                for arrival in arrivals:
+                    for code in reachable(arrival, self.links):
+                        if code not in out or chapter < out[code][0]:
+                            out[code] = (chapter, f"graphe : région {region_number}")
+        return out
+
+    @cached_property
+    def region_requirements(self) -> dict[str, str]:
+        """Carte → objets ou scènes annexes qui ouvrent sa région, si aucune scène de l'histoire ne l'ouvre."""
+        out: dict[str, str] = {}
+        for region_number, spots in self.world_map.items():
+            chapter, others = self.region_access(region_number)
+            if chapter is not None or not others:
+                continue
+            for arrivals in spots.values():
+                for arrival in arrivals:
+                    for code in reachable(arrival, self.links):
+                        if code not in self.graph_chapters:
+                            out.setdefault(code, others)
+        return out
 
     @cached_property
     def doors(self) -> list[tuple[str, str, int, list[int]]]:
@@ -663,7 +784,8 @@ def chests_section(rom: Rom) -> list[str]:
         others = [item_label(rom, item, quantity) for k, (item, quantity) in enumerate(rom.treasure.get(chest.number, []))
                   if item and k != IZ_TYPE]
         rows.append((chest.number, ", ".join(chest.maps), rom.map_names.get(code, ""), chapter_label(chest.chapter),
-                     source, item_label(rom, *chest.content) if chest.content else "", ", ".join(others)))
+                     source, rom.region_requirements.get(code, ""),
+                     item_label(rom, *chest.content) if chest.content else "", ", ".join(others)))
     per_chapter = Counter(chapter_label(c.chapter) for c in chests.values())
     summary = ", ".join(f"{label} : {per_chapter[label]}" for label in
                         ["prologue", *map(str, range(1, CHAPTERS + 1)), "après la fin", "?"] if per_chapter[label])
@@ -673,12 +795,13 @@ def chests_section(rom: Rom) -> list[str]:
             f"carte `.mbld` (C17). **{len(chests)} coffres posés**, chacun sur une seule carte ; cases avec un objet "
             f"jamais posées : {', '.join(map(str, unplaced)) or 'aucune'}. Objet = paire n° {IZ_TYPE} (`IZ_TYPE`)."),
             "",
-            ("**Chapitre = hypothèse** (C19) : chapitre où la carte devient accessible. Source : « cité » (1re scène de "
+            ("**Chapitre = hypothèse** (C19, C23) : chapitre où la carte devient accessible. Source : « graphe : région r » "
+             "(atteinte depuis la carte générale), « cité » (1re scène de "
             "l'histoire qui cite la carte, pas avant son groupe mrXX), « région » (chapitre où son groupe est le plus "
             "cité), « voisin » (le plus tard des cartes qui y mènent), « après la fin » (`SCRIPTINFOMAP.TXT`), « vu en "
             "jeu », « inconnu » (« ? » : aucune source, souvent les anciennes régions d'IE2, #7). À vérifier en jeu."),
             "", f"Par chapitre : {summary}.", "",
-            *table(["Coffre", "Carte", "Lieu", "Chapitre", "Source", "Objet", "Autres paires"], rows), ""]
+            *table(["Coffre", "Carte", "Lieu", "Chapitre", "Source", "Exige", "Objet", "Autres paires"], rows), ""]
 
 
 def keys_section(rom: Rom) -> list[str]:
@@ -719,17 +842,38 @@ def keys_section(rom: Rom) -> list[str]:
             *table(["Objet", "Catégorie", "Scripts", "D'où il vient"], other_rows), ""]
 
 
+def world_map_section(rom: Rom) -> list[str]:
+    rows = []
+    for region_number, spots in sorted(rom.world_map.items()):
+        chapter, others = rom.region_access(region_number)
+        arrivals = sorted({m for maps in spots.values() for m in maps})
+        names = sorted({rom.map_names.get(m, "") for m in arrivals} - {""})
+        rows.append((region_number, ", ".join(map(str, sorted(spots))), ", ".join(arrivals), ", ".join(names[:4]),
+                     region_flag(region_number), chapter_label(chapter) if chapter is not None else "",
+                     others or ("" if chapter is not None else "?")))
+    intro = (f"Source : script `eve{WORLD_MAP_SCRIPT}` (un cas `0x600D` par point, `0x4019` = carte d'arrivée), C22. "
+             f"Point p → région (p − 1) // {REGION_SPOTS}. Ouverture : drapeau `0x4054 (1, k, k)` hors fonctions de "
+             f"débogage, k = n° de région au Japon, {LIOCOTT_FLAG_BASE} + n° à Liocott (**hypothèse**, cohérente avec "
+             "les chapitres). « Ouverte par » : objet utilisé depuis le sac (C20) ou scène annexe (`eve36…`, sans "
+             "texte : suite d'un match ? à voir en jeu).")
+    return ["## Carte générale", "", intro, "",
+            *table(["Région", "Points", "Cartes d'arrivée", "Lieux", "Drapeau", "Chapitre (histoire)", "Ouverte par"],
+                   rows), ""]
+
+
 def maps_section(rom: Rom) -> list[str]:
     rows = []
     for code in sorted(rom.map_scripts):
         chapter, source = rom.map_chapters.get(code, (None, "inconnu"))
         exits = ", ".join(sorted({t if not k else f"{t} (clé {k})" for t, k in rom.links.get(code, [])}))
-        rows.append((code, rom.map_names.get(code, ""), chapter_label(chapter), source, exits))
-    return ["## Cartes", "",
-            ("Source : paquet `mr` (`mrXXyYY.mbld`, C17) ; nom du lieu = texte du repère de mini-carte `0x4037` des "
-            "scripts `eve` ; sorties `0x4027` et portes `0x4021` (24 arguments, clé = argument 22, à revoir au #6). "
-            "Chapitre et source : voir « Coffres »."), "",
-            *table(["Carte", "Lieu", "Chapitre", "Source", "Mène à"], rows), ""]
+        rows.append((code, rom.map_names.get(code, ""), chapter_label(chapter), source,
+                     rom.region_requirements.get(code, ""), exits))
+    intro = ("Source : paquet `mr` (`mrXXyYY.mbld`, C17) ; nom du lieu = texte du repère de mini-carte `0x4037` des "
+             "scripts `eve` ; sorties `0x4027` et portes `0x4021` (24 arguments, clé = argument 22). Chapitre : par le "
+             "graphe d'abord (« graphe : région r » = atteinte sans clé depuis une arrivée d'une région ouverte par "
+             "l'histoire, C23), sinon par les citations (C19). « Exige » : ce qui ouvre la région quand l'histoire ne "
+             "l'ouvre pas.")
+    return ["## Cartes", "", intro, "", *table(["Carte", "Lieu", "Chapitre", "Source", "Exige", "Mène à"], rows), ""]
 
 
 def chapters_section(rom: Rom) -> list[str]:
@@ -750,6 +894,7 @@ def build_markdown(rom: Rom) -> str:
         *items_section(rom),
         *chests_section(rom),
         *keys_section(rom),
+        *world_map_section(rom),
         *maps_section(rom),
         *shops_section(rom),
         *techniques_section(rom),
