@@ -57,3 +57,20 @@ def test_packs_skip_the_padding_entry() -> None:
     header = (b"PackNum 20080626".ljust(0x30, b"\0") + struct.pack("<III", 4707, 0, 3)
               + struct.pack("<III", 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF))
     assert read_raw_pack(header, b"abc") == {4707: b"abc"}
+
+
+def test_text_records_of_the_3ds_game() -> None:
+    from ssd import text_records
+
+    data = struct.pack("<HBB", 8, 12, 16) + b"mr07b03".ljust(12, b"\0") + struct.pack("<HBB", 8, 13, 8) + b"ab\0\0"
+    assert text_records(data) == {8: [(12, b"mr07b03"), (13, b"ab")]}
+
+
+def test_crc_pack() -> None:
+    import zlib
+
+    from ssd import read_crc_pack
+
+    body = b"AAAABBB"
+    header = struct.pack("<4I", zlib.crc32(b"mr01b07.mbld"), 0, 4, 0) + struct.pack("<4I", 7, 4, 3, 0)
+    assert read_crc_pack(header, body) == {zlib.crc32(b"mr01b07.mbld"): b"AAAA", 7: b"BBB"}

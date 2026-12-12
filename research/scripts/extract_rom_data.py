@@ -10,8 +10,12 @@ les cartes, les clés et les matchs viendront avec #5, #6, #7 et #8.
 """
 from __future__ import annotations
 
+import itertools
+import re
 import struct
 import sys
+import zlib
+from collections import Counter
 from collections.abc import Iterable
 from dataclasses import dataclass
 from functools import cached_property
@@ -20,6 +24,7 @@ from pathlib import Path
 from level5 import unscramble
 from rom3ds import Game
 from rom_text import decode
+from ssd import Instruction, parse, read_crc_pack, text_records
 
 REPO = Path(__file__).resolve().parents[2]
 OUTPUT = REPO / "research" / "rom_names.md"
@@ -42,6 +47,25 @@ TREASURE_SIZE = 16  # 4 × (u16 objet, u16 quantité) ; le coffre n° n lit la c
 TREASURE_PAIRS = 4
 IZ_TYPE = 0  # INAZUMA.INI de The Ogre : paire lue à l'ouverture d'un coffre (IE2 C16, à revérifier sur la 3DS)
 SHOP_LIST = 32  # shop.dat : 32 u16 par boutique (n° = ligne de ShopName.dat)
+
+MAP_CODE = re.compile(r"mr\d\d[a-z]\d\d")
+MAP_OBJECT_HEADER = 16
+MAP_OBJECT_SIZE = 56
+MAP_OBJECT_CHEST = 3  # octet 1 d'une fiche de mrobj ; octet 0 = n° dans la carte ; u32 n° de coffre à +0x28 (IE2)
+OP_BOX = 0x4020
+OP_LINK = 0x4021  # coffre : (4, n° dans la carte, 0, 1) ; porte : 24 arguments, carte d'arrivée en texte
+CHEST_LINK = 4
+OP_EXIT = 0x4027  # sortie de carte : carte d'arrivée = texte de l'instruction
+DOOR_ARGS = 24
+DOOR_KEY = 22  # argument de la clé exigée par une porte (IE2, à revérifier : #6)
+OP_MINIMAP = 0x4037  # (…, texte « mrXXyYY_mn », texte du nom du lieu, …) dans les scripts d'initialisation
+CHAPTERS = 10  # « You completed chapter 10! » est le dernier jalon ; le chapitre 11 n'a qu'une scène
+PROLOGUE = 0
+AFTER_ENDING = 11
+"""« Chapitre » des cartes marquées クリア後 (après la fin) dans SCRIPTINFOMAP.TXT, et du chapitre 11."""
+CHAPTER_START = 31  # eve31CC0000 : début du chapitre CC (EVENTINFO.TXT) ; 31120000 = prologue
+STORY_SCENE = 32  # eve32CCxxxx : scène du chapitre CC ; 3250xxxx / 3251xxxx : scènes propres à The Ogre
+PROLOGUE_START = 12
 
 CATEGORIES = {
     0x00: "points", 0x01: "boisson", 0x02: "barre", 0x03: "nourriture", 0x09: "objet de l'histoire",
@@ -148,6 +172,185 @@ def read_chapter_starts(data: bytes) -> list[tuple[int, str]]:
     return out
 
 
+def map_codes(*texts: str) -> set[str]:
+    return {code for text in texts for code in MAP_CODE.findall(text)}
+
+
+def scene_chapters(script_list: str) -> dict[int, int]:
+    """N° de scène de l'histoire → chapitre, d'après l'ordre de DEBUG_SCRIPT_LIST.txt (partie « -event- »).
+
+    Les scènes 32CCxxxx sont au chapitre CC. Les autres (3250xxxx, 3251xxxx : The Ogre) prennent le chapitre de la
+    scène 32CC qui les précède dans la liste, et le prologue (0) si elles sont avant la première."""
+    chapters: dict[int, int] = {}
+    current = PROLOGUE
+    events = script_list.split("-event-", 1)[-1]
+    for line in events.splitlines():
+        line = line.strip()
+        if not line.isdigit():
+            continue
+        number = int(line)
+        prefix, chapter = divmod(number // 10000, 100)
+        if prefix == STORY_SCENE and 1 <= chapter <= AFTER_ENDING:
+            current = chapter
+        chapters[number] = current
+    return chapters
+
+
+def chapter_start(script: int) -> int | None:
+    """Chapitre d'un script de début de chapitre 31CC0000 (31120000 = prologue)."""
+    prefix, chapter = divmod(script // 10000, 100)
+    if prefix != CHAPTER_START or script % 10000:
+        return None
+    if chapter == PROLOGUE_START:
+        return PROLOGUE
+    return chapter if 1 <= chapter <= AFTER_ENDING else None
+
+
+def mentioned_maps(code_texts: dict[int, list[tuple[int, bytes]]], *more: dict[int, list[tuple[int, bytes]]]) -> set[str]:
+    """Cartes citées par leur code exact (« mr07b03 ») dans les textes d'un script."""
+    found = set()
+    for texts in (code_texts, *more):
+        for entries in texts.values():
+            for _, raw in entries:
+                text = raw.decode("latin-1")
+                if MAP_CODE.fullmatch(text):
+                    found.add(text)
+    return found
+
+
+def region(code: str) -> str:
+    return code[:4]
+
+
+@dataclass(frozen=True)
+class Mention:
+    chapter: int
+    chapter_script: bool
+    maps: frozenset[str]
+
+
+MIXED_REGIONS = {"mr88"}
+"""Groupes de cartes qui mélangent des lieux sans rapport (mr88 : le futur du prologue, le manoir de Zoolan, des
+salles de Liocott) : pas de chapitre de région pour eux."""
+SEEN_IN_GAME = {"mr88b41": PROLOGUE}
+"""Cartes vues en jeu à un chapitre donné (C13 : mr88b41 « Future - Street » au prologue)."""
+
+
+def date_maps(maps: Iterable[str], mentions: Iterable[Mention], after_ending: set[str]) -> dict[str, tuple[int, str]]:
+    """Carte → (chapitre où elle devient accessible, source), **hypothèse** (méthode d'IE2 C17, revue pour IE3).
+
+    Sources : « vu en jeu » (SEEN_IN_GAME) ; « après la fin » (SCRIPTINFOMAP.TXT) ; « cité » = la 1re scène de
+    l'histoire qui cite la carte, mais pas avant le chapitre de sa région ; « région » = carte jamais citée, chapitre
+    où les cartes de son groupe mrXX sont le plus citées. Les citations par les scripts de début de chapitre comptent
+    seulement si la carte n'est pas citée par tous (code commun)."""
+    mentions = list(mentions)
+    starts = {m.chapter for m in mentions if m.chapter_script}
+    per_region: dict[str, Counter[int]] = {}
+    seen: dict[str, set[int]] = {}
+    in_chapter_scripts: dict[str, set[int]] = {}
+    for mention in mentions:
+        if mention.chapter_script:
+            for code in mention.maps:
+                in_chapter_scripts.setdefault(code, set()).add(mention.chapter)
+            continue
+        for name in {region(code) for code in mention.maps} - MIXED_REGIONS:
+            per_region.setdefault(name, Counter())[mention.chapter] += 1
+        for code in mention.maps:
+            seen.setdefault(code, set()).add(mention.chapter)
+    for code, chapters in in_chapter_scripts.items():
+        if len(chapters) < len(starts):
+            seen.setdefault(code, set()).update(chapters)
+    region_chapter = {name: min(c, key=lambda k: (-c[k], k)) for name, c in per_region.items()}
+    dated: dict[str, tuple[int, str]] = {}
+    for code in sorted(maps):
+        if code in SEEN_IN_GAME:
+            dated[code] = (SEEN_IN_GAME[code], "vu en jeu")
+        elif code in after_ending:
+            dated[code] = (AFTER_ENDING, "après la fin")
+        elif code in seen:
+            dated[code] = (max(min(seen[code]), region_chapter.get(region(code), PROLOGUE)), "cité")
+        elif region(code) in region_chapter:
+            dated[code] = (region_chapter[region(code)], "région")
+    return dated
+
+
+def spread_dates(dated: dict[str, tuple[int, str]], links: dict[str, list[tuple[str, int]]]) -> dict[str, tuple[int, str]]:
+    """Cartes encore sans date : le plus tard des cartes datées qui y mènent sans clé (prudent, IE2 D17), de proche en
+    proche (source « voisin »). Les cartes déjà datées ne changent pas."""
+    out = dict(dated)
+    changed = True
+    while changed:
+        changed = False
+        for place, targets in sorted(links.items()):
+            if place not in out:
+                continue
+            for target, key in targets:
+                if key or target in dated:
+                    continue
+                if target not in out or out[place][0] > out[target][0]:
+                    out[target] = (out[place][0], "voisin")
+                    changed = True
+    return out
+
+
+def after_ending_maps(script_info_map: str) -> set[str]:
+    """Cartes marquées « クリア後 » (après la fin) dans SCRIPTINFOMAP.TXT."""
+    return {line[:7] for line in script_info_map.splitlines() if "クリア後" in line and MAP_CODE.fullmatch(line[:7])}
+
+
+def chest_links(code: list[Instruction]) -> list[Instruction]:
+    """Lien 0x4021 (4, n° dans la carte, 0, x) qui suit la boîte 0x4020 de chaque coffre d'un script de carte."""
+    return [link for box, link in itertools.pairwise(code)
+            if box.opcode == OP_BOX and link.opcode == OP_LINK and link.args and link.args[0] == CHEST_LINK]
+
+
+def read_map_objects(data: bytes) -> dict[int, int]:
+    """Fiches de coffre d'une carte (paquet mrobj) : n° dans la carte → n° de coffre."""
+    chests = {}
+    for k in range(struct.unpack_from("<I", data, 0)[0]):
+        base = MAP_OBJECT_HEADER + k * MAP_OBJECT_SIZE
+        if base + MAP_OBJECT_SIZE <= len(data) and data[base + 1] == MAP_OBJECT_CHEST:
+            chests[data[base]] = struct.unpack_from("<I", data, base + 0x28)[0]
+    return chests
+
+
+def map_links(code: list[Instruction], texts: dict[int, list[tuple[int, bytes]]]) -> list[tuple[str, int]]:
+    """(carte d'arrivée, clé exigée ou 0) des sorties (0x4027) et des portes (0x4021 à 24 arguments) d'une carte."""
+    links = []
+    for ins in code:
+        targets = [raw.decode("latin-1") for _, raw in texts.get(ins.number, [])]
+        target = next((t for t in targets if MAP_CODE.fullmatch(t)), None)
+        if target is None:
+            continue
+        if ins.opcode == OP_EXIT:
+            links.append((target, 0))
+        elif ins.opcode == OP_LINK and len(ins.args) == DOOR_ARGS:
+            links.append((target, ins.args[DOOR_KEY]))
+    return links
+
+
+def minimap_names(code: list[Instruction], texts: dict[int, list[tuple[int, bytes]]]) -> dict[str, str]:
+    """Code de carte → nom du lieu, d'après 0x4037 (texte « mrXXyYY_mn », puis le texte du nom)."""
+    names = {}
+    for ins in code:
+        if ins.opcode != OP_MINIMAP:
+            continue
+        found = [raw for _, raw in sorted(texts.get(ins.number, []))]
+        for first, second in itertools.pairwise(found):
+            file_name = first.decode("latin-1")
+            if file_name.endswith("_mn") and MAP_CODE.fullmatch(file_name[:-3]):
+                names.setdefault(file_name[:7], text(second))
+    return names
+
+
+@dataclass(frozen=True)
+class Chest:
+    number: int
+    content: tuple[int, int] | None
+    maps: list[str]
+    chapter: int | None
+
+
 # --- La ROM -----------------------------------------------------------------------------------------------------
 
 
@@ -186,6 +389,87 @@ class Rom:
     @cached_property
     def chapters(self) -> list[tuple[int, str]]:
         return read_chapter_starts(self.get("EVENTINFO.TXT"))
+
+    @cached_property
+    def map_list(self) -> list[str]:
+        """Codes de carte de SCRIPTINFOMAP.TXT et DEBUG_MAPJUMP_LIST.TXT (noms des fichiers des paquets mr, mrobj)."""
+        return sorted(map_codes(self.get("SCRIPTINFOMAP.TXT").decode("cp932"),
+                                self.get("DEBUG_MAPJUMP_LIST.TXT").decode("cp932")))
+
+    def crc_pack(self, name: str, file_name: str) -> dict[str, bytes]:
+        """Paquet mr / mrobj, par code de carte (file_name : « {}.mbld », « {}obj.dat »), C17."""
+        entries = read_crc_pack(self.get(f"script/{name}.pkh"), self.get(f"script/{name}.pkb"))
+        return {code: entries[key] for code in self.map_list
+                if (key := zlib.crc32(file_name.format(code).encode())) in entries}
+
+    @cached_property
+    def map_scripts(self) -> dict[str, tuple[list[Instruction], dict[int, list[tuple[int, bytes]]]]]:
+        out = {}
+        for code, data in self.crc_pack("mr", "{}.mbld").items():
+            instructions, end = parse(data)
+            out[code] = (instructions, text_records(data, end))
+        return out
+
+    @cached_property
+    def links(self) -> dict[str, list[tuple[str, int]]]:
+        return {code: map_links(*script) for code, script in self.map_scripts.items()}
+
+    @cached_property
+    def eve(self) -> dict[int, bytes]:
+        return self.game.pack("eve", "en")
+
+    @cached_property
+    def evet(self) -> dict[int, bytes]:
+        return self.game.pack("evet", "en")
+
+    @cached_property
+    def scenes(self) -> dict[int, int]:
+        return scene_chapters(self.get("DEBUG_SCRIPT_LIST.txt").decode("cp932"))
+
+    def script_texts(self, number: int) -> tuple[list[Instruction], dict[int, list[tuple[int, bytes]]]]:
+        instructions, end = parse(self.eve[number])
+        return instructions, text_records(self.eve[number], end)
+
+    @cached_property
+    def map_names(self) -> dict[str, str]:
+        names: dict[str, str] = {}
+        for number in sorted(self.eve):
+            for code, name in minimap_names(*self.script_texts(number)).items():
+                names.setdefault(code, name)
+        return names
+
+    @cached_property
+    def map_chapters(self) -> dict[str, tuple[int, str]]:
+        mentions = []
+        for number in sorted(self.eve):
+            start = chapter_start(number)
+            chapter = start if start is not None else self.scenes.get(number)
+            if chapter is None:
+                continue
+            maps = mentioned_maps(self.script_texts(number)[1], text_records(self.evet.get(number, b"")))
+            if maps:
+                mentions.append(Mention(chapter, start is not None, frozenset(maps)))
+        after = after_ending_maps(self.get("SCRIPTINFOMAP.TXT").decode("cp932"))
+        return spread_dates(date_maps(self.map_scripts, mentions, after), self.links)
+
+    @cached_property
+    def chests(self) -> dict[int, Chest]:
+        """Coffres posés : fiche mrobj d'une carte reliée à un 0x4021 (4, n°…) de son script (IE2 C18)."""
+        placed: dict[int, list[str]] = {}
+        for code, data in self.crc_pack("mrobj", "{}obj.dat").items():
+            if code not in self.map_scripts:
+                continue
+            linked = {link.args[1] for link in chest_links(self.map_scripts[code][0])}
+            for slot, chest in read_map_objects(data).items():
+                if slot in linked:
+                    placed.setdefault(chest, []).append(code)
+        out = {}
+        for number in sorted(placed):
+            maps = placed[number]
+            dates = [self.map_chapters[m][0] for m in maps if m in self.map_chapters]
+            content = chest_content(self.treasure[number]) if number in self.treasure else None
+            out[number] = Chest(number, content, maps, min(dates) if dates else None)
+        return out
 
 
 # --- Markdown ---------------------------------------------------------------------------------------------------
@@ -267,16 +551,50 @@ def shops_section(rom: Rom) -> list[str]:
             *table(["N°", "Anglais", "Français", "Objets vendus"], rows), ""]
 
 
+def chapter_label(chapter: int | None) -> str:
+    if chapter is None:
+        return "?"
+    return {PROLOGUE: "prologue", AFTER_ENDING: "après la fin"}.get(chapter, str(chapter))
+
+
 def chests_section(rom: Rom) -> list[str]:
+    chests = rom.chests
     rows = []
-    for number, pairs in rom.treasure.items():
-        content = chest_content(pairs)
-        other = [item_label(rom, item, quantity) for k, (item, quantity) in enumerate(pairs) if item and k != IZ_TYPE]
-        rows.append((number, item_label(rom, *content) if content else "", ", ".join(other)))
-    return ["## Contenu des coffres", "",
-            (f"Source : `treasurebox.dat`. {len(rom.treasure)} cases non vides. Objet donné = paire n° {IZ_TYPE} "
-            "(`IZ_TYPE` d'`INAZUMA.INI`), règle d'IE2 à revérifier sur la 3DS. Où est chaque coffre et à quel chapitre : "
-            "#5."), "", *table(["Coffre", "Objet", "Autres paires"], rows), ""]
+    for chest in chests.values():
+        code = chest.maps[0]
+        _, source = rom.map_chapters.get(code, (None, "inconnu"))
+        others = [item_label(rom, item, quantity) for k, (item, quantity) in enumerate(rom.treasure.get(chest.number, []))
+                  if item and k != IZ_TYPE]
+        rows.append((chest.number, ", ".join(chest.maps), rom.map_names.get(code, ""), chapter_label(chest.chapter),
+                     source, item_label(rom, *chest.content) if chest.content else "", ", ".join(others)))
+    per_chapter = Counter(chapter_label(c.chapter) for c in chests.values())
+    summary = ", ".join(f"{label} : {per_chapter[label]}" for label in
+                        ["prologue", *map(str, range(1, CHAPTERS + 1)), "après la fin", "?"] if per_chapter[label])
+    unplaced = sorted(set(rom.treasure) - set(chests))
+    return ["## Coffres", "",
+            (f"Source : `treasurebox.dat` (contenu), `mrobj` (fiches de type 3) reliées à un `0x4021 (4, n°…)` du script de "
+            f"carte `.mbld` (C17). **{len(chests)} coffres posés**, chacun sur une seule carte ; cases avec un objet "
+            f"jamais posées : {', '.join(map(str, unplaced)) or 'aucune'}. Objet = paire n° {IZ_TYPE} (`IZ_TYPE`)."),
+            "",
+            ("**Chapitre = hypothèse** (C19) : chapitre où la carte devient accessible. Source : « cité » (1re scène de "
+            "l'histoire qui cite la carte, pas avant son groupe mrXX), « région » (chapitre où son groupe est le plus "
+            "cité), « voisin » (le plus tard des cartes qui y mènent), « après la fin » (`SCRIPTINFOMAP.TXT`), « vu en "
+            "jeu », « inconnu » (« ? » : aucune source, souvent les anciennes régions d'IE2, #7). À vérifier en jeu."),
+            "", f"Par chapitre : {summary}.", "",
+            *table(["Coffre", "Carte", "Lieu", "Chapitre", "Source", "Objet", "Autres paires"], rows), ""]
+
+
+def maps_section(rom: Rom) -> list[str]:
+    rows = []
+    for code in sorted(rom.map_scripts):
+        chapter, source = rom.map_chapters.get(code, (None, "inconnu"))
+        exits = ", ".join(sorted({t if not k else f"{t} (clé {k})" for t, k in rom.links.get(code, [])}))
+        rows.append((code, rom.map_names.get(code, ""), chapter_label(chapter), source, exits))
+    return ["## Cartes", "",
+            ("Source : paquet `mr` (`mrXXyYY.mbld`, C17) ; nom du lieu = texte du repère de mini-carte `0x4037` des "
+            "scripts `eve` ; sorties `0x4027` et portes `0x4021` (24 arguments, clé = argument 22, à revoir au #6). "
+            "Chapitre et source : voir « Coffres »."), "",
+            *table(["Carte", "Lieu", "Chapitre", "Source", "Mène à"], rows), ""]
 
 
 def chapters_section(rom: Rom) -> list[str]:
@@ -296,6 +614,7 @@ def build_markdown(rom: Rom) -> str:
         *chapters_section(rom),
         *items_section(rom),
         *chests_section(rom),
+        *maps_section(rom),
         *shops_section(rom),
         *techniques_section(rom),
         *teams_section(rom),

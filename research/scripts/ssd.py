@@ -103,3 +103,29 @@ def records(data: bytes, start: int) -> dict[int, list[bytes]]:
         out.setdefault(number, []).append(data[i + 8:i + size].split(b"\0", 1)[0])
         i += size
     return out
+
+
+def text_records(data: bytes, start: int = 0) -> dict[int, list[tuple[int, bytes]]]:
+    """Textes du jeu 3DS (même forme sur la ROM DS de The Ogre, C18) : u16 n° d'instruction, u8 rang de l'argument,
+    u8 taille totale (en-tête de 4 octets compris), texte complété par des octets nuls. N° → [(rang, texte)…].
+
+    Dans un script (`eve`, `.mbld`) ils suivent le code ; dans `evet` ils commencent au début (n° = 0 partout)."""
+    out: dict[int, list[tuple[int, bytes]]] = {}
+    i = start
+    while i + 4 <= len(data):
+        number, rank, size = struct.unpack_from("<HBB", data, i)
+        if size < 4 or i + size > len(data):
+            break
+        out.setdefault(number, []).append((rank, data[i + 4:i + size].split(b"\0", 1)[0]))
+        i += size
+    return out
+
+
+def read_crc_pack(header: bytes, body: bytes) -> dict[int, bytes]:
+    """Paquets `mr` / `mrobj` de The Ogre (C17) : entrées de 16 octets (CRC32 du nom, position, taille, 0)."""
+    entries = {}
+    for k in range(len(header) // 16):
+        key, offset, size, _ = struct.unpack_from("<4I", header, k * 16)
+        if size:
+            entries[key] = body[offset:offset + size]
+    return entries
