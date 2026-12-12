@@ -1,0 +1,70 @@
+from typing import Any
+
+from BaseClasses import Tutorial
+from worlds.AutoWorld import WebWorld, World
+
+from . import items, locations, regions, rules
+from .options import InazumaEleven3Options
+
+
+class InazumaEleven3WebWorld(WebWorld):
+    game = items.GAME_NAME
+    theme = "grass"
+    tutorials = [
+        Tutorial(
+            "Multiworld Setup Guide",
+            "A guide to setting up Inazuma Eleven 3 for Archipelago.",
+            "English",
+            "setup_en.md",
+            "setup/en",
+            ["Aure33"],
+        ),
+    ]
+
+
+class InazumaEleven3World(World):
+    """
+    Inazuma Eleven 3 is a football RPG for the Nintendo 3DS (European releases Lightning Bolt, Bomb Blast and Team Ogre
+    Attacks!). Mark Evans and Inazuma Japan take on the Football Frontier International, from the Asian preliminaries
+    to the world finals on Liocott Island.
+    """
+
+    game = items.GAME_NAME
+    web = InazumaEleven3WebWorld()
+    options_dataclass = InazumaEleven3Options
+    options: InazumaEleven3Options
+
+    item_name_to_id = items.ITEM_NAME_TO_ID
+    location_name_to_id = locations.LOCATION_NAME_TO_ID
+    item_name_groups = items.ITEM_NAME_GROUPS
+    location_name_groups = locations.LOCATION_NAME_GROUPS
+
+    def create_regions(self) -> None:
+        regions.create_and_connect_regions(self)
+        locations.create_all_locations(self)
+
+    def set_rules(self) -> None:
+        rules.set_all_rules(self)
+
+    def create_items(self) -> None:
+        goal = self.options.goal_chapter.value
+        contents = locations.original_contents(goal)
+        # Keys and region maps needed by the included chests but not found in them (bought in shops in the game).
+        for data in locations.included_chests(goal):
+            for key in data.keys:
+                if key not in contents:
+                    contents.append(key)
+            if data.region_maps and not set(data.region_maps) & set(contents):
+                contents.append(data.region_maps[0])
+        items.create_all_items(self, contents)
+
+    def create_item(self, name: str) -> items.InazumaEleven3Item:
+        return items.create_item(self, name)
+
+    def get_filler_item_name(self) -> str:
+        return items.FILLER_ITEM
+
+    def fill_slot_data(self) -> dict[str, Any]:
+        goal = self.options.goal_chapter.value
+        # The client will send the goal when the story step reaches goal_story_step (research/ram_map.md).
+        return {"goal_chapter": goal, "goal_story_step": locations.chapter_end_step(goal)}

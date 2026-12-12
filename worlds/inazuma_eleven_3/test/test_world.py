@@ -1,0 +1,57 @@
+from collections import Counter
+
+from ..items import ITEM_NAME_TO_ID, PROGRESSION_ITEMS
+from ..location_data import CHESTS, ITEMS, POINTS, STORY_MATCHES
+from ..locations import LOCATION_NAME_TO_ID, included_chapter_ends, included_chests, included_matches
+from . import InazumaEleven3TestBase
+
+
+class WorldContents:
+    """Checks shared by the goal chapters (mixed into a test base)."""
+
+    def check_locations_and_pool(self) -> None:
+        goal = self.world.options.goal_chapter.value
+        names = {location.name for location in self.multiworld.get_locations(self.player) if location.address}
+        expected = ({data.name for data in included_chests(goal)} | {data.name for data in included_matches(goal)}
+                    | {f"Chapter {chapter} Complete" for chapter in included_chapter_ends(goal)})
+        self.assertEqual(expected, names)
+        pool = Counter(item.name for item in self.multiworld.itempool if item.player == self.player)
+        self.assertEqual(len(names), sum(pool.values()))
+        self.assertGreaterEqual(pool, Counter(data.contents[0] for data in included_chests(goal)))
+        for data in included_chests(goal):
+            for key in data.keys:
+                self.assertGreaterEqual(pool[key], 1, key)
+            if data.region_maps:
+                self.assertTrue(any(pool[name] for name in data.region_maps), data)
+
+
+class TestWholeStory(WorldContents, InazumaEleven3TestBase):
+    def test_contents(self) -> None:
+        self.check_locations_and_pool()
+
+
+class TestChapterOne(WorldContents, InazumaEleven3TestBase):
+    options = {"goal_chapter": 1}
+
+    def test_contents(self) -> None:
+        self.check_locations_and_pool()
+        self.assertTrue(all(data.chapter == 1 for data in included_chests(1)))
+
+
+class TestData(InazumaEleven3TestBase):
+    run_default_tests = False
+
+    def test_ids_are_unique(self) -> None:
+        self.assertEqual(len(ITEM_NAME_TO_ID), len(set(ITEM_NAME_TO_ID.values())))
+        self.assertEqual(len(LOCATION_NAME_TO_ID), len(set(LOCATION_NAME_TO_ID.values())))
+
+    def test_chest_contents_are_items(self) -> None:
+        for data in CHESTS:
+            self.assertIn(data.contents[0], ITEM_NAME_TO_ID, data)
+            for name in (*data.keys, *data.region_maps):
+                self.assertIn(name, PROGRESSION_ITEMS, data)
+
+    def test_points_and_matches(self) -> None:
+        self.assertTrue(all(name in ITEM_NAME_TO_ID for name in POINTS))
+        self.assertTrue(all(1 <= data.chapter <= 10 for data in STORY_MATCHES))
+        self.assertTrue(all(kind for _, kind in ITEMS.values()))

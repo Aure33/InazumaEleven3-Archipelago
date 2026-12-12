@@ -1,0 +1,181 @@
+"""Génère worlds/inazuma_eleven_3/location_data.py à partir du jeu 3DS *Team Ogre Attacks!* (issue #12).
+
+    research/.venv/bin/python research/scripts/build_world_data.py          # écrit le fichier
+    research/.venv/bin/python research/scripts/build_world_data.py --check  # vérifie qu'il est à jour
+
+Repris de l'outil d'IE2. Seuls des noms officiels anglais et des nombres vont dans le fichier généré. Sources :
+`extract_rom_data.Rom` (coffres, cartes, carte générale, objets, C17–C23) et `story_steps.Story` (matchs, C24).
+Choix (D17–D25) : coffres de l'histoire seulement ; un coffre sans chapitre, d'après la fin, ou d'une région ouverte
+par une scène annexe n'est pas un lieu (D22, D24) ; un coffre d'une région ouverte par une carte de région l'exige
+(D23) ; un coffre derrière une porte exige sa clé.
+"""
+from __future__ import annotations
+
+import sys
+from collections import Counter
+
+from extract_rom_data import AFTER_ENDING, CATEGORIES, REPO, Rom
+from rom3ds import Game
+from story_steps import STORY_MATCHES, Story
+
+OUTPUT = REPO / "worlds" / "inazuma_eleven_3" / "location_data.py"
+KINDS = {0x01: "heal", 0x02: "heal", 0x03: "heal", 0x0E: "formation", 0x0F: "manual", 0x11: "formation",
+         0x12: "manual", 0x15: "kit", 0x16: "boots", 0x17: "gloves", 0x18: "bracelet", 0x19: "pendant"}
+REGION_MAPS = (31, 32, 33, 34, 35)
+"""Map of Osaka, Naniwa Land, Nara, Okinawa, Fukuoka : ouvrent une région de la carte du Japon (C20)."""
+DOOR_KEYS = (77, 78, 79, 80)
+"""Club room key, Gym key, Sweet shop key, Laboratory key : vérifiées par une porte (C21)."""
+TOKENS = (97, 98, 99)
+POINT_ITEMS = {512: "Friendship Points", 513: "Prestige Points"}
+LAST_CHAPTER = 10
+
+
+def kind_of(number: int, category: int) -> str:
+    if number in REGION_MAPS or number in DOOR_KEYS:
+        return "key"
+    if number in TOKENS:
+        return "token"
+    if category in (0x09, 0x0C):
+        return "story"
+    return KINDS.get(category, CATEGORIES.get(category, "other"))
+
+
+def build(rom: Rom, story: Story) -> str:
+    items = rom.items["en"]
+    door_keys = {}
+    for _, _, key, behind in rom.doors:
+        for chest in behind:
+            door_keys.setdefault(chest, set()).add(key)
+    region_maps = {name: number for number, name in ((n, items[n].name) for n in REGION_MAPS)}
+
+    chests = []
+    for chest in rom.chests.values():
+        if chest.content is None:
+            continue
+        requirement = rom.region_requirements.get(chest.maps[0], "")
+        if requirement:
+            maps_needed = tuple(sorted(requirement.split(", ")))
+            if not all(part in region_maps for part in maps_needed):
+                continue  # région ouverte par une scène annexe : pas un lieu (D24)
+            chapter = chest.chapter if chest.chapter is not None and chest.chapter < AFTER_ENDING else 1
+        else:
+            if chest.chapter is None or chest.chapter >= AFTER_ENDING:
+                continue  # sans chapitre ou après la fin : pas un lieu (D22)
+            maps_needed, chapter = (), chest.chapter
+        chests.append((chest, chapter, maps_needed, tuple(sorted(door_keys.get(chest.number, ())))))
+
+    pool_numbers = {chest.content[0] for chest, *_ in chests} | set(REGION_MAPS) | set(DOOR_KEYS)
+    base_names = Counter(items[n].name for n in pool_numbers if n in items and n not in POINT_ITEMS)
+
+    def item_name(number: int) -> str:
+        name = items[number].name
+        return f"{name} ({number})" if base_names[name] > 1 else name
+
+    item_rows = {item_name(n): (n, kind_of(n, items[n].category)) for n in sorted(pool_numbers)
+                 if n in items and n not in POINT_ITEMS}
+    points = {}
+
+    def content_name(number: int, quantity: int) -> str:
+        if number in POINT_ITEMS:
+            name = f"{quantity} {POINT_ITEMS[number]}"
+            points[name] = (POINT_ITEMS[number], quantity)
+            return name
+        return item_name(number)
+
+    chest_rows = []
+    used_names: Counter[str] = Counter()
+    for chest, chapter, maps_needed, keys in sorted(chests, key=lambda row: row[0].number):
+        number, quantity = chest.content
+        content = content_name(number, quantity)
+        place = rom.map_names.get(chest.maps[0], chest.maps[0])
+        name = f"{place} - {content}"
+        used_names[name] += 1
+        if used_names[name] > 1:
+            name = f"{name} ({used_names[name]})"
+        chest_rows.append((name, chest.number, chest.maps[0], chapter, (content, 1 if number in POINT_ITEMS else quantity),
+                           tuple(item_name(k) for k in keys), maps_needed))
+
+    match_rows = []
+    seen_matches: set[int] = set()
+    team_count: Counter[str] = Counter()
+    for scene in story.scenes:
+        for match in scene.matches:
+            if match not in STORY_MATCHES or match in seen_matches or not scene.steps or not 1 <= scene.chapter <= LAST_CHAPTER:
+                continue
+            seen_matches.add(match)
+            team = story.opponents.get(match, "?")
+            team_count[team] += 1
+            name = f"{team} Match" + (f" ({team_count[team]})" if team_count[team] > 1 else "")
+            match_rows.append((name, match, scene.chapter, max(scene.steps)))
+
+    lines = [
+        '"""Game data of the world, generated by research/scripts/build_world_data.py from the ROM: do not edit by hand.',
+        "",
+        "Item and place names are the official English names of the European release (Team Ogre Attacks!).",
+        '"""',
+        "from typing import NamedTuple",
+        "",
+        "",
+        "class ChestData(NamedTuple):",
+        "    name: str",
+        "    number: int",
+        '    """Chest number: its bit in the opened-chest table (research/ram_map.md)."""',
+        "    map: str",
+        "    chapter: int",
+        '    """Story chapter from which the chest can be reached (an estimate from the game scripts, research C19, C23)."""',
+        "    contents: tuple[str, int]",
+        '    """Original contents (item name, quantity), put in the item pool."""',
+        "    keys: tuple[str, ...]",
+        '    """Keys needed by the locked door on the way (all of them)."""',
+        "    region_maps: tuple[str, ...]",
+        '    """Region maps that open the chest\'s region on the Japan map (any of them); empty if the story opens it."""',
+        "",
+        "",
+        "class MatchData(NamedTuple):",
+        "    name: str",
+        "    number: int",
+        '    """Entry of the game\'s match table (games.dat)."""',
+        "    chapter: int",
+        "    story_step: int",
+        '    """The location is done once the story step reaches this value (read in the game scripts)."""',
+        "",
+        "",
+        "ITEMS: dict[str, tuple[int, str]] = {",
+        "    # name: (item number, which is also its slot in the inventory, kind)",
+        *[f"    {name!r}: ({number}, {kind!r})," for name, (number, kind) in item_rows.items()],
+        "}",
+        "",
+        "POINTS: dict[str, tuple[str, int]] = {",
+        *[f"    {name!r}: ({kind!r}, {amount})," for name, (kind, amount) in sorted(points.items(),
+                                                                                 key=lambda p: (p[1][0], p[1][1]))],
+        "}",
+        "",
+        "CHESTS: tuple[ChestData, ...] = (",
+        *[f"    ChestData({name!r}, {number}, {code!r}, {chapter}, {contents!r}, {keys!r}, {maps!r}),"
+          for name, number, code, chapter, contents, keys, maps in chest_rows],
+        ")",
+        "",
+        "STORY_MATCHES: tuple[MatchData, ...] = (",
+        *[f"    MatchData({name!r}, {number}, {chapter}, {step})," for name, number, chapter, step in match_rows],
+        ")",
+        "",
+    ]
+    return "\n".join(lines)
+
+
+def main(argv: list[str]) -> None:
+    with Game() as game:
+        rom = Rom(game)
+        content = build(rom, Story(rom))
+    if argv[:1] == ["--check"]:
+        if not OUTPUT.exists() or OUTPUT.read_text(encoding="utf-8") != content:
+            raise SystemExit(f"{OUTPUT} n'est pas à jour : relancer build_world_data.py")
+        print("à jour")
+    else:
+        OUTPUT.parent.mkdir(parents=True, exist_ok=True)
+        OUTPUT.write_text(content, encoding="utf-8")
+        print(f"écrit {OUTPUT} ({content.count(chr(10))} lignes)")
+
+
+if __name__ == "__main__":
+    main(sys.argv[1:])
