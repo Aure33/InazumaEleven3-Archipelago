@@ -28,6 +28,10 @@ IE1 C81)**, score et chrono, compteurs de Défis, points (motivation / amitié o
 | **Scène occupée** | FCRAM | **0x72DEA18** | u32 | ✅ | 1 pendant les scènes et dialogues de l'ouverture, 0 au contrôle de Mark et menu ouvert (photos de 2 lancements, puis `watch` sur une nouvelle partie) ; même motif qu'IE1 C71 (C26) | 2026-12-12 |
 | **Étape de scène** | FCRAM | **0x72DEA30** | u32 | 🟡 | 2, 3, 4, 1 pendant les scènes, 0 au contrôle (même essai) | 2026-12-12 |
 | Partie chargée ? | FCRAM | 0x72DEA28 | u32 | 🔍 | 0 à l'écran titre, 1 après la 1re scène ; 0 juste après Continue | 2026-12-12 |
+| **Fiche d'un joueur de l'équipe**, emplacement s (0 = premier de la liste) | FCRAM | **0x12BFF80** + 0x6C × s | 0x6C par joueur | ✅ | bissection par écriture : 31 à 0x12BFF80 → « Experience 31 » au menu (C35) | 2026-12-12 |
+| — Expérience totale | FCRAM | fiche + 0x00 | u32 | ✅ | écrit 30 → 31 / 45 (menu de Mark), 7 (Nathan, emplacement 1), 9 (Kevin, 2) ; le niveau ne suit pas tout seul | 2026-12-12 |
+| — PV / PT actuels | FCRAM | fiche + 0x34 / + 0x36 | u16 chacun | 🟡 | égaux au menu sur 4 joueurs (36 / 94 Mark, 16 / 59 Nathan) ; pas écrits | 2026-12-12 |
+| — Niveau | FCRAM | fiche + 0x4A | u8 | ✅ | écrire 9 → « Lv. 9 » au menu (Mark et Nathan) ; les caractéristiques affichées ne changent pas | 2026-12-12 |
 | Position de Mark | FCRAM | ? | | 🔍 | Pas trouvée : la caméra (0x7B18 œil, 0xE504 matrice de vue) et les os de Mark dans un anneau d'animation (0x940000–0x9C0000, sans adresse fixe) sont connus, pas la vraie position (C30). Pas utile au client de la v1 | 2026-12-12 |
 | Carte en cours (texte `mrXXyYY`, vide à l'écran titre) — candidat 1 | FCRAM | 0x72DF008 | 8 | 🟡 | photos titre / prologue, 3 lancements EN, EN, FR (C13) ; reste à voir un changement de carte (#10) | 2026-12-12 |
 | Carte en cours — candidat 2 | FCRAM | 0x72DF3B8 | 8 | 🟡 | idem (C13) | 2026-12-12 |

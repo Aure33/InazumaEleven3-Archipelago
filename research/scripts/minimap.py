@@ -5,6 +5,7 @@ from __future__ import annotations
 import sys
 from pathlib import Path
 
+import numpy as np
 from PIL import Image
 
 sys.path.insert(0, str(Path(__file__).parent))
@@ -22,9 +23,41 @@ def marker(name: str) -> tuple[float, float] | None:
     return sum(p[0] for p in pts) / len(pts), sum(p[1] for p in pts) / len(pts)
 
 
+offset = [0.0, 0.0]  # défilement cumulé de la carte : monde = écran - offset
+_last: list = []
+
+
+def _map(name: str) -> np.ndarray:
+    im = Image.open(REMOTE_DIR / f"{name}.png").convert("L").crop((71, 41, 329, 214))
+    return np.asarray(im, dtype=float)
+
+
+def scroll(prev: np.ndarray, cur: np.ndarray) -> tuple[int, int]:
+    """Déplacement (dx, dy) du décor de la carte entre deux captures (corrélation de phase des contours)."""
+    fa, fb = (np.fft.fft2(np.abs(np.diff(a, axis=0, append=0)) + np.abs(np.diff(a, axis=1, append=0))) for a in (prev, cur))
+    r = fb * np.conj(fa)
+    corr = np.fft.ifft2(r / (np.abs(r) + 1e-9)).real
+    y, x = np.unravel_index(int(corr.argmax()), corr.shape)
+    h, w = corr.shape
+    return int(x if x <= w // 2 else x - w), int(y if y <= h // 2 else y - h)
+
+
+def track(name: str) -> None:
+    """Ajoute à `offset` le défilement depuis la capture précédente."""
+    cur = _map(name)
+    if _last:
+        dx, dy = scroll(_last[0], cur)
+        offset[0] += dx
+        offset[1] += dy
+    _last[:] = [cur]
+
+
 def where(name: str = "mm") -> tuple[float, float] | None:
+    """Place de Mark dans le « monde » de la carte (le défilement est retiré)."""
     walk.remote(f"shot {name}")
-    return marker(name)
+    track(name)
+    m = marker(name)
+    return None if m is None else (m[0] - offset[0], m[1] - offset[1])
 
 
 def probe(frames: int = 40) -> None:
