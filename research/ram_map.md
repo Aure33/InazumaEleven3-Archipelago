@@ -35,6 +35,7 @@ IE1 C81)**, score et chrono, compteurs de Défis, points (motivation / amitié o
 | Position de Mark | FCRAM | ? | | 🔍 | Pas trouvée : la caméra (0x7B18 œil, 0xE504 matrice de vue) et les os de Mark dans un anneau d'animation (0x940000–0x9C0000, sans adresse fixe) sont connus, pas la vraie position (C30). Pas utile au client de la v1 | 2026-12-12 |
 | Carte en cours (texte `mrXXyYY`, vide à l'écran titre) — candidat 1 | FCRAM | 0x72DF008 | 8 | 🟡 | photos titre / prologue, 3 lancements EN, EN, FR (C13) ; reste à voir un changement de carte (#10) | 2026-12-12 |
 | Carte en cours — candidat 2 | FCRAM | 0x72DF3B8 | 8 | 🟡 | idem (C13) | 2026-12-12 |
+| Instruction « copie du gain d'expérience » (`mov r4, r2` = `02 40 A0 E1`), remplacée par `exp_multiplier` | FCRAM | 0x6FD9F2C | 4 | 🟡 | module `ina_main3ogre.cro` + 0xBF2C (C36) ; lue dans les photos, écriture pas essayée | 2026-12-12 |
 
 ## Langues et versions (#11, C27)
 

@@ -5,6 +5,8 @@ This file lists the notable changes to the world. Versions follow `world_version
 
 ## Unreleased
 
+- Option **Experience Multiplier** (x1.25 to x5): the client multiplies the experience your players gain. Not tested in
+  game yet.
 - **PopTracker pack** (`inazuma_eleven_3_poptracker.zip`, built by `tools/build_poptracker.py`): chests by room, story
   matches and chapter ends, keys and region maps, availability from the logic, autotracking; it follows the area you are
   in (the client stores the current map and chapter in the server's data storage). No room pictures yet.

@@ -4,9 +4,11 @@ from .. import ram
 from ..client import (CHEST_CONTENTS, DOOR_KEY_IDS, STORY_STEPS, Snapshot, chest_opened, done_locations, in_game,
                       key_quantities, newly_opened, received_writes, release_of, tracker_keys,
                       chapter_of)
+from ..experience import EXP_WORDS, exp_word, needs_patch
 from ..items import ITEM_NAME_TO_ID
 from ..location_data import STORY_MATCHES
 from ..locations import CHAPTER_ID_BASE, CHEST_ID_BASE, LOCATION_NAME_TO_ID
+from ..options import ExpMultiplier
 
 
 def snapshot(step: int = 10040, chests: bytes = bytes(128), inventory: bytes = bytes(1024), counter: int = 0,
@@ -30,6 +32,14 @@ class TestClient(TestCase):
         keys = tracker_keys(0, 2)
         self.assertEqual("inazuma_eleven_3_map_0_2", keys["map"])
         self.assertEqual("inazuma_eleven_3_chapter_0_2", keys["chapter"])
+
+    def test_exp_multiplier_words(self) -> None:
+        self.assertEqual(set(ExpMultiplier.name_lookup), set(EXP_WORDS))
+        self.assertEqual(bytes.fromhex("0240a0e1"), exp_word(100))  # the game's own instruction
+        self.assertTrue(needs_patch(exp_word(100), 200))
+        self.assertTrue(needs_patch(exp_word(200), 100))  # a seed without the option after one with it
+        self.assertFalse(needs_patch(exp_word(200), 200))
+        self.assertFalse(needs_patch(bytes(4), 200))  # unknown code is left alone
 
     def test_in_game(self) -> None:
         self.assertTrue(in_game(b"mr88b41\0"))
