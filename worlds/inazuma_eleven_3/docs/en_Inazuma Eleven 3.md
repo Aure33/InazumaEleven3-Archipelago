@@ -1,0 +1,23 @@
+# Inazuma Eleven 3
+
+**Development version: the world generates, but there is no game client yet. It cannot be played in a multiworld.**
+
+## What is randomized?
+
+The contents of the treasure chests, the story matches and the chapter completions are checks. The original items of
+the chests are shuffled into the multiworld. The world is made for the European 3DS release *Team Ogre Attacks!*;
+*Bomb Blast* and *Lightning Bolt* are planned (they share the same game program).
+
+Chests that only appear after the end of the story, or in regions whose opening is not understood yet, are not
+locations yet.
+
+## What items are progression?
+
+- The **region maps** (Map of Nara, Map of Osaka, Map of Naniwa Land, Map of Fukuoka, Map of Okinawa): used from the
+  bag, they open a region of the Japan map, with its chests.
+- The **door keys** (Club room key, Gym key, Sweet shop key, Laboratory key): the game checks them in the bag at a
+  locked door.
+
+## What is the goal?
+
+The end of the chapter set by **Goal Chapter** (10, the default, is the whole story: beat Little Gigantes).
