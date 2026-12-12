@@ -9,10 +9,14 @@ Encore) with the BizHawk Client of Archipelago.
 - [BizHawk](https://tasvideos.org/BizHawk/ReleaseHistory) 2.10 or later (3DS core Encore, OpenGL 4.3).
 - Your own decrypted copy of *Inazuma Eleven 3: Team Ogre Attacks!* (Europe), dumped from your cartridge.
 
-## Playing (no launch file yet)
+## Playing
 
 1. Put `inazuma_eleven_3.apworld` in the `custom_worlds` folder of Archipelago.
-2. Open your ROM in BizHawk, then **Tools > Lua Console > Script > Open Script** and choose
-   `connector_bizhawk_generic.lua` in the `data/lua` folder of Archipelago.
-3. Start **BizHawk Client** from the Archipelago Launcher and connect to the room.
+2. Generate and host the multiworld. You receive a `.apie3` file.
+3. In the Archipelago Launcher, use "Open Patch" and choose your `.apie3` file. The first time, it asks for your ROM
+   (the decrypted `.3ds` dump of your European cartridge, any of the three games). It then copies the ROM (about 2 GiB,
+   a few seconds), starts BizHawk with the connector script, and opens the BizHawk Client. You can delete the copy once
+   the multiworld is over.
+   (Without the launch file: open your ROM in BizHawk, then **Tools > Lua Console > Script > Open Script** and choose
+   `connector_bizhawk_generic.lua` in the `data/lua` folder of Archipelago, then start **BizHawk Client**.)
 4. Start a **new game**: the items received are kept in your save, so a game played before Archipelago would mix up.

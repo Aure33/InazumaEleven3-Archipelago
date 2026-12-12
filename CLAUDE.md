@@ -80,9 +80,9 @@ Premier regard sur les ROM : [research/etude_rom.md](research/etude_rom.md). Dé
     les 3 versions (C26, C27).
   - **#12 fait** : world minimal (`worlds/inazuma_eleven_3`, données par `build_world_data.py`, D28), lié au clone
     d'Archipelago (`.git/info/exclude`).
-  - **#13 en partie** : client minimal essayé en réel (C28, D29) ; `.apie3` attend le choix de l'utilisateur (D30).
+  - **#13 en partie** : client minimal essayé en réel (C28, D29) ; `.apie3` fait (D31, patch vide qui copie la ROM de 2 Gio, choix de l'utilisateur).
   - **À faire ensuite** : fin de #10 (un vrai coffre ouvert : Mark est bloqué dans la rue du futur, matchs, défis),
-    fin de #13 (rechargement, `.apie3`), #14 (histoire entière), puis M6–M8.
+    fin de #13 (rechargement sans doublon), #14 (histoire entière), puis M6–M8.
 
 ## Gestion de projet
 - Kanban : <https://github.com/users/Aure33/projects/5>.
