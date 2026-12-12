@@ -76,8 +76,11 @@ Premier regard sur les ROM : [research/etude_rom.md](research/etude_rom.md). Dé
   - **#7 fait** : carte générale (24 régions, ouvertures), chapitre des cartes par le graphe (C22, C23, D24).
   - **#8 fait** : `story_flow.md` (matchs, fin = Little Gigantes, après-jeu jusqu'à Team Ogre, C24, D25).
   - **#9 fait** : étape de l'histoire à FCRAM 0x72D5018 ✅ (C25) ; l'ouverture dans le futur = chapitre 1.
-  - **À faire ensuite** :
-    #10–#11 en jeu (*Bomb Blast* et *Lightning Bolt* sont copiées).
+  - **#10 en partie, #11 fait** : inventaire, points, compteur libre, scène ✅ ; mêmes adresses en français et dans
+    les 3 versions (C26, C27).
+  - **#12 fait** : world minimal (`worlds/inazuma_eleven_3`, données par `build_world_data.py`, D28), lié au clone
+    d'Archipelago (`.git/info/exclude`). Pas encore de client.
+  - **À faire ensuite** : fin de #10 (un vrai coffre ouvert, matchs, défis), #13 (client minimal + `.apie3`).
 
 ## Gestion de projet
 - Kanban : <https://github.com/users/Aure33/projects/5>.
@@ -107,7 +110,9 @@ Premier regard sur les ROM : [research/etude_rom.md](research/etude_rom.md). Dé
   - `tools/check_no_game_files.sh` ;
   - `uvx ruff check research tools` ;
   - `research/.venv/bin/python -m pytest -q research/tests` ;
-  - plus tard, les tests du world et `tools/mass_seeds.py` (à reprendre d'IE2 au jalon M3).
+  - tests du world : `cd ~/Coding/ArchipelagoRom/Archipelago && AP_TEST_WORLDS=inazuma_eleven_3 .venv/bin/python -m pytest -q
+    worlds/inazuma_eleven_3/test test/general` ;
+  - `research/.venv/bin/python research/scripts/build_world_data.py --check` et `python3 tools/mass_seeds.py --count 60`.
 - Le dépôt GitHub est **privé**. S'il devient public un jour : aucun chemin personnel, adresse de room, nom de joueur
   ou adresse mail dans les issues et commits.
 
