@@ -9,5 +9,7 @@ This file lists the notable changes to the world. Versions follow `world_version
   the story matches and the chapter completions are checks; region maps and door keys are progression; option
   **Goal Chapter** (10 = the whole story, beat Little Gigantes).
 - First BizHawk client for the 3DS game (BizHawk's 3DS core): received items go to the bag or the points, story
-  matches, chapter completions and opened chests are sent, the goal is detected. Tried by the developer only; no
-  `.apie3` launch file yet (open BizHawk with the ROM and the connector script, then the BizHawk Client).
+  matches, chapter completions and opened chests are sent, the goal is detected. Tried by the developer only.
+- **`.apie3` launch file**: opening it in the Launcher copies your own ROM (about 2 GiB; delete the copy after the
+  multiworld), starts BizHawk with the connector script and the BizHawk Client. The ROM is checked by its header (the
+  three European cartridges are accepted).

@@ -1,4 +1,5 @@
-from typing import Any
+import os
+from typing import Any, ClassVar
 
 from BaseClasses import Tutorial
 from worlds.AutoWorld import WebWorld, World
@@ -6,6 +7,7 @@ from worlds.AutoWorld import WebWorld, World
 from . import client as client  # importing the module registers the BizHawk client
 from . import items, locations, regions, rules
 from .options import InazumaEleven3Options
+from .rom import InazumaEleven3ProcedurePatch, InazumaEleven3Settings
 
 
 class InazumaEleven3WebWorld(WebWorld):
@@ -34,6 +36,8 @@ class InazumaEleven3World(World):
     web = InazumaEleven3WebWorld()
     options_dataclass = InazumaEleven3Options
     options: InazumaEleven3Options
+    settings_key = "inazuma_eleven_3_settings"
+    settings: ClassVar[InazumaEleven3Settings]
 
     item_name_to_id = items.ITEM_NAME_TO_ID
     location_name_to_id = locations.LOCATION_NAME_TO_ID
@@ -64,6 +68,12 @@ class InazumaEleven3World(World):
 
     def get_filler_item_name(self) -> str:
         return items.FILLER_ITEM
+
+    def generate_output(self, output_directory: str) -> None:
+        # The patch holds no change to the game: opening it starts BizHawk with the ROM and the BizHawk Client.
+        patch = InazumaEleven3ProcedurePatch(player=self.player, player_name=self.player_name)
+        patch.write(os.path.join(output_directory,
+                                 f"{self.multiworld.get_out_file_name_base(self.player)}{patch.patch_file_ending}"))
 
     def fill_slot_data(self) -> dict[str, Any]:
         goal = self.options.goal_chapter.value
