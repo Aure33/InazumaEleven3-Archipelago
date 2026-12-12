@@ -141,3 +141,34 @@ def test_minimap_names() -> None:
 
     code = [Instruction(20, 0x4037, (), ())]
     assert minimap_names(code, {20: [(3, b"Future - Street"), (2, b"mr88b41_mn")]}) == {"mr88b41": "Future - Street"}
+
+
+def test_exchange_script_opens_a_region_or_a_team() -> None:
+    from extract_rom_data import read_exchange
+    from ssd import Instruction
+
+    region = [Instruction(1, 0x4054, (1, 1, 1), (1, 6, 6)), Instruction(2, 0x4054, (1, 1, 1), (127, 127, 65542)),
+              Instruction(3, 0x40A5, (1, 1), (31, 1))]
+    exchange = read_exchange(35500001, region, ["You can now go to Osaka."])
+    assert (exchange.item, exchange.regions, exchange.teams, exchange.min_step) == (31, (6,), (), None)
+    ticket = [Instruction(1, 0x7006, (1, 6), (50000, 65541)), Instruction(2, 0x40BE, (1, 1, 1, 1), (7, 2, 0, 0)),
+              Instruction(3, 0x40A5, (1, 1), (41, 1))]
+    exchange = read_exchange(35500011, ticket, [])
+    assert (exchange.item, exchange.regions, exchange.teams, exchange.min_step) == (41, (), (7,), 50000)
+    assert read_exchange(1, [Instruction(1, 0x404B, (1, 1), (5, 1))], []) is None
+
+
+def test_item_operations_skip_variable_items() -> None:
+    from extract_rom_data import item_operations
+    from ssd import Instruction
+
+    code = [Instruction(1, 0x404B, (1, 1), (96, 1)), Instruction(2, 0x409D, (5, 1), (0, 1)),
+            Instruction(3, 0x40A5, (1, 1), (88, 1))]
+    assert item_operations(code) == [("donne", 96), ("retire", 88)]
+
+
+def test_reachable_avoids_the_door_side() -> None:
+    from extract_rom_data import reachable
+
+    links = {"a": [("b", 0)], "b": [("a", 0), ("c", 0), ("d", 80)], "c": []}
+    assert reachable("b", links, avoid=["a"]) == {"b", "c"}

@@ -71,7 +71,9 @@ Premier regard sur les ROM : [research/etude_rom.md](research/etude_rom.md). Dé
   356 coffres posés (C17).
   - Nuit du 2026-12-12 : travail seul, journal [research/nuit_2026-12-12.md](research/nuit_2026-12-12.md).
   - **#5 fait** : coffres posés, lieux, chapitres (hypothèse avec source, C18, C19, D22).
-  - **À faire ensuite** : #6–#8 (clés / tickets / cartes de région, graphe des cartes, ordre de l'histoire), puis
+  - **#6 fait** : cartes de région = voyages (progression), tickets = équipes de compétition, 4 portes à clé (C20,
+    C21, D23).
+  - **À faire ensuite** : #7–#8 (graphe des cartes et carte du Japon, ordre de l'histoire), puis
     #9–#11 en jeu (*Bomb Blast* et *Lightning Bolt* sont copiées).
 
 ## Gestion de projet
