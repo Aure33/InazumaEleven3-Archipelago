@@ -75,8 +75,9 @@ Premier regard sur les ROM : [research/etude_rom.md](research/etude_rom.md). Dé
     C21, D23).
   - **#7 fait** : carte générale (24 régions, ouvertures), chapitre des cartes par le graphe (C22, C23, D24).
   - **#8 fait** : `story_flow.md` (matchs, fin = Little Gigantes, après-jeu jusqu'à Team Ogre, C24, D25).
+  - **#9 fait** : étape de l'histoire à FCRAM 0x72D5018 ✅ (C25) ; l'ouverture dans le futur = chapitre 1.
   - **À faire ensuite** :
-    #9–#11 en jeu (*Bomb Blast* et *Lightning Bolt* sont copiées).
+    #10–#11 en jeu (*Bomb Blast* et *Lightning Bolt* sont copiées).
 
 ## Gestion de projet
 - Kanban : <https://github.com/users/Aure33/projects/5>.

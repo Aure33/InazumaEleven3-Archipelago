@@ -2,11 +2,11 @@
 
 Produit par `research/scripts/story_steps.py` depuis *Team Ogre Attacks!* (anglais). **Lecture de la ROM, rien n'est encore vérifié en jeu** (#9). Constats : C24 de [decisions.md](decisions.md).
 
-- **Étape** = variable 65541 (chapitre × 10 000 + étape), comme IE2. Ordre des scènes : `DEBUG_SCRIPT_LIST.txt` ; les scènes `3250…` / `3251…` de The Ogre prennent le chapitre de la scène qui les précède (avant la 1re : prologue).
+- **Étape** = variable 65541 (chapitre × 10 000 + étape), comme IE2. Ordre des scènes : `DEBUG_SCRIPT_LIST.txt` ; les scènes `3250…` / `3251…` de The Ogre prennent le chapitre de la scène qui les précède (avant la 1re : chapitre 1, étapes 10xxx, C25) ; « prologue » = scènes `3212…` (étapes 120xxx).
 - **Matchs** : n° de fiche de `games.dat` et équipe adverse. Une scène lance souvent deux fois le même match (le match et sa reprise après une défaite, hypothèse d'IE2).
 - **Drapeaux** : région de la carte générale (Japon 1–10, Liocott 200 + n°, voir `rom_names.md`).
 - Scènes de la liste absentes de la ROM : `32010050`, `32010070`, `32059000`, `32051450`.
-- 134 scènes `32CC…` absentes de la liste, datées par leur numéro et placées à la fin de leur chapitre (leur ordre réel est inconnu).
+- 139 scènes `32CC…` absentes de la liste, datées par leur numéro et placées à la fin de leur chapitre (leur ordre réel est inconnu).
 - Chapitres : prologue, 1 à 10, puis 11 (une scène : après la fin).
 
 ## Jalons
@@ -76,8 +76,11 @@ Scènes qui lancent un match de l'histoire (fiches 1–29) ou finissent un chapi
 
 | Chapitre | Scène | Étape suivante | Matchs | Drapeaux | Dons | Enchaîne |
 |---|---|---|---|---|---|---|
-| prologue | `32500100` | 10070 |  |  |  |  |
-| prologue | `32510100` | 10070 |  |  |  |  |
+| prologue | `32120100` | 120200 |  |  |  |  |
+| prologue | `32120200` | 120300 |  |  |  |  |
+| prologue | `32120300` | 120400 |  |  |  |  |
+| 1 | `32500100` | 10070 |  |  |  |  |
+| 1 | `32510100` | 10070 |  |  |  |  |
 | 1 | `32010100` | 10150 |  |  |  |  |
 | 1 | `32010150` | 10200 |  |  |  |  |
 | 1 | `32010200` | 10300 |  |  | White boots |  |
