@@ -21,6 +21,14 @@ IE1 C81)**, score et chrono, compteurs de Défis, points (motivation / amitié o
 | Élément | Domaine | Adresse (Team Ogre Attacks! EU) | Taille | Statut | Comment trouvé | Date |
 |---|---|---|---|---|---|---|
 | **Étape de l'histoire** (variable de script 65541 : chapitre × 10 000 + étape) | FCRAM | **0x72D5018** | 4 (u32) | ✅ | 0 à l'écran titre, 10010 au début de la partie, 10040 au contrôle de Mark (`watch` sur une nouvelle partie, 2 lancements) ; la ROM concorde : `eve31010000` règle 10010, `eve32010010` 10040 (C25) | 2026-12-12 |
+| **Inventaire** : quantité de l'objet n | FCRAM | **0x72E7B10** + n | 1 octet par objet, n = 0–1023 | ✅ | 7 objets du début (Raimon kit, F-Basic, 3 formations B-, F-Three Top, F-Death Zone 2) à 1 sur 3 photos de 2 lancements ; écrire `05 03` aux objets 1 et 2 → « Mineral water 5 », « Sports drink 3 » dans le sac (C26) | 2026-12-12 |
+| **Points de prestige** / **d'amitié** | FCRAM | **0x72E7F30** / **0x72E7F34** | u32 chacun | ✅ | 100 et 10 au menu ; écrire 1234 et 56 → affichés au menu (C26). Juste après l'inventaire, comme IE2 | 2026-12-12 |
+| **Coffre n ouvert** | FCRAM | **0x72DEA40** + n // 8, bit n % 8 (nombre de coffres u32 = 1024 à 0x72DEA38) | 1 bit, 1024 coffres | 🟡 | Même forme qu'IE2 (u32 1024 puis 128 octets) ; bit posé par écriture, sauvegarde en jeu, redémarrage, Continue : relu (C26). **Reste à voir un vrai coffre s'ouvrir** | 2026-12-12 |
+| **Compteur des objets reçus** (octets libres sauvegardés) | FCRAM | **0x72DEABE** | u16 | ✅ | Octets 126–127 de la table des coffres = coffres 1008–1023, posés nulle part (les seuls octets libres voisins, C26). `AD DE` écrit, sauvegarde en jeu, redémarrage, Continue : relu `AD DE` | 2026-12-12 |
+| **Scène occupée** | FCRAM | **0x72DEA18** | u32 | ✅ | 1 pendant les scènes et dialogues de l'ouverture, 0 au contrôle de Mark et menu ouvert (photos de 2 lancements, puis `watch` sur une nouvelle partie) ; même motif qu'IE1 C71 (C26) | 2026-12-12 |
+| **Étape de scène** | FCRAM | **0x72DEA30** | u32 | 🟡 | 2, 3, 4, 1 pendant les scènes, 0 au contrôle (même essai) | 2026-12-12 |
+| Partie chargée ? | FCRAM | 0x72DEA28 | u32 | 🔍 | 0 à l'écran titre, 1 après la 1re scène ; 0 juste après Continue | 2026-12-12 |
+| Position de Mark | FCRAM | ? | | 🔍 | Pas trouvée : les copies de X trouvées (0xD5337C…) vont avec la caméra. Pas utile au client de la v1 | 2026-12-12 |
 | Carte en cours (texte `mrXXyYY`, vide à l'écran titre) — candidat 1 | FCRAM | 0x72DF008 | 8 | 🟡 | photos titre / prologue, 3 lancements EN, EN, FR (C13) ; reste à voir un changement de carte (#10) | 2026-12-12 |
 | Carte en cours — candidat 2 | FCRAM | 0x72DF3B8 | 8 | 🟡 | idem (C13) | 2026-12-12 |
 
@@ -33,4 +41,5 @@ Dossier `ie3_research\states\` (ordres `save <nom>` / `load <nom>`). Un état pa
 |---|---|---|---|---|
 | `ogre_00_titre` | Team Ogre Attacks! EN | écran titre (« New Game ») | — | réglages D16 |
 | `ogre_ch01_01_futur` | Team Ogre Attacks! EN | ch. 1, étape 10040, contrôle de Mark (nom « AP ») | `mr88b41` Future - Street | |
+| (SaveRAM de recherche) | Team Ogre Attacks! EN | ch. 1, étape 10040, sauvegarde en jeu « a[ » | `mr88b41` | coffre 1 (bit) posé et compteur `AD DE` écrits avant la sauvegarde (C26) |
 | `ogre_ch01_01_futur_fr` | Team Ogre Attacks! FR (`CFGSystemLanguage` 2) | idem | `mr88b41` Futur - Rue | ne se charge qu'en français (C14) |
