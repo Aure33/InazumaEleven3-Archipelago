@@ -1,0 +1,63 @@
+from unittest import TestCase
+
+from .. import ram
+from ..client import (CHEST_CONTENTS, DOOR_KEY_IDS, STORY_STEPS, Snapshot, chest_opened, done_locations, in_game,
+                      key_quantities, newly_opened, received_writes, release_of)
+from ..items import ITEM_NAME_TO_ID
+from ..location_data import STORY_MATCHES
+from ..locations import CHAPTER_ID_BASE, CHEST_ID_BASE, LOCATION_NAME_TO_ID
+
+
+def snapshot(step: int = 10040, chests: bytes = bytes(128), inventory: bytes = bytes(1024), counter: int = 0,
+             prestige: int = 100, friendship: int = 10) -> Snapshot:
+    return Snapshot(b"mr88b41\0", step, chests, inventory,
+                    {"Prestige Points": prestige, "Friendship Points": friendship}, counter)
+
+
+class TestClient(TestCase):
+    def test_release_from_the_code(self) -> None:
+        version = bytes.fromhex("0500a0e3")
+        self.assertEqual("Team Ogre Attacks!", release_of(ram.CODE_SIGNATURE, version))
+        self.assertEqual("Bomb Blast", release_of(ram.CODE_SIGNATURE, bytes.fromhex("0400a0e3")))
+        self.assertIsNone(release_of(bytes(8), version))
+        self.assertIsNone(release_of(ram.CODE_SIGNATURE, bytes.fromhex("0600a0e3")))
+
+    def test_in_game(self) -> None:
+        self.assertTrue(in_game(b"mr88b41\0"))
+        self.assertFalse(in_game(bytes(8)))
+
+    def test_chest_bits(self) -> None:
+        chests = bytearray(128)
+        chests[0] = 0x02
+        self.assertTrue(chest_opened(bytes(chests), 1))
+        self.assertFalse(chest_opened(bytes(chests), 0))
+        self.assertEqual([1], newly_opened(bytes(128), bytes(chests), [0, 1, 2]))
+
+    def test_done_locations(self) -> None:
+        match = STORY_MATCHES[0]
+        match_id = LOCATION_NAME_TO_ID[match.name]
+        chest_number = next(iter(CHEST_CONTENTS))
+        chests = bytearray(128)
+        chests[chest_number // 8] |= 1 << (chest_number % 8)
+        ids = {match_id, CHEST_ID_BASE + chest_number, CHAPTER_ID_BASE + 1}
+        self.assertEqual(set(), done_locations(snapshot(step=match.story_step - 1), ids))
+        self.assertEqual({match_id}, done_locations(snapshot(step=match.story_step), ids))
+        self.assertEqual({match_id, CHEST_ID_BASE + chest_number, CHAPTER_ID_BASE + 1},
+                         done_locations(snapshot(step=20000, chests=bytes(chests)), ids))
+        self.assertEqual(20000, STORY_STEPS[CHAPTER_ID_BASE + 1])
+
+    def test_received_writes(self) -> None:
+        water = ITEM_NAME_TO_ID["Mineral water"]
+        points = ITEM_NAME_TO_ID[next(name for name in ITEM_NAME_TO_ID if name.endswith("Prestige Points"))]
+        inventory = bytearray(1024)
+        inventory[water] = 98
+        quantities, totals = received_writes(snapshot(inventory=bytes(inventory), counter=1), [water, water, water, points])
+        self.assertEqual({water: 99}, quantities)  # capped
+        self.assertGreater(totals["Prestige Points"], 100)
+
+    def test_door_keys_follow_the_received_ones(self) -> None:
+        key = min(DOOR_KEY_IDS)
+        inventory = bytearray(1024)
+        inventory[key] = 1  # bought in a shop, never received
+        self.assertEqual({key: 0}, key_quantities(bytes(inventory), []))
+        self.assertEqual({}, key_quantities(bytes(inventory), [key]))
