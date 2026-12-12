@@ -212,7 +212,7 @@ def build_markdown(story: Story) -> str:
         "",
         (f"- **Étape** = variable {STORY_STEP} (chapitre × 10 000 + étape), comme IE2. Ordre des scènes : "
         "`DEBUG_SCRIPT_LIST.txt` ; les scènes `3250…` / `3251…` de The Ogre prennent le chapitre de la scène qui les "
-        "précède (avant la 1re : prologue)."),
+        "précède (avant la 1re : chapitre 1, étapes 10xxx, C25) ; « prologue » = scènes `3212…` (étapes 120xxx)."),
         ("- **Matchs** : n° de fiche de `games.dat` et équipe adverse. Une scène lance souvent deux fois le même match "
         "(le match et sa reprise après une défaite, hypothèse d'IE2)."),
         "- **Drapeaux** : région de la carte générale (Japon 1–10, Liocott 200 + n°, voir `rom_names.md`).",
