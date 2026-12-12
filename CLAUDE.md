@@ -59,6 +59,12 @@ Premier regard sur les ROM : [research/etude_rom.md](research/etude_rom.md). Dé
   toutes les données dans une archive Level-5 `archive_op.fa` (format `B123`), code dans `.code` et des modules `.cro`.
   - **À faire d'abord** : #18 (BizHawk lance-t-il le jeu ? domaines mémoire, télécommande Lua, états, traçage,
     adresses stables ?), puis #3 (étude de faisabilité, refaite pour la 3DS) et #4 (lire `archive_op.fa`).
+- 2026-12-12 : **#4 fait** (C7–C9, D14) : `ctr.py` (image 3DS), `level5.py` (archive `B123`, fiches brouillées),
+  `rom3ds.py` (fichiers par langue), `research/rom_names.md` (noms anglais et français). Les fichiers `data_iz` du DS
+  sont dans l'archive, mêmes formats : les outils DS (`ssd.py`, lecteurs d'IE2) servent tels quels.
+  - Préparation de #18 (sans émulateur) : le cœur Encore a les domaines `FCRAM`, `VRAM`, `DSP RAM`, `N3DS Extra RAM`,
+    **sans rappels mémoire ni registres** (traçage sans doute impossible : surveiller une adresse image par image et
+    lire le code ARM11 à la place) ; stylet 3DS relié à la souris dans `config.ini` (« 3DS Controller »).
 
 ## Gestion de projet
 - Kanban : <https://github.com/users/Aure33/projects/5>.

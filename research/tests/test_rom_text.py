@@ -42,3 +42,9 @@ def test_japanese_by_default() -> None:
 def test_stops_at_nul_and_marks_unknown_bytes() -> None:
     assert cstring(b"Lait\x00\x00junk", 0, 10) == "Lait"
     assert decode(b"a\xa5b", accents=True) == "a\\xa5b"
+
+
+def test_capital_accents_of_the_3ds_game() -> None:
+    assert decode(b"\xd9toffe des h\xbaros", accents=True) == "Étoffe des héros"
+    assert decode(b"\xdates-vous", accents=True) == "Êtes-vous"
+    assert decode(b"\xd2ge", accents=True) == "Âge"
