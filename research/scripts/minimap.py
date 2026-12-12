@@ -8,8 +8,8 @@ from pathlib import Path
 from PIL import Image
 
 sys.path.insert(0, str(Path(__file__).parent))
-import walk  # noqa: E402
-from paths import REMOTE_DIR  # noqa: E402
+import walk
+from paths import REMOTE_DIR
 
 RED = (255, 66, 90)
 
@@ -63,12 +63,11 @@ def goto(tx: float, ty: float, steps: int = 60, frames: int = 30, tol: float = 6
                 continue
             d0, d1 = math.hypot(dx, dy), math.hypot(tx - new[0], ty - new[1])
             if math.hypot(new[0] - cur[0], new[1] - cur[1]) > 3 and d1 < d0 + 2:
-                obs = math.degrees(math.atan2(new[1] - cur[1], new[0] - cur[0]))
-                pass
                 cur, moved = new, True
                 break
             cur = new
         print(i, "pos", tuple(round(v) for v in cur), "rot", round(rot), "ok" if moved else "bloqué")
+
 
 if __name__ == "__main__":
     if sys.argv[1:2] == ["goto"]:
