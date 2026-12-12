@@ -196,10 +196,11 @@ def map_codes(*texts: str) -> set[str]:
 def scene_chapters(script_list: str) -> dict[int, int]:
     """N° de scène de l'histoire → chapitre, d'après l'ordre de DEBUG_SCRIPT_LIST.txt (partie « -event- »).
 
-    Les scènes 32CCxxxx sont au chapitre CC. Les autres (3250xxxx, 3251xxxx : The Ogre) prennent le chapitre de la
-    scène 32CC qui les précède dans la liste, et le prologue (0) si elles sont avant la première."""
+    Les scènes 32CCxxxx sont au chapitre CC (3212xxxx : « prologue », étapes 120xxx). Les autres (3250xxxx, 3251xxxx :
+    The Ogre) prennent le chapitre de la scène 32CC qui les précède dans la liste, et le chapitre 1 si elles sont
+    avant la première : elles règlent les étapes 10xxx (C25)."""
     chapters: dict[int, int] = {}
-    current = PROLOGUE
+    current = 1
     events = script_list.split("-event-", 1)[-1]
     for line in events.splitlines():
         line = line.strip()
@@ -207,6 +208,9 @@ def scene_chapters(script_list: str) -> dict[int, int]:
             continue
         number = int(line)
         prefix, chapter = divmod(number // 10000, 100)
+        if prefix == STORY_SCENE and chapter == PROLOGUE_START:
+            chapters[number] = PROLOGUE
+            continue
         if prefix == STORY_SCENE and 1 <= chapter <= AFTER_ENDING:
             current = chapter
         chapters[number] = current
@@ -216,6 +220,8 @@ def scene_chapters(script_list: str) -> dict[int, int]:
 def numbered_chapter(script: int) -> int | None:
     """Chapitre d'une scène 32CCxxxx d'après son numéro (pour celles absentes de DEBUG_SCRIPT_LIST.txt)."""
     prefix, chapter = divmod(script // 10000, 100)
+    if prefix == STORY_SCENE and chapter == PROLOGUE_START:
+        return PROLOGUE
     return chapter if prefix == STORY_SCENE and 1 <= chapter <= AFTER_ENDING else None
 
 
@@ -255,8 +261,8 @@ class Mention:
 MIXED_REGIONS = {"mr88"}
 """Groupes de cartes qui mélangent des lieux sans rapport (mr88 : le futur du prologue, le manoir de Zoolan, des
 salles de Liocott) : pas de chapitre de région pour eux."""
-SEEN_IN_GAME = {"mr88b41": PROLOGUE}
-"""Cartes vues en jeu à un chapitre donné (C13 : mr88b41 « Future - Street » au prologue)."""
+SEEN_IN_GAME = {"mr88b41": 1}
+"""Cartes vues en jeu à un chapitre donné (C13, C25 : mr88b41 « Future - Street » au début, étape 10040 = chapitre 1)."""
 
 
 def date_maps(maps: Iterable[str], mentions: Iterable[Mention], after_ending: set[str]) -> dict[str, tuple[int, str]]:

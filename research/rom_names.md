@@ -1372,10 +1372,10 @@ Source : paquet `mr` (`mrXXyYY.mbld`, C17) ; nom du lieu = texte du repère de m
 | mr03b01 | Royal Academy | 1 | graphe : région 1 |  | mr03i01 |
 | mr03i01 | Royal Academy Gate | 1 | graphe : région 1 |  | mr03b01 |
 | mr07b03 | Raimon Gate | 1 | graphe : région 1 |  | mr19b01, mr19b02, mr19i01, mr19i03 |
-| mr07i01 | Governor’s Bunker | 4 | région |  | mr19i08 |
+| mr07i01 | Governor’s Bunker | 1 | région |  | mr19i08 |
 | mr07i02 | Mark’s Room | 1 | graphe : région 1 |  | mr02i12 |
 | mr07i03 | Hospital 1F | 1 | graphe : région 1 |  | mr01i27, mr01i29 |
-| mr07i06 | Outside Bunker | 4 | région |  | mr07i01, mr19i08 |
+| mr07i06 | Outside Bunker | 1 | région |  | mr07i01, mr19i08 |
 | mr08b01 | Umbrella Junior High | 1 | graphe : région 1 |  | mr00b01 |
 | mr09b01 | Deer Park | 5 | région | Map of Nara | mr09b02, mr09b04 |
 | mr09b02 | Deer Park - Statue | 5 | cité | Map of Nara | mr09b01 |
@@ -1654,10 +1654,10 @@ Source : paquet `mr` (`mrXXyYY.mbld`, C17) ; nom du lieu = texte du repère de m
 | mr35b12 | Sewer | après la fin | voisin |  | mr35b01, mr35b11 |
 | mr35i01 |  | ? | inconnu |  | mr35b01 |
 | mr88b01 | Zoolan’s Mansion | 9 | graphe : région 16 |  | mr27b01, mr88i01 |
-| mr88b02 | ??? | prologue | cité |  | mr88b03 |
+| mr88b02 | ??? | 1 | cité |  | mr88b03 |
 | mr88b03 | ??? | 10 | cité |  | mr88b02 |
 | mr88b40 | Future - Residential Area | après la fin | voisin |  | mr35b11, mr88b41 |
-| mr88b41 | Future - Street | prologue | vu en jeu |  | mr88b40, mr88b42 |
+| mr88b41 | Future - Street | 1 | vu en jeu |  | mr88b40, mr88b42 |
 | mr88b42 | Future - Laboratory | après la fin | voisin |  | mr88b41 |
 | mr88b51 | New River Bank | prologue | cité |  |  |
 | mr88i01 | Mansion Hallway | 9 | graphe : région 16 |  | mr88b01, mr88i08, mr88i09 |

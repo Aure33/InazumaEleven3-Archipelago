@@ -78,8 +78,8 @@ def test_chapter_starts_stop_at_debug() -> None:
 def test_scene_chapters_follow_the_debug_list() -> None:
     from extract_rom_data import scene_chapters
 
-    text = "-debug-\n39020000\n-event-\n32500100\n32010100\n32500120\n32020100\n"
-    assert scene_chapters(text) == {32500100: 0, 32010100: 1, 32500120: 1, 32020100: 2}
+    text = "-debug-\n39020000\n-event-\n32500100\n32010100\n32500120\n32120100\n32020100\n"
+    assert scene_chapters(text) == {32500100: 1, 32010100: 1, 32500120: 1, 32120100: 0, 32020100: 2}
 
 
 def test_chapter_start() -> None:
@@ -101,7 +101,7 @@ def test_date_maps_sources() -> None:
     assert dated["mr19b02"] == (2, "cité")  # pas avant le chapitre de son groupe
     assert dated["mr19b03"] == (2, "région")
     assert dated["mr16b20"] == (11, "après la fin")
-    assert dated["mr88b41"] == (0, "vu en jeu")
+    assert dated["mr88b41"] == (1, "vu en jeu")
 
 
 def test_spread_dates_takes_the_latest_neighbour_and_skips_keys() -> None:

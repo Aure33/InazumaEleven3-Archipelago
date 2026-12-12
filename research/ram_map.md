@@ -20,6 +20,7 @@ IE1 C81)**, score et chrono, compteurs de Défis, points (motivation / amitié o
 
 | Élément | Domaine | Adresse (Team Ogre Attacks! EU) | Taille | Statut | Comment trouvé | Date |
 |---|---|---|---|---|---|---|
+| **Étape de l'histoire** (variable de script 65541 : chapitre × 10 000 + étape) | FCRAM | **0x72D5018** | 4 (u32) | ✅ | 0 à l'écran titre, 10010 au début de la partie, 10040 au contrôle de Mark (`watch` sur une nouvelle partie, 2 lancements) ; la ROM concorde : `eve31010000` règle 10010, `eve32010010` 10040 (C25) | 2026-12-12 |
 | Carte en cours (texte `mrXXyYY`, vide à l'écran titre) — candidat 1 | FCRAM | 0x72DF008 | 8 | 🟡 | photos titre / prologue, 3 lancements EN, EN, FR (C13) ; reste à voir un changement de carte (#10) | 2026-12-12 |
 | Carte en cours — candidat 2 | FCRAM | 0x72DF3B8 | 8 | 🟡 | idem (C13) | 2026-12-12 |
 
@@ -31,5 +32,5 @@ Dossier `ie3_research\states\` (ordres `save <nom>` / `load <nom>`). Un état pa
 | Nom | Version | Étape | Où | Remarque |
 |---|---|---|---|---|
 | `ogre_00_titre` | Team Ogre Attacks! EN | écran titre (« New Game ») | — | réglages D16 |
-| `ogre_ch00_01_prologue` | Team Ogre Attacks! EN | prologue, contrôle de Mark (nom « AP ») | `mr88b41` Future - Street | |
-| `ogre_ch00_01_prologue_fr` | Team Ogre Attacks! FR (`CFGSystemLanguage` 2) | idem | `mr88b41` Futur - Rue | ne se charge qu'en français (C14) |
+| `ogre_ch01_01_futur` | Team Ogre Attacks! EN | ch. 1, étape 10040, contrôle de Mark (nom « AP ») | `mr88b41` Future - Street | |
+| `ogre_ch01_01_futur_fr` | Team Ogre Attacks! FR (`CFGSystemLanguage` 2) | idem | `mr88b41` Futur - Rue | ne se charge qu'en français (C14) |
