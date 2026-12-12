@@ -104,3 +104,17 @@ Les numéros d'IE1 et d'IE2 sont cités « IE1 Cn » / « IE2 Cn » (journaux
 | # | Décision / constat | Raison |
 |---|---|---|
 | C25 | **Étape de l'histoire (variable 65541) à FCRAM 0x72D5018** (u32) : 0 à l'écran titre, 10010 au lancement de la partie, 10040 au contrôle de Mark dans la rue du futur (`watch`, deux lancements) ; la ROM concorde (`eve31010000` règle 10010, `eve32010010` 10040, `eve32500100` règlera 10070). Donc **l'ouverture dans le futur de The Ogre est le chapitre 1** (étapes 10xxx) ; le « prologue » d'`EVENTINFO.TXT` (`eve31120000`, scènes `3212…`, étapes 120000–120400, carte `mr88b51` New River Bank) est autre chose (jamais vu en jeu). Générateurs corrigés : les scènes `3250…` d'avant la 1re scène 32CC sont au chapitre 1. Pas de rappels mémoire sur ce cœur (C11) : le traçage de #9 est remplacé par `watch`. États renommés `ogre_ch01_01_futur` / `_fr` | Essais à la télécommande, `story_flow.md` |
+
+## 2026-12-12 (nuit) — Carte mémoire, 1re partie (issue #10)
+
+| # | Décision / constat | Raison |
+|---|---|---|
+| C26 | **Adresses trouvées** (détail dans `ram_map.md`) : inventaire FCRAM 0x72E7B10 + n (1 octet par objet, écrire la quantité suffit, comme IE1 C44) ✅ ; points de prestige / d'amitié 0x72E7F30 / 0x72E7F34 ✅ ; table des coffres : u32 1024 à 0x72DEA38 puis 1 bit par coffre à 0x72DEA40 (forme d'IE2), **sauvegardée** 🟡 ; **compteur des objets reçus : u16 à 0x72DEABE** (bits des coffres 1008–1023, posés nulle part ; seuls octets libres voisins de la table, les coffres vont jusqu'à 1001) ✅ ; scène occupée 0x72DEA18 ✅ et étape de scène 0x72DEA30 🟡 (motif d'IE1 C71 : (1, 2) en scène, (0, 0) au contrôle). Menu : X ; sauvegarde : menu → Save → toucher l'emplacement. L'écran titre d'une partie sauvegardée propose **« Connect »** (sans fil, à étudier avant d'en faire un lieu, IE2 C103) | Essais à la télécommande ; sauvegarde de recherche « a[ » |
+| D26 | **Le compteur des objets reçus est un u16** (0x72DEABE), pas un u32 comme IE1 / IE2 : 65 535 objets suffisent pour une partie | C26 : pas 4 octets libres de suite dans la table des coffres |
+
+## 2026-12-12 (nuit) — Langues et autres versions (issue #11)
+
+| # | Décision / constat | Raison |
+|---|---|---|
+| C27 | **Les adresses trouvées sont les mêmes en français et dans *Bomb Blast* et *Lightning Bolt*** (étape, carte, table des coffres, compteur libre, scène, inventaire, points), comme le laissait prévoir le module de jeu commun (C16). Les trois versions commencent différemment : *Team Ogre Attacks!* dans la rue du futur (`mr88b41`, étapes 10010 → 10040), *Bomb Blast* dans une forêt `mr88b02` (10050 → 10070, personnage Helio), *Lightning Bolt* sur `mr24b02` (10050). Empreintes BizHawk : Ogre `ADEFE267…`, Bomb Blast `D8FDAA1E…`, Lightning Bolt `8B14A79B…` | Essais à la télécommande sur les trois cartouches (copies de Claude) |
+| D27 | **Le client aura une seule table d'adresses pour les trois versions et les langues** ; il reconnaît la version par l'empreinte de la ROM (ou le code produit), seulement pour choisir les données propres à la version (lieux, histoire), pas les adresses | C27 ; D20 |
