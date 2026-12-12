@@ -1,4 +1,5 @@
--- Télécommande de BizHawk pour la recherche (Inazuma Eleven, cœur melonDS ; reprise d'Attack of the Saiyans).
+-- Télécommande de BizHawk pour la recherche (Inazuma Eleven ; reprise d'Attack of the Saiyans). Marche avec le cœur
+-- 3DS Encore (domaine « FCRAM », jeu du world, D10) et le cœur DS melonDS (domaine « Main RAM », ROM de référence).
 --
 -- Le script lit les ordres écrits dans REMOTE_DIR/cmd.txt (par research/scripts/remote.py, côté WSL),
 -- les exécute dans l'émulateur, puis écrit le compte rendu dans REMOTE_DIR/done.txt.
@@ -8,8 +9,9 @@
 --   wait <images>              laisser tourner le jeu n images (60 images = 1 seconde)
 --   shot <nom>                 capture d'écran -> REMOTE_DIR/<nom>.png
 --   speed <pour cent>          vitesse de l'émulation (100 = normale)
---   dump <nom>                 photo de Main RAM -> DUMP_DIR/<nom>.bin
---   read <adresse> <taille>    lire des octets de Main RAM (adresse en hexadécimal, ex. 0CC398)
+--   dump <nom> [début] [taille] photo de la mémoire -> DUMP_DIR/<nom>.bin (hexadécimal ; 3DS : par défaut les
+--                              DUMP_3DS premiers octets de la FCRAM)
+--   read <adresse> <taille>    lire des octets (offset hexadécimal dans le domaine : FCRAM ou Main RAM)
 --   write <adresse> <octets>   écrire des octets en hexadécimal (ex. « write 0CDB80 C8 00 00 00 »)
 --   save <emplacement|nom>     état de sauvegarde dans l'emplacement 0-9, ou states/<nom>.State (ex. ch01_terrain)
 --   load <emplacement|nom>     charger l'état 0-9 ou states/<nom>.State
@@ -17,7 +19,11 @@
 --                              marche si le stylet de BizHawk n'est pas relié à la souris (sinon la souris écrase x, y : C37)
 --   drag <x1> <y> <x2> [images] glisser le stylet de x1 à x2 sur la ligne y
 --   swipe <x1> <y1> <x2> <y2> [images] glisser le stylet de (x1, y1) à (x2, y2) (écran « Sortez votre stylet ! »)
---   buttons                    lister les noms des boutons de la manette
+--   buttons                    lister les noms des boutons de la manette (et des axes : stylet, Circle Pad)
+--   domains                    lister les domaines mémoire du cœur et leur taille
+--   analog <Nom=valeur>[,…] <images> tenir des axes (espaces des noms écrits « _ » : Circle_Pad_X=127)
+--   watch <adresse> <taille> <images> lire une valeur à chaque image et noter chaque changement (image, valeur) :
+--                              remplace le traçage quand le cœur n'a pas de rappels mémoire (Encore)
 --   frame                      numéro de l'image en cours
 --   saveram                    écrire la sauvegarde du jeu (SaveRAM) sur le disque tout de suite
 --   reboot                     redémarrer le jeu (comme une remise à zéro : la sauvegarde est relue)
@@ -30,10 +36,18 @@ local HERE = (debug.getinfo(1, "S").source:match("^@?(.*[/\\])") or ""):gsub("\\
 local REMOTE_DIR = HERE .. "remote/"
 local DUMP_DIR = HERE .. "dumps/"
 local STATE_DIR = HERE .. "states/" -- états nommés de Claude (issue #9)
-local DOMAIN = "Main RAM"
+local DUMP_3DS = 0x04000000 -- 64 Mio : zone de l'application dans la FCRAM (hypothèse, à vérifier : #18)
 local READ_SIZE = 65536
 local WRITE_SIZE = 4096
 local POLL_EVERY = 10 -- images entre deux lectures de cmd.txt
+
+-- Domaine de travail : FCRAM si le cœur l'a (3DS), sinon Main RAM (DS).
+local DOMAIN = "Main RAM"
+for _, name in pairs(memory.getmemorydomainlist()) do
+    if name == "FCRAM" then
+        DOMAIN = "FCRAM"
+    end
+end
 
 local last_id = nil
 local queue = {}
@@ -41,26 +55,32 @@ local log = {}
 local current_id = nil
 local hold = nil -- { buttons = {...}, frames = n, release = n }
 local waiting = 0
+local watching = nil -- { address, size, frames, last }
 
 local function note(text)
     log[#log + 1] = text
 end
 
-local function dump(name)
-    local size = memory.getmemorydomainsize(DOMAIN)
+local function dump(name, start, length)
+    local total = memory.getmemorydomainsize(DOMAIN)
+    start = start or 0
+    if length == nil then
+        length = (DOMAIN == "FCRAM") and math.min(DUMP_3DS, total) or total
+    end
+    local stop = math.min(start + length, total)
     local file = io.open(DUMP_DIR .. name .. ".bin", "wb")
     if file == nil then
         note("ERREUR dump : impossible d'écrire " .. name)
         return
     end
-    for address = 0, size - 1, READ_SIZE do
-        local bytes = memory.read_bytes_as_array(address, math.min(READ_SIZE, size - address), DOMAIN)
+    for address = start, stop - 1, READ_SIZE do
+        local bytes = memory.read_bytes_as_array(address, math.min(READ_SIZE, stop - address), DOMAIN)
         for first = 1, #bytes, WRITE_SIZE do
             file:write(string.char(table.unpack(bytes, first, math.min(first + WRITE_SIZE - 1, #bytes))))
         end
     end
     file:close()
-    note(string.format("dump %s ok (image %d)", name, emu.framecount()))
+    note(string.format("dump %s ok (%s 0x%X-0x%X, image %d)", name, DOMAIN, start, stop, emu.framecount()))
 end
 
 local function split(text)
@@ -86,7 +106,22 @@ local function run_order(words)
         client.screenshot(REMOTE_DIR .. words[2] .. ".png")
         note("shot " .. words[2] .. " ok")
     elseif order == "dump" then
-        dump(words[2])
+        dump(words[2], words[3] and tonumber(words[3], 16), words[4] and tonumber(words[4], 16))
+    elseif order == "domains" then
+        local lines = {}
+        for _, name in pairs(memory.getmemorydomainlist()) do
+            lines[#lines + 1] = string.format("%s (0x%X)", name, memory.getmemorydomainsize(name))
+        end
+        note("domaines : " .. table.concat(lines, ", ") .. " ; domaine de travail : " .. DOMAIN)
+    elseif order == "analog" then
+        local axes = {}
+        for pair in words[2]:gmatch("[^,]+") do
+            local axis, value = pair:match("^([^=]+)=(-?%d+)$")
+            axes[axis:gsub("_", " ")] = tonumber(value)
+        end
+        hold = { buttons = {}, frames = tonumber(words[3]) or 1, release = 4, analog = axes }
+    elseif order == "watch" then
+        watching = { address = tonumber(words[2], 16), size = tonumber(words[3]), frames = tonumber(words[4]) or 60 }
     elseif order == "read" then
         local bytes = memory.read_bytes_as_array(tonumber(words[2], 16), tonumber(words[3]), DOMAIN)
         local hex = {}
@@ -139,8 +174,8 @@ local function run_order(words)
         note(string.format("jget Touch=%s X=%s Y=%s", tostring(j["Touch"]), tostring(j["Touch X"]), tostring(j["Touch Y"])))
     elseif order == "buttons" then
         local names = {}
-        for name, _ in pairs(joypad.get()) do
-            names[#names + 1] = name
+        for name, value in pairs(joypad.get()) do
+            names[#names + 1] = name .. "=" .. tostring(value)
         end
         table.sort(names)
         note("buttons : " .. table.concat(names, ", "))
@@ -159,15 +194,19 @@ end
 
 -- Exécute les ordres instantanés ; s'arrête sur un ordre qui dure plusieurs images.
 -- Un ordre mal écrit (ex. « press » sans bouton) est signalé dans le compte rendu au lieu d'arrêter le script.
+local function busy()
+    return hold ~= nil or waiting > 0 or watching ~= nil
+end
+
 local function run_queue()
-    while hold == nil and waiting == 0 and #queue > 0 do
+    while not busy() and #queue > 0 do
         local line = table.remove(queue, 1)
         local ok, problem = pcall(run_order, split(line))
         if not ok then
             note("ERREUR « " .. line .. " » : " .. tostring(problem))
         end
     end
-    if hold == nil and waiting == 0 and #queue == 0 and current_id ~= nil then
+    if not busy() and #queue == 0 and current_id ~= nil then
         note("frame " .. emu.framecount())
         local done = io.open(REMOTE_DIR .. "done.txt", "w")
         done:write("id " .. current_id .. "\n" .. table.concat(log, "\n") .. "\n")
@@ -207,7 +246,7 @@ event.onsavestate(function()
     dump(string.format("manuel_%02d", photo_number))
 end, "photo_memoire")
 
-print("Télécommande prête. Dossier : " .. REMOTE_DIR)
+print("Télécommande prête (domaine " .. DOMAIN .. "). Dossier : " .. REMOTE_DIR)
 while true do
     if hold ~= nil then
         if hold.frames > 0 then
@@ -238,6 +277,21 @@ while true do
         end
     elseif waiting > 0 then
         waiting = waiting - 1
+    elseif watching ~= nil then
+        local bytes = memory.read_bytes_as_array(watching.address, watching.size, DOMAIN)
+        local hex = {}
+        for i = 1, #bytes do
+            hex[i] = string.format("%02X", bytes[i])
+        end
+        local value = table.concat(hex, " ")
+        if value ~= watching.last then
+            note(string.format("watch %X image %d : %s", watching.address, emu.framecount(), value))
+            watching.last = value
+        end
+        watching.frames = watching.frames - 1
+        if watching.frames <= 0 then
+            watching = nil
+        end
     elseif current_id == nil and emu.framecount() % POLL_EVERY == 0 then
         poll()
     end

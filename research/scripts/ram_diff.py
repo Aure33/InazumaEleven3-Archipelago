@@ -1,12 +1,14 @@
-"""Compare des photos de la mémoire (« Main RAM ») prises par la télécommande (ordre « dump <nom> » de remote.lua,
-ou état de sauvegarde fait à la main : photo « manuel_NN »). Repris de l'outil d'Attack of the Saiyans.
+"""Compare des photos de la mémoire prises par la télécommande (ordre « dump <nom> » de remote.lua, ou état de
+sauvegarde fait à la main : photo « manuel_NN »). Repris de l'outil d'Attack of the Saiyans.
 
-Offsets affichés : offset dans le domaine Main RAM, et adresse DS (0x02000000 + offset).
+Jeu 3DS (D10) : photos du domaine « FCRAM » du cœur Encore ; offset affiché = offset dans la FCRAM.
+ROM DS de référence (D11) : photos de « Main RAM » (4 Mio) ; offset Main RAM et adresse DS (0x02000000 + offset).
+La forme est choisie d'après la taille de la photo.
 
 Exemples (dossier des photos côté Windows) :
     D=/mnt/c/Users/aurej/archipelago/ie3_research/dumps
     python3 research/scripts/ram_diff.py list $D
-    python3 research/scripts/ram_diff.py find $D/01.bin "INAZUMA11"
+    python3 research/scripts/ram_diff.py find $D/01.bin "Mark"
     python3 research/scripts/ram_diff.py find $D/01.bin 4253 --hex
     # Drapeaux : bits passés de 0 à 1 entre photo[i] et photo[i+1] et stables partout ailleurs
     python3 research/scripts/ram_diff.py flags $D/02.bin $D/03.bin $D/04.bin
@@ -14,21 +16,34 @@ Exemples (dossier des photos côté Windows) :
     python3 research/scripts/ram_diff.py diff $D/02.bin $D/03.bin --noise $D/03.bin $D/04.bin
     # Valeur d'une adresse sur plusieurs photos
     python3 research/scripts/ram_diff.py value 0x1A2B3C 2 $D/*.bin
+    # Offsets où une valeur (u8, u16 ou u32) vaut A sur la 1re photo, B sur la 2e… (ex. argent 1200 puis 1150)
+    python3 research/scripts/ram_diff.py track 2 1200 1150 --dumps $D/avant.bin $D/apres.bin
 """
 from __future__ import annotations
 
 import argparse
 from pathlib import Path
 
+import numpy as np
+
 DS_BASE = 0x02000000
+DS_MAIN_RAM = 4 * 1024 * 1024
+_ds = False
 
 
 def load(path: str) -> bytes:
-    return Path(path).read_bytes()
+    global _ds
+    data = Path(path).read_bytes()
+    _ds = len(data) <= DS_MAIN_RAM
+    return data
+
+
+def array(path: str) -> np.ndarray:
+    return np.frombuffer(load(path), dtype=np.uint8)
 
 
 def where(offset: int) -> str:
-    return f"0x{offset:06X} (DS 0x{DS_BASE + offset:08X})"
+    return f"0x{offset:06X} (DS 0x{DS_BASE + offset:08X})" if _ds else f"FCRAM 0x{offset:07X}"
 
 
 def cmd_list(args: argparse.Namespace) -> None:
@@ -48,36 +63,34 @@ def cmd_find(args: argparse.Namespace) -> None:
 
 
 def cmd_flags(args: argparse.Namespace) -> None:
-    dumps = [load(path) for path in args.dumps]
+    dumps = [array(path) for path in args.dumps]
+    size = min(len(d) for d in dumps)
+    dumps = [d[:size] for d in dumps]
     for step in range(len(dumps) - 1):
-        found = []
-        for offset in range(min(len(d) for d in dumps)):
-            before, after = dumps[step][offset], dumps[step + 1][offset]
-            raised = ~before & after & 0xFF
-            if not raised:
-                continue
-            for bit in range(8):
-                mask = 1 << bit
-                if not raised & mask:
-                    continue
-                # Le bit doit valoir 0 sur toutes les photos d'avant et 1 sur toutes celles d'après.
-                if all(not d[offset] & mask for d in dumps[:step + 1]) and all(d[offset] & mask for d in dumps[step + 1:]):
-                    found.append((offset, bit))
-        print(f"\n{Path(args.dumps[step]).name} -> {Path(args.dumps[step + 1]).name} : {len(found)} bit(s)")
+        # Le bit doit valoir 0 sur toutes les photos d'avant et 1 sur toutes celles d'après.
+        zero_before = np.bitwise_and.reduce([~d for d in dumps[:step + 1]])
+        one_after = np.bitwise_and.reduce(dumps[step + 1:])
+        stable = zero_before & one_after
+        found = [(int(offset), bit) for offset in np.flatnonzero(stable)[:args.limit * 8]
+                 for bit in range(8) if stable[offset] >> bit & 1]
+        print(f"\n{Path(args.dumps[step]).name} -> {Path(args.dumps[step + 1]).name} : {len(found)} bit(s) (au plus "
+              f"{args.limit} affichés)")
         for offset, bit in found[:args.limit]:
             print(f"  {where(offset)} bit {bit}  (octet 0x{dumps[step][offset]:02X} -> 0x{dumps[step + 1][offset]:02X})")
 
 
 def cmd_diff(args: argparse.Namespace) -> None:
-    a, b = load(args.a), load(args.b)
-    noise: set[int] = set()
+    a, b = array(args.a), array(args.b)
+    size = min(len(a), len(b))
+    changed = a[:size] != b[:size]
     for first, second in zip(args.noise[::2], args.noise[1::2]):
-        x, y = load(first), load(second)
-        noise |= {offset for offset in range(min(len(x), len(y))) if x[offset] != y[offset]}
-    changed = [offset for offset in range(min(len(a), len(b))) if a[offset] != b[offset] and offset not in noise]
-    print(f"{len(changed)} octet(s) changé(s) hors bruit")
-    for offset in changed[:args.limit]:
-        print(f"  {where(offset)}  0x{a[offset]:02X} -> 0x{b[offset]:02X}")
+        x, y = array(first), array(second)
+        common = min(size, len(x), len(y))
+        changed[:common] &= x[:common] == y[:common]
+    offsets = np.flatnonzero(changed)
+    print(f"{len(offsets)} octet(s) changé(s) hors bruit")
+    for offset in offsets[:args.limit]:
+        print(f"  {where(int(offset))}  0x{a[offset]:02X} -> 0x{b[offset]:02X}")
 
 
 def cmd_value(args: argparse.Namespace) -> None:
@@ -85,6 +98,24 @@ def cmd_value(args: argparse.Namespace) -> None:
     for path in args.dumps:
         raw = load(path)[offset:offset + args.size]
         print(f"{Path(path).name:35s} {raw.hex(' ')}  = {int.from_bytes(raw, 'little')}")
+
+
+def cmd_track(args: argparse.Namespace) -> None:
+    kind = {1: "<u1", 2: "<u2", 4: "<u4"}[args.size]
+    values = [int(v, 0) for v in args.values]
+    if len(values) != len(args.dumps):
+        raise SystemExit("autant de valeurs que de photos")
+    match = None
+    for value, path in zip(values, args.dumps):
+        data = array(path)
+        count = len(data) // args.size * args.size
+        view = data[:count].view(kind)
+        hits = view == value
+        match = hits if match is None else match[:len(hits)] & hits[:len(match)]
+    offsets = np.flatnonzero(match) * args.size
+    print(f"{len(offsets)} offset(s) (alignés sur {args.size} octets)")
+    for offset in offsets[:args.limit]:
+        print(f"  {where(int(offset))}")
 
 
 def main() -> None:
@@ -113,6 +144,12 @@ def main() -> None:
     p.add_argument("size", type=int)
     p.add_argument("dumps", nargs="+")
     p.set_defaults(func=cmd_value)
+    p = sub.add_parser("track", help="offsets où une valeur suit une suite donnée, photo après photo")
+    p.add_argument("size", type=int, choices=(1, 2, 4))
+    p.add_argument("values", nargs="+", help="une valeur par photo, dans l'ordre de --dumps")
+    p.add_argument("--dumps", nargs="+", required=True)
+    p.add_argument("--limit", type=int, default=40)
+    p.set_defaults(func=cmd_track)
     args = parser.parse_args()
     args.func(args)
 
