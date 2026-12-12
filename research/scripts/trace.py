@@ -1,6 +1,7 @@
 """Pilote trace.lua (traçage des accès mémoire dans BizHawk).
 
     python3 research/scripts/trace.py on "W 020CACED" "R 020CB100"   # trace l'écriture / la lecture de ces adresses
+    # Adresse : celle du bus du cœur (DS : 0x02…). Cœur 3DS Encore : sans doute refusé (pas de rappels mémoire, #18).
     python3 research/scripts/trace.py show                           # affiche remote/trace.txt
     python3 research/scripts/trace.py off                            # arrête le traçage
 
