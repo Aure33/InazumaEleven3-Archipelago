@@ -1,9 +1,16 @@
-# Inazuma Eleven 3 (DS) → Archipelago
+# Inazuma Eleven 3 (3DS, version européenne) → Archipelago
 
 ## But
-Ajouter *Inazuma Eleven 3 : Sekai e no Chousen!!* (Nintendo DS, Level-5, 2010-2011, **sorti au Japon seulement**) à
-Archipelago, avec ses trois versions : **Spark**, **Bomber** et **The Ogre**. On utilise le client BizHawk générique,
-sans modifier la ROM : un client Python lit et écrit la mémoire du jeu.
+Ajouter *Inazuma Eleven 3* à Archipelago **dans sa version 3DS européenne** (Level-5, 2013-2014, anglais, français,
+allemand). On commence par **Team Ogre Attacks!** (FR : *Les Ogres attaquent !*), le seul jeu que l'utilisateur a
+copié depuis sa cartouche (D10). On utilise le client BizHawk générique et le **cœur 3DS de BizHawk** (*Encore*), sans
+modifier la ROM : un client Python lit et écrit la mémoire du jeu.
+
+> **Attention : on travaille sur le jeu 3DS, pas sur le jeu DS.** Les trois ROM DS japonaises (Spark, Bomber, The
+> Ogre, C1–C4) ne servent **que de référence** : même histoire, mêmes formats de données d'origine, outils d'IE1 / IE2
+> qui marchent dessus (D11). Aucune adresse mémoire, aucun outil DS (`ndspy`, domaine « Main RAM », adresses
+> `0x02…`) ne vaut pour la 3DS sans revérification. C'est le **premier jeu 3DS** du projet : la plateforme elle-même
+> est à étudier d'abord (issue #18).
 
 C'est le **5e jeu** de l'utilisateur. Les quatre premiers sont faits et servent de modèles :
 - **`~/Coding/ArchipelagoRom/InazumaEleven2-Archipelago`** (IE2) : le modèle le plus proche (même moteur, deux
@@ -21,14 +28,17 @@ Premier regard sur les ROM : [research/etude_rom.md](research/etude_rom.md). Dé
 [research/decisions.md](research/decisions.md).
 
 ## Utilisateur
-- Développeur Python à l'aise (Git, tests, CI). **Débutant** sur Archipelago, la rétro-ingénierie, la mémoire DS et
-  le Lua.
+- Développeur Python à l'aise (Git, tests, CI). **Débutant** sur Archipelago, la rétro-ingénierie, la mémoire DS /
+  3DS et le Lua.
 - Explications **courtes et simples, en français**. Un mot technique est défini en une phrase la première fois.
 - Veut que Claude fasse le maximum lui-même : le jeu est piloté par la télécommande BizHawk. Ne lui parler que de ce
   qui le concerne. Quand il doit agir : instructions numérotées, puis attendre son retour.
 - Étapes découpées selon un **résultat testable**, jamais selon une durée.
-- **L'anglais d'abord** (il l'a redit plusieurs fois sur IE1) ; il joue lui-même en français. Pour IE3, aucune ROM
-  officielle n'est en anglais : le choix de la langue est **sa décision** (D7, issue #2).
+- **L'anglais d'abord** (il l'a redit plusieurs fois sur IE1) ; il joue lui-même en français. La ROM 3DS européenne
+  contient les deux langues (et l'allemand) : l'anglais est la langue principale du world, le français la seconde
+  (D12).
+- Il a sa 3DS et ses cartouches : il sait faire une copie (GodMode9, fichier `.3ds` décrypté). Pour une autre
+  version (*Lightning Bolt*, *Bomb Blast*), la lui demander.
 - Il vérifie lui-même le Discord d'Archipelago avant chaque nouveau jeu : partir du principe qu'aucun Inazuma n'y
   existe, ne pas le lui demander (D9).
 - Il joue en multijoueur avec des amis : c'est souvent un ami qui génère et héberge la partie (archipelago.gg). Un
@@ -43,6 +53,12 @@ Premier regard sur les ROM : [research/etude_rom.md](research/etude_rom.md). Dé
     skills, `research/lecons_ie1_ie2.md`.
   - **À faire d'abord** : #2 (langue, ROM principale, The Ogre : décision de l'utilisateur, à préparer par une courte
     étude) et #3 (étude de faisabilité). Rien n'est encore vu en jeu.
+- 2026-12-12 : **changement de plateforme** (#2 fermée, D10–D13) : l'utilisateur a copié sa cartouche 3DS européenne
+  *Team Ogre Attacks!* (`AXGP`, anglais / français / allemand, décryptée). On fait le world sur ce jeu 3DS ; les ROM
+  DS japonaises deviennent une référence. Premier regard sur le fichier 3DS (C5–C6) : RomFS de 1 723 fichiers, presque
+  toutes les données dans une archive Level-5 `archive_op.fa` (format `B123`), code dans `.code` et des modules `.cro`.
+  - **À faire d'abord** : #18 (BizHawk lance-t-il le jeu ? domaines mémoire, télécommande Lua, états, traçage,
+    adresses stables ?), puis #3 (étude de faisabilité, refaite pour la 3DS) et #4 (lire `archive_op.fa`).
 
 ## Gestion de projet
 - Kanban : <https://github.com/users/Aure33/projects/5>.
@@ -56,8 +72,8 @@ Premier regard sur les ROM : [research/etude_rom.md](research/etude_rom.md). Dé
 - Tenir le kanban à jour avec `gh project item-edit` : In progress au début, In review à l'ouverture de la PR, Done
   après la fusion. Une nouvelle issue est ajoutée au projet avec `gh project item-add 5 --owner Aure33 --url <url>`.
 - Une issue `needs-user` attend l'utilisateur.
-- Labels `version: all` / `version: specific` : est-ce que ça diffère entre Spark, Bomber et The Ogre ? `area:
-  language` : texte japonais, noms, traductions.
+- Labels `version: all` / `version: specific` : est-ce que ça diffère entre les versions 3DS (*Team Ogre Attacks!*,
+  plus tard peut-être *Lightning Bolt* / *Bomb Blast*) ? `area: language` : anglais / français / allemand, noms.
 - Langues : anglais pour les issues, jalons, PR, `ROADMAP.md`, `CONTRIBUTING.md` et `CHANGELOG.md` ; français pour
   `research/` et ce fichier. Chaque changement visible par les joueurs va dans `## Unreleased` du `CHANGELOG.md`.
 - Commits terminés par « Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com> » ; corps des PR terminé par
@@ -84,17 +100,18 @@ Premier regard sur les ROM : [research/etude_rom.md](research/etude_rom.md). Dé
 | Archipelago de l'utilisateur (Windows) | `C:\ProgramData\Archipelago` (`custom_worlds\`, `Players\`, `output\`) : **le sien**. N'y toucher que s'il le demande, et jamais pendant que son BizHawk Client est ouvert |
 | Archipelago de Claude (Windows) | `C:\Users\me\archipelago\Archipelago-research` : copie 0.6.8 pour les essais réels, partagée avec IE1 / IE2 ; son `host.yaml` est à Claude |
 | BizHawk de l'utilisateur | `C:\Users\me\Downloads\BizHawk-2.11.1-win-x64\EmuHawk.exe` : **le sien**, n'y pas toucher |
-| BizHawk de recherche (à Claude) | `C:\Users\me\archipelago\BizHawk-research\EmuHawk.exe`, **partagé avec IE1 et IE2**. Stylet détaché de la souris, horloge du DS fixée au 2010-01-01 (IE1 C36, C37, D29) : ne pas changer ces réglages. Ses SaveRAM et états portent le nom du jeu, donc les jeux ne se mélangent pas |
+| BizHawk de recherche (à Claude) | `C:\Users\me\archipelago\BizHawk-research\EmuHawk.exe`, **partagé avec IE1 et IE2**. Version 2.11.1, qui a un **cœur 3DS (*Encore*, dérivé de Citra)**. Cœur DS (melonDS) : stylet détaché de la souris, horloge fixée au 2010-01-01 (IE1 C36, C37, D29) : ne pas changer ces réglages, IE1 et IE2 en dépendent. Les réglages du cœur 3DS sont à découvrir (#18) ; les changer seulement pour IE3, en les notant. Ses SaveRAM et états portent le nom du jeu, donc les jeux ne se mélangent pas |
 | PopTracker de Claude | `C:\Users\me\archipelago\PopTracker-research\poptracker.exe` (prêté à l'utilisateur : sauvegarder puis remettre sa config, skill `live-test`) |
 | melonDS | `C:\Users\me\Downloads\melonDS.exe` : à l'utilisateur, **ne pas y toucher**, ni à ses sauvegardes |
-| ROM de l'utilisateur | `D:\ROMs\Inazuma Eleven 3 - Sekai e no Chousen!! - Spark (Japan).nds`, `… - Bomber (Japan).nds`, `… - The Ogre (Japan).nds` : **jamais dans Git**, **lecture seule**, ne jamais toucher à ses sauvegardes |
-| Dossier de recherche (Windows) | `C:\Users\me\archipelago\ie3_research\` (chemin WSL dans `research/scripts/paths.py` ; autre PC : variable `IE3_RESEARCH_DIR`). Contient les copies de Claude des 3 ROM (`ie3_spark.nds`, `ie3_bomber.nds`, `ie3_ogre.nds`), `remote.lua`, `trace.lua`, `trace_session.luases`, `restart_research.ps1`, `winshot.ps1`, et les dossiers `remote/` (ordres, captures), `dumps/` (photos de la mémoire), `states/` (états nommés) |
+| **ROM 3DS de l'utilisateur (le jeu du world)** | `D:\ROMs\Inazuma Eleven 3 - Team Ogre Attacks! (Europe) (En,Fr,De).3ds` (copie de sa cartouche, décryptée, SHA-1 `1622f3d8…6492`, C5) : **jamais dans Git**, **lecture seule** |
+| ROM DS de l'utilisateur (référence seulement) | `D:\ROMs\Inazuma Eleven 3 - Sekai e no Chousen!! - Spark (Japan).nds`, `… - Bomber (Japan).nds`, `… - The Ogre (Japan).nds` : **jamais dans Git**, **lecture seule**, ne jamais toucher à ses sauvegardes |
+| Dossier de recherche (Windows) | `C:\Users\me\archipelago\ie3_research\` (chemin WSL dans `research/scripts/paths.py` ; autre PC : variable `IE3_RESEARCH_DIR`). Contient la copie de Claude du jeu 3DS **`ie3_ogre_eu.3ds`** (la ROM de travail), celles des 3 ROM DS de référence (`ie3_spark.nds`, `ie3_bomber.nds`, `ie3_ogre.nds`), `remote.lua`, `trace.lua`, `trace_session.luases`, `restart_research.ps1`, `winshot.ps1`, et les dossiers `remote/` (ordres, captures), `dumps/` (photos de la mémoire), `states/` (états nommés) |
 | Outils Python de recherche | `research/.venv` de ce dépôt (`python3 -m venv research/.venv && research/.venv/bin/pip install -r research/requirements.txt`), déjà créé |
 
 BizHawk et son script Lua tournent sous **Windows**, comme le BizHawk Client : il ne parle au script que par
 `localhost` côté Windows. Le code, les tests et la génération se font dans WSL.
 
-**Lancer BizHawk pour la recherche** (`-Rom ie3_bomber.nds` / `ie3_ogre.nds` pour une autre version ;
+**Lancer BizHawk pour la recherche** (par défaut le jeu 3DS `ie3_ogre_eu.3ds` ; `-Rom ie3_spark.nds` pour une ROM DS de référence ;
 `-Lua C:\Users\me\archipelago\ie3_research\trace_session.luases` pour la télécommande + le traçage) :
 ```
 powershell.exe -ExecutionPolicy Bypass -File C:\Users\me\archipelago\ie3_research\restart_research.ps1
@@ -106,12 +123,18 @@ parler au BizHawk Client** (port 43055) : avant un essai réel, vérifier qu'auc
 On le pilote ensuite avec `python3 research/scripts/remote.py "shot ecran" "read <offset hex> <octets>"`.
 - Ordres : `press`, `wait`, `shot`, `dump`, `read`, `write`, `save`, `load`, `touch`, `swipe`, `buttons`, `frame`,
   `speed`, `saveram`, `reboot`.
-- `read` / `write` prennent un **offset « Main RAM »** (sans `02`). `trace.py` prend une **adresse DS** (avec `02`).
-  `write` veut des octets séparés par des espaces.
+- **La télécommande vient d'IE2 et parle encore « DS »** : domaine mémoire `"Main RAM"`, adresses `0x02…`, stylet
+  `Touch X` / `Touch Y`. Pour la 3DS, il faut d'abord lire les domaines du cœur Encore
+  (`memory.getmemorydomainlist()`), les noms de ses boutons (`joypad.get()`), et adapter `remote.lua`, `trace.lua`,
+  `ram_diff.py` (#18). Ne rien supposer.
+- Avec la ROM DS : `read` / `write` prennent un **offset « Main RAM »** (sans `02`) ; `trace.py` prend une **adresse
+  DS** (avec `02`). `write` veut des octets séparés par des espaces.
 - **Jamais deux `remote.py` en même temps** (même fichier d'ordres).
 - Les `.lua`, `.ps1` de `research/scripts/` sont recopiés dans `ie3_research\` : BizHawk et PowerShell lisent ces
   copies. Après une modification, recopier.
-- La ROM de travail des scripts Python se choisit avec `IE3_ROM=spark|bomber|ogre` (`spark` par défaut, provisoire).
+- La ROM de travail des scripts Python se choisit avec `IE3_ROM=ogre3ds|spark|bomber|ogre` (`ogre3ds` par défaut,
+  D10). Les outils DS (`rom_find.py`, `ssd.py` sur la ROM entière) ne lisent que les ROM DS : pour la 3DS, il faut un
+  lecteur de RomFS et de l'archive `B123` (#4).
 
 ## Sécurité (règles absolues, apprises sur les 4 jeux précédents)
 - L'utilisateur joue sur le même PC. **Ne jamais lancer d'essai pendant qu'il joue** : le lui demander. Un accord
@@ -131,9 +154,10 @@ On le pilote ensuite avec `python3 research/scripts/remote.py "shot ecran" "read
   encore, remettre la SaveRAM de recherche, reprendre.
 
 ## Méthode de travail (ce qui a été le plus productif sur IE1 et IE2)
-1. **Lire la ROM d'abord** : les fichiers et tables avec ndspy, les scripts SSD (`ssd.py`), et le code ARM avec
-   capstone (`rom_find.py arm`). La plupart des adresses mémoire d'IE1 et d'IE2 ont été trouvées dans le code avant
-   tout essai.
+1. **Lire la ROM d'abord** : la plupart des adresses mémoire d'IE1 et d'IE2 ont été trouvées dans le code avant
+   tout essai. Pour IE3 3DS : RomFS, archive `archive_op.fa` (Level-5 `B123`), code ARM11 de `.code` et des modules
+   `.cro` (capstone, mode ARM / Thumb). La ROM DS de The Ogre aide à comprendre (mêmes scripts SSD, mêmes tables
+   d'origine : à vérifier dans l'archive 3DS).
 2. **Vérifier en jeu** avec la télécommande, sur les états de Claude : photos avant / après (skill `ram-diff`),
    **traçage des écritures** (qui écrit la valeur, et quand), puis écriture en mémoire pour confirmer. Une valeur
    d'« état » (match, scène) se valide par traçage et avec des cas serrés (score 0-1), pas seulement par des photos
@@ -154,8 +178,8 @@ On le pilote ensuite avec `python3 research/scripts/remote.py "shot ecran" "read
 
 ## Conventions
 - Langues : code, noms d'objets et de lieux, docs du world en **anglais** ; recherche, journal et ce fichier en
-  **français**. Source des noms anglais : à décider dans #2 (versions 3DS européennes, traduction de fans, ou
-  transcription), toujours citée.
+  **français**. Noms anglais et français : **tirés de la ROM 3DS européenne** (noms officiels, D12), jamais
+  inventés.
 - World à créer dans `worlds/inazuma_eleven_3/`, nom du jeu **`Inazuma Eleven 3`** (D2). Imports internes relatifs,
   imports d'Archipelago absolus. Python typé, style Archipelago (`docs/style.md` du clone). Toutes les adresses
   mémoire dans `ram.py`, commentées.

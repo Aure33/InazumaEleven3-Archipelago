@@ -27,6 +27,8 @@ from ssd import parse, read_pack, read_raw_pack, records
 
 @cache
 def rom() -> ndspy.rom.NintendoDSRom:
+    if ROM.suffix != ".nds":
+        raise SystemExit(f"{ROM.name} n'est pas une ROM DS : rom_find ne lit que les ROM DS de référence (IE3_ROM=spark|bomber|ogre, D11)")
     return ndspy.rom.NintendoDSRom(ROM.read_bytes())
 
 
