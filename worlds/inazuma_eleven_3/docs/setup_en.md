@@ -20,3 +20,10 @@ Encore) with the BizHawk Client of Archipelago.
    (Without the launch file: open your ROM in BizHawk, then **Tools > Lua Console > Script > Open Script** and choose
    `connector_bizhawk_generic.lua` in the `data/lua` folder of Archipelago, then start **BizHawk Client**.)
 4. Start a **new game**: the items received are kept in your save, so a game played before Archipelago would mix up.
+
+## Tracker (optional)
+
+Put `inazuma_eleven_3_poptracker.zip` in the `packs` folder of [PopTracker](https://github.com/black-sliver/PopTracker),
+open the pack and connect it to the room. It shows the chests by room (hover a pin for its name), the story matches and
+chapter ends, and the door keys and region maps you hold. It follows the area you are in. The room cards have no map
+picture yet: the chests stand in a row.
