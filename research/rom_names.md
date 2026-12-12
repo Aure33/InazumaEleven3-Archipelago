@@ -866,370 +866,710 @@ Source : `item.dat` (en, fr). 825 objets nommés.
 | 1012 | points | 0 | Prestige Points | Points de motivation |  |
 | 1013 | points | 0 | Friendship Points | Points d’amitié |  |
 
-## Contenu des coffres
+## Coffres
 
-Source : `treasurebox.dat`. 358 cases non vides. Objet donné = paire n° 0 (`IZ_TYPE` d'`INAZUMA.INI`), règle d'IE2 à revérifier sur la 3DS. Où est chaque coffre et à quel chapitre : #5.
+Source : `treasurebox.dat` (contenu), `mrobj` (fiches de type 3) reliées à un `0x4021 (4, n°…)` du script de carte `.mbld` (C17). **356 coffres posés**, chacun sur une seule carte ; cases avec un objet jamais posées : 806, 807. Objet = paire n° 0 (`IZ_TYPE`).
 
-| Coffre | Objet | Autres paires |
-|---|---|---|
-| 1 | Red token |  |
-| 2 | Fake Bomber |  |
-| 3 | Chequered boots |  |
-| 4 | Yellow token |  |
-| 6 | Practice gloves |  |
-| 7 | Prestige Points × 90 |  |
-| 8 | Three-Legged Rush |  |
-| 11 | Prestige Points × 2800 |  |
-| 12 | Special bar |  |
-| 16 | Inazuma Ticket |  |
-| 17 | Inazuma boots |  |
-| 21 | Ghost Lock |  |
-| 22 | Final Notebook Vol. 9 |  |
-| 36 | Cookie bar |  |
-| 37 | Warp Drive |  |
-| 38 | Sports drink |  |
-| 41 | Youth boots |  |
-| 42 | Mineral water |  |
-| 43 | Blue token |  |
-| 46 | Rice ball |  |
-| 47 | Milk |  |
-| 56 | Prestige Points × 150 |  |
-| 61 | F-Crane Wings |  |
-| 62 | Red token |  |
-| 63 | Security Shot |  |
-| 66 | God Hand |  |
-| 67 | Prestige Points × 80 |  |
-| 68 | Mineral water |  |
-| 76 | Red token × 3 |  |
-| 81 | Dirty bracelet |  |
-| 82 | Rice ball |  |
-| 86 | Yellow token × 3 |  |
-| 87 | F-Infinite Wall |  |
-| 88 | Cookie bar |  |
-| 91 | F-Midfield Block |  |
-| 92 | Cookie bar |  |
-| 93 | Noodles |  |
-| 101 | Noodles |  |
-| 111 | Health bracelet |  |
-| 121 | Royal boots |  |
-| 131 | Cookie bar |  |
-| 132 | Gemini Ticket |  |
-| 133 | Shoot Plus |  |
-| 136 | Chequered boots |  |
-| 137 | Mole Fake |  |
-| 141 | Yellow token × 3 |  |
-| 146 | Blue token × 5 |  |
-| 147 | Graft boots |  |
-| 148 | Astro Break |  |
-| 151 | Yellow token × 5 |  |
-| 152 | F-442 Grid |  |
-| 156 | Sports drink |  |
-| 157 | Keeper Plus |  |
-| 161 | Shoot Plus |  |
-| 162 | Stamina bar |  |
-| 171 | Box Lock |  |
-| 172 | Friendship Points × 65 |  |
-| 176 | Red token × 5 |  |
-| 177 | Map of Osaka |  |
-| 178 | F-Phalanx |  |
-| 181 | Map of Nara |  |
-| 182 | Martial boots |  |
-| 183 | Trickery! |  |
-| 186 | F-Bow & Arrow |  |
-| 187 | Memento gloves |  |
-| 191 | Offence Plus |  |
-| 192 | Yellow token × 5 |  |
-| 193 | Flame bracelet |  |
-| 196 | Friendship Points × 100 |  |
-| 197 | Super water |  |
-| 201 | Stylish bracelet |  |
-| 206 | Blue token × 5 |  |
-| 211 | Yellow token × 5 |  |
-| 212 | Dragon Cannon |  |
-| 216 | Prestige Points × 150 |  |
-| 217 | Mineral water |  |
-| 218 | Fresh boots |  |
-| 221 | Youth boots |  |
-| 222 | Blue token × 3 |  |
-| 231 | Arrow boots |  |
-| 232 | F-Butterfly |  |
-| 236 | Red token × 10 |  |
-| 237 | Super water |  |
-| 241 | Bullet boots |  |
-| 242 | Volcano Cut |  |
-| 243 | Hyper bar |  |
-| 246 | Muscle bracelet |  |
-| 247 | Friendship Points × 65 |  |
-| 248 | Dual Storm |  |
-| 251 | Southern Cross |  |
-| 252 | Divine Stamp |  |
-| 253 | Bronze power pendant |  |
-| 256 | Bronze shield pendant |  |
-| 261 | Circus Block |  |
-| 262 | Noodles |  |
-| 266 | Old pin badge |  |
-| 267 | Pretty gloves 2 |  |
-| 268 | Stylish bracelet |  |
-| 271 | Arrow boots |  |
-| 272 | Stamina bar |  |
-| 273 | Safety First |  |
-| 274 | Prestige Points × 770 |  |
-| 276 | Flame bracelet |  |
-| 277 | Friendship Points × 80 |  |
-| 281 | Red token × 10 |  |
-| 286 | Friendship bracelet |  |
-| 287 | Smart boots |  |
-| 291 | Jet black boots |  |
-| 292 | Hyper bar |  |
-| 296 | Bullet boots |  |
-| 301 | Blue token × 10 |  |
-| 302 | Super water |  |
-| 306 | Yellow token × 10 |  |
-| 307 | Bronze shield pendant |  |
-| 311 | Friendship Points × 100 |  |
-| 312 | Yellow token × 15 |  |
-| 316 | Blue token × 15 |  |
-| 317 | Lucky bracelet |  |
-| 318 | Critical! |  |
-| 319 | Twin Boost F |  |
-| 321 | Peach bracelet |  |
-| 322 | Lucky! |  |
-| 323 | Noodles |  |
-| 324 | No Escape |  |
-| 325 | Blue token × 10 |  |
-| 331 | Smart boots |  |
-| 332 | Armadillo Circus |  |
-| 336 | Super water |  |
-| 337 | Friendship Points × 110 |  |
-| 341 | Hyper bar |  |
-| 346 | Yellow token × 10 |  |
-| 351 | Falcon shoes |  |
-| 356 | Cosmic Blast |  |
-| 361 | F-Dot Prison |  |
-| 362 | Prestige gloves |  |
-| 363 | Prestige boots |  |
-| 366 | Asteroid Belt |  |
-| 371 | Prestige Points × 1120 |  |
-| 372 | Absolute Knights |  |
-| 376 | Friendship Points × 90 |  |
-| 377 | Bronze power pendant |  |
-| 386 | Winged boots |  |
-| 387 | Breakthrough 2 |  |
-| 391 | Red token × 15 |  |
-| 392 | F-Phoenix |  |
-| 396 | Blue token × 15 |  |
-| 401 | Whale Guard |  |
-| 402 | Friendship Points × 120 |  |
-| 406 | Red token × 15 |  |
-| 411 | Double Tornado |  |
-| 412 | Bikers boots |  |
-| 413 | Old pin badge |  |
-| 416 | No Element |  |
-| 417 | Prestige Points × 777 |  |
-| 421 | Victory boots |  |
-| 422 | Jinx |  |
-| 423 | The Tube |  |
-| 426 | Land bracelet |  |
-| 431 | Andes Antlion |  |
-| 436 | Bronze shield pendant |  |
-| 441 | Yellow token × 15 |  |
-| 442 | Special bar |  |
-| 446 | Blue token × 15 |  |
-| 451 | Red token × 15 |  |
-| 452 | Special drink |  |
-| 456 | Special bar |  |
-| 457 | Yellow token × 15 |  |
-| 461 | Growth boots |  |
-| 462 | Motivator boots |  |
-| 463 | Wrath boots |  |
-| 466 | Old pin badge |  |
-| 467 | Friendship Points × 150 |  |
-| 471 | Rolling Thunder |  |
-| 472 | Prestige Points × 975 |  |
-| 476 | Pegasus Shot |  |
-| 477 | Concert Ticket |  |
-| 481 | Yellow token × 15 |  |
-| 482 | Prestige Points × 1020 |  |
-| 483 | Stamina bar |  |
-| 484 | Bronze power pendant |  |
-| 486 | Fine veggies |  |
-| 487 | Fervour bracelet |  |
-| 491 | Exotic bracelet |  |
-| 496 | Fine veggies |  |
-| 497 | Silver shield pendant |  |
-| 501 | Special bar |  |
-| 506 | Fervour bracelet |  |
-| 507 | Soul boots |  |
-| 511 | Fine veggies |  |
-| 512 | Brainy boots |  |
-| 513 | Silver power pendant |  |
-| 516 | Catenaccio Counter |  |
-| 517 | Special drink |  |
-| 518 | Fine veggies |  |
-| 521 | Friendship Points × 200 |  |
-| 522 | Hyper bar |  |
-| 523 | Super water |  |
-| 526 | Blue token × 15 |  |
-| 527 | Pep boots |  |
-| 528 | Prestige Points × 1470 |  |
-| 531 | Red token × 20 |  |
-| 536 | Final Notebook Vol. 1 |  |
-| 537 | Yellow token × 20 |  |
-| 541 | Exotic bracelet |  |
-| 546 | Fast Forward |  |
-| 547 | Body Shield |  |
-| 551 | Blue token × 20 |  |
-| 552 | Lightning boots |  |
-| 553 | Final Notebook Vol. 8 |  |
-| 561 | Victory boots |  |
-| 562 | Special bar |  |
-| 566 | Gaudy bracelet |  |
-| 567 | Super water |  |
-| 568 | Bronze power pendant |  |
-| 571 | Bronze shield pendant |  |
-| 576 | Blue token × 10 |  |
-| 577 | Move It! |  |
-| 578 | Stylish bracelet |  |
-| 581 | F-Ghost Dance |  |
-| 582 | Assault Shot |  |
-| 586 | Double Cyclone |  |
-| 587 | Red token × 10 |  |
-| 591 | Graft boots |  |
-| 596 | Whirlwind Cut |  |
-| 597 | Snow boots |  |
-| 598 | Blue token × 5 |  |
-| 601 | Stamina bar |  |
-| 602 | Utter Gutsiness Bat |  |
-| 606 | Stylish bracelet |  |
-| 607 | Whirlwind |  |
-| 608 | Sports drink |  |
-| 609 | Red token × 5 |  |
-| 611 | Freeze Shot |  |
-| 612 | Deceptor Dribble |  |
-| 613 | Yellow token × 5 |  |
-| 616 | Kung fu gloves |  |
-| 617 | Heavy Mettle |  |
-| 618 | F-Double Dog |  |
-| 619 | Hyper bar |  |
-| 621 | Blue token × 10 |  |
-| 622 | Red token × 10 |  |
-| 623 | Speed Plus |  |
-| 626 | Yellow token × 15 |  |
-| 627 | F-Wild Park |  |
-| 631 | Jet black boots |  |
-| 632 | Charm Up! |  |
-| 633 | Royal Redux Ticket |  |
-| 636 | Passion bracelet |  |
-| 637 | Red token × 5 |  |
-| 641 | Prestige Points × 945 |  |
-| 642 | F-Super Star 5 |  |
-| 643 | Defence Plus |  |
-| 644 | Epsilon Ticket |  |
-| 646 | Banana Shot |  |
-| 647 | Naniwa boots |  |
-| 651 | Ganymede Ray |  |
-| 652 | Friendship Points × 65 |  |
-| 656 | Prestige Points × 1100 |  |
-| 657 | Super water |  |
-| 658 | Cool Up! |  |
-| 659 | F-Aegis |  |
-| 661 | Red token × 15 |  |
-| 662 | Big Fan |  |
-| 666 | Recovery |  |
-| 667 | Arrow boots |  |
-| 668 | Gale Dash |  |
-| 669 | Bronze shield pendant |  |
-| 671 | Table-Turner |  |
-| 672 | Prestige Points × 770 |  |
-| 673 | Red token × 10 |  |
-| 674 | Titanium bracelet |  |
-| 676 | Prestige Points × 580 |  |
-| 677 | Map of Okinawa |  |
-| 681 | Land Dragon |  |
-| 682 | Wish bracelet |  |
-| 686 | Feather boots |  |
-| 691 | Comeback Kid |  |
-| 696 | Yellow token × 20 |  |
-| 697 | Friendship Points × 160 |  |
-| 701 | Eagle Buster |  |
-| 706 | Slow-Mo |  |
-| 707 | Fervour bracelet |  |
-| 711 | Emperor Penguin No. 3 |  |
-| 712 | Ticket from the Future |  |
-| 716 | Emperor Penguin X |  |
-| 717 | Crescent Moon |  |
-| 721 | Marine boots |  |
-| 726 | F-Pantheon |  |
-| 727 | Tri-Pegasus |  |
-| 731 | F-Pandemonium |  |
-| 732 | Triple Boost |  |
-| 736 | Fine veggies |  |
-| 741 | Prestige Points × 4000 |  |
-| 746 | Red token × 20 |  |
-| 751 | Blue token × 20 |  |
-| 752 | Legendary boots |  |
-| 756 | Yellow token × 20 |  |
-| 757 | Friendship Points × 480 |  |
-| 761 | Gold power pendant |  |
-| 766 | The Galaxy |  |
-| 771 | Gold shield pendant |  |
-| 776 | Inazuma-1 Drop |  |
-| 781 | Dark Matter |  |
-| 782 | Final Notebook Vol. 6 |  |
-| 786 | Red token × 20 |  |
-| 787 | Special bar |  |
-| 791 | Prestige Points × 4200 |  |
-| 801 | Omega Hand |  |
-| 802 | Almighty Cannon |  |
-| 806 | Strongest bracelet |  |
-| 807 | Study |  |
-| 811 | Blue token × 20 |  |
-| 816 | Bikers boots |  |
-| 817 | Fine veggies |  |
-| 821 | Road Roller |  |
-| 826 | Wrath boots |  |
-| 831 | Yellow token × 10 |  |
-| 836 | Lightning Sprint |  |
-| 841 | Prestige Points × 1650 |  |
-| 846 | Blue token × 10 |  |
-| 851 | Special bar |  |
-| 856 | Old pin badge |  |
-| 861 | Dual Smash |  |
-| 866 | Lightning boots |  |
-| 871 | Red token × 10 |  |
-| 876 | Pep boots |  |
-| 881 | Silver shield pendant |  |
-| 886 | Speed Plus |  |
-| 891 | Inazuma bracelet |  |
-| 896 | Dual Strike |  |
-| 901 | Silver power pendant |  |
-| 906 | Maize boots |  |
-| 907 | Forest gloves |  |
-| 908 | F-Free March |  |
-| 911 | Legendary Wolf |  |
-| 916 | Silver shield pendant |  |
-| 917 | Space boots |  |
-| 921 | Friendship Points × 230 |  |
-| 922 | Lucky bracelet |  |
-| 926 | Planet Shield |  |
-| 927 | Prestige Points × 3000 |  |
-| 931 | Never Give Up |  |
-| 936 | Blue token × 15 |  |
-| 941 | Planet boots |  |
-| 946 | Yellow token × 15 |  |
-| 951 | Macro gloves |  |
-| 952 | Wormhole |  |
-| 956 | Special drink |  |
-| 961 | Fine veggies |  |
-| 966 | Silver power pendant |  |
-| 971 | Scorched boots |  |
-| 976 | Red token × 15 |  |
-| 977 | Cosmic Blast |  |
-| 981 | Exotic bracelet |  |
-| 986 | Old pin badge |  |
-| 991 | Frozen boots |  |
-| 996 | Power Element |  |
-| 1001 | Cosmos bracelet |  |
+**Chapitre = hypothèse** (C19) : chapitre où la carte devient accessible. Source : « cité » (1re scène de l'histoire qui cite la carte, pas avant son groupe mrXX), « région » (chapitre où son groupe est le plus cité), « voisin » (le plus tard des cartes qui y mènent), « après la fin » (`SCRIPTINFOMAP.TXT`), « vu en jeu », « inconnu » (« ? » : aucune source, souvent les anciennes régions d'IE2, #7). À vérifier en jeu.
+
+Par chapitre : 1 : 47, 2 : 40, 3 : 5, 4 : 15, 5 : 37, 6 : 29, 7 : 9, 8 : 14, 9 : 28, 10 : 8, après la fin : 46, ? : 78.
+
+| Coffre | Carte | Lieu | Chapitre | Source | Objet | Autres paires |
+|---|---|---|---|---|---|---|
+| 1 | mr07b03 | Raimon Gate | 4 | cité | Red token |  |
+| 2 | mr07b03 | Raimon Gate | 4 | cité | Fake Bomber |  |
+| 3 | mr07b03 | Raimon Gate | 4 | cité | Chequered boots |  |
+| 4 | mr07b03 | Raimon Gate | 4 | cité | Yellow token |  |
+| 6 | mr19b01 | Raimon Club Room | 2 | cité | Practice gloves |  |
+| 7 | mr19b01 | Raimon Club Room | 2 | cité | Prestige Points × 90 |  |
+| 8 | mr19b01 | Raimon Club Room | 2 | cité | Three-Legged Rush |  |
+| 11 | mr19i01 | Main Building GF | 2 | région | Prestige Points × 2800 |  |
+| 12 | mr19i01 | Main Building GF | 2 | région | Special bar |  |
+| 16 | mr19i02 | Main Building 1F | 2 | région | Inazuma Ticket |  |
+| 17 | mr19i02 | Main Building 1F | 2 | région | Inazuma boots |  |
+| 21 | mr19i04 | Main Building 2F | 2 | région | Ghost Lock |  |
+| 22 | mr19i04 | Main Building 2F | 2 | région | Final Notebook Vol. 9 |  |
+| 36 | mr02b03 | River Bank Pitch | 1 | cité | Cookie bar |  |
+| 37 | mr02b03 | River Bank Pitch | 1 | cité | Warp Drive |  |
+| 38 | mr02b03 | River Bank Pitch | 1 | cité | Sports drink |  |
+| 41 | mr02b04 | River Bank | 1 | cité | Youth boots |  |
+| 42 | mr02b04 | River Bank | 1 | cité | Mineral water |  |
+| 43 | mr02b04 | River Bank | 1 | cité | Blue token |  |
+| 46 | mr02b05 | Mark’s Street | 1 | cité | Rice ball |  |
+| 47 | mr02b05 | Mark’s Street | 1 | cité | Milk |  |
+| 56 | mr07i02 | Mark’s Room | 4 | cité | Prestige Points × 150 |  |
+| 61 | mr02b07 | Inazuma Station | 1 | région | F-Crane Wings |  |
+| 62 | mr02b07 | Inazuma Station | 1 | région | Red token |  |
+| 63 | mr02b07 | Inazuma Station | 1 | région | Security Shot |  |
+| 66 | mr02b08 | Shopping Area | 1 | cité | God Hand |  |
+| 67 | mr02b08 | Shopping Area | 1 | cité | Prestige Points × 80 |  |
+| 68 | mr02b08 | Shopping Area | 1 | cité | Mineral water |  |
+| 76 | mr02b10 | Warehouse Area | 1 | région | Red token × 3 |  |
+| 81 | mr02b11 | Entertainment Alley | 1 | région | Dirty bracelet |  |
+| 82 | mr02b11 | Entertainment Alley | 1 | région | Rice ball |  |
+| 86 | mr02b12 | Shopping Area Pitch | 2 | cité | Yellow token × 3 |  |
+| 87 | mr02b12 | Shopping Area Pitch | 2 | cité | F-Infinite Wall |  |
+| 88 | mr02b12 | Shopping Area Pitch | 2 | cité | Cookie bar |  |
+| 91 | mr02b15 | Hidden Hill | 2 | cité | F-Midfield Block |  |
+| 92 | mr02b15 | Hidden Hill | 2 | cité | Cookie bar |  |
+| 93 | mr02b15 | Hidden Hill | 2 | cité | Noodles |  |
+| 101 | mr02i05 | Rai Rai Noodles | 1 | cité | Noodles |  |
+| 111 | mr02i08 | Maid Café | 1 | région | Health bracelet |  |
+| 121 | mr03b01 | Royal Academy | ? | inconnu | Royal boots |  |
+| 131 | mr08b01 | Umbrella Junior High | ? | inconnu | Cookie bar |  |
+| 132 | mr08b01 | Umbrella Junior High | ? | inconnu | Gemini Ticket |  |
+| 133 | mr08b01 | Umbrella Junior High | ? | inconnu | Shoot Plus |  |
+| 136 | mr20b01 | Tokyo International Airport | 2 | région | Chequered boots |  |
+| 137 | mr20b01 | Tokyo International Airport | 2 | région | Mole Fake |  |
+| 141 | mr20i01 | Tokyo International Airport | 2 | cité | Yellow token × 3 |  |
+| 146 | mr20b04 | FF Stadium Entrance | 2 | cité | Blue token × 5 |  |
+| 147 | mr20b04 | FF Stadium Entrance | 2 | cité | Graft boots |  |
+| 148 | mr20b04 | FF Stadium Entrance | 2 | cité | Astro Break |  |
+| 151 | mr20b05 | Football Federation Building | 2 | cité | Yellow token × 5 |  |
+| 152 | mr20b05 | Football Federation Building | 2 | cité | F-442 Grid |  |
+| 156 | mr20i03 | FF Stadium Hall | 2 | cité | Sports drink |  |
+| 157 | mr20i03 | FF Stadium Hall | 2 | cité | Keeper Plus |  |
+| 161 | mr20i05 | Football Federation Lobby | 2 | cité | Shoot Plus |  |
+| 162 | mr20i05 | Football Federation Lobby | 2 | cité | Stamina bar |  |
+| 171 | mr20b03 | Hobbes’s Hut | 3 | cité | Box Lock |  |
+| 172 | mr20b03 | Hobbes’s Hut | 3 | cité | Friendship Points × 65 |  |
+| 176 | mr20b06 | Near Hobbes’s Hut | 3 | cité | Red token × 5 |  |
+| 177 | mr20b06 | Near Hobbes’s Hut | 3 | cité | Map of Osaka |  |
+| 178 | mr20b06 | Near Hobbes’s Hut | 3 | cité | F-Phalanx |  |
+| 181 | mr02b02 | Tower | 4 | cité | Map of Nara |  |
+| 182 | mr02b02 | Tower | 4 | cité | Martial boots |  |
+| 183 | mr02b02 | Tower | 4 | cité | Trickery! |  |
+| 186 | mr02i11 | Tower Hut | 1 | région | F-Bow & Arrow |  |
+| 187 | mr02i11 | Tower Hut | 1 | région | Memento gloves |  |
+| 191 | mr01b07 | Inazuma Hospital | 4 | cité | Offence Plus |  |
+| 192 | mr01b07 | Inazuma Hospital | 4 | cité | Yellow token × 5 |  |
+| 193 | mr01b07 | Inazuma Hospital | 4 | cité | Flame bracelet |  |
+| 196 | mr07i03 | Hospital 1F | 4 | cité | Friendship Points × 100 |  |
+| 197 | mr07i03 | Hospital 1F | 4 | cité | Super water |  |
+| 201 | mr01i27 | Hospital 2F | 2 | région | Stylish bracelet |  |
+| 206 | mr01i29 | Hospital Reception | 2 | cité | Blue token × 5 |  |
+| 211 | mr19b02 | Raimon Gym | 4 | cité | Yellow token × 5 |  |
+| 212 | mr19b02 | Raimon Gym | 4 | cité | Dragon Cannon |  |
+| 216 | mr19i03 | Dormitory GF | 2 | cité | Prestige Points × 150 |  |
+| 217 | mr19i03 | Dormitory GF | 2 | cité | Mineral water |  |
+| 218 | mr19i03 | Dormitory GF | 2 | cité | Fresh boots |  |
+| 221 | mr19i05 | Dormitory 1F | 2 | cité | Youth boots |  |
+| 222 | mr19i05 | Dormitory 1F | 2 | cité | Blue token × 3 |  |
+| 231 | mr21b01 | Liocott Airport | 5 | cité | Arrow boots |  |
+| 232 | mr21b01 | Liocott Airport | 5 | cité | F-Butterfly |  |
+| 236 | mr21b03 | Port Liocott | 5 | cité | Red token × 10 |  |
+| 237 | mr21b03 | Port Liocott | 5 | cité | Super water |  |
+| 241 | mr21b04 | Central Park | 5 | cité | Bullet boots |  |
+| 242 | mr21b04 | Central Park | 5 | cité | Volcano Cut |  |
+| 243 | mr21b04 | Central Park | 5 | cité | Hyper bar |  |
+| 246 | mr22b01 | Shopping Area | 5 | cité | Muscle bracelet |  |
+| 247 | mr22b01 | Shopping Area | 5 | cité | Friendship Points × 65 |  |
+| 248 | mr22b01 | Shopping Area | 5 | cité | Dual Storm |  |
+| 251 | mr22b02 | Dormitory | 5 | cité | Southern Cross |  |
+| 252 | mr22b02 | Dormitory | 5 | cité | Divine Stamp |  |
+| 253 | mr22b02 | Dormitory | 5 | cité | Bronze power pendant |  |
+| 256 | mr22i03 | Dormitory GF | 5 | cité | Bronze shield pendant |  |
+| 261 | mr22i04 | Dormitory 1F | 6 | cité | Circus Block |  |
+| 262 | mr22i04 | Dormitory 1F | 6 | cité | Noodles |  |
+| 266 | mr23b01 | Fountain Street | 5 | cité | Old pin badge |  |
+| 267 | mr23b01 | Fountain Street | 5 | cité | Pretty gloves 2 |  |
+| 268 | mr23b01 | Fountain Street | 5 | cité | Stylish bracelet |  |
+| 271 | mr23b02 | Empty Plot | 5 | cité | Arrow boots |  |
+| 272 | mr23b02 | Empty Plot | 5 | cité | Stamina bar |  |
+| 273 | mr23b02 | Empty Plot | 5 | cité | Safety First |  |
+| 274 | mr23b02 | Empty Plot | 5 | cité | Prestige Points × 770 |  |
+| 276 | mr29b05 | Port Hydra | 8 | cité | Flame bracelet |  |
+| 277 | mr29b05 | Port Hydra | 8 | cité | Friendship Points × 80 |  |
+| 281 | mr29b11 | Route to Stadium | 8 | région | Red token × 10 |  |
+| 286 | mr29b12 | Route to Stadium | 8 | région | Friendship bracelet |  |
+| 287 | mr29b12 | Route to Stadium | 8 | région | Smart boots |  |
+| 291 | mr29b13 | Route to Stadium | 8 | cité | Jet black boots |  |
+| 292 | mr29b13 | Route to Stadium | 8 | cité | Hyper bar |  |
+| 296 | mr29b14 | Route to Stadium | 8 | région | Bullet boots |  |
+| 301 | mr29b15 | Route to Stadium | 8 | région | Blue token × 10 |  |
+| 302 | mr29b15 | Route to Stadium | 8 | région | Super water |  |
+| 306 | mr29b04 | Hydra Stadium Entrance | 8 | cité | Yellow token × 10 |  |
+| 307 | mr29b04 | Hydra Stadium Entrance | 8 | cité | Bronze shield pendant |  |
+| 311 | mr24b01 | Main Street | 6 | cité | Friendship Points × 100 |  |
+| 312 | mr24b01 | Main Street | 6 | cité | Yellow token × 15 |  |
+| 316 | mr24b02 | Park | 6 | cité | Blue token × 15 |  |
+| 317 | mr24b02 | Park | 6 | cité | Lucky bracelet |  |
+| 318 | mr24b02 | Park | 6 | cité | Critical! |  |
+| 319 | mr24b02 | Park | 6 | cité | Twin Boost F |  |
+| 321 | mr24b04 | Football Pitch | 6 | cité | Peach bracelet |  |
+| 322 | mr24b04 | Football Pitch | 6 | cité | Lucky! |  |
+| 323 | mr24b04 | Football Pitch | 6 | cité | Noodles |  |
+| 324 | mr24b04 | Football Pitch | 6 | cité | No Escape |  |
+| 325 | mr24b04 | Football Pitch | 6 | cité | Blue token × 10 |  |
+| 331 | mr25b01 | Main Street | 6 | cité | Smart boots |  |
+| 332 | mr25b01 | Main Street | 6 | cité | Armadillo Circus |  |
+| 336 | mr25b02 | Statue Square | 6 | cité | Super water |  |
+| 337 | mr25b02 | Statue Square | 6 | cité | Friendship Points × 110 |  |
+| 341 | mr25b03 | Y-Junction | 6 | cité | Hyper bar |  |
+| 346 | mr30b06 | Port Wildcat | 6 | cité | Yellow token × 10 |  |
+| 351 | mr30b11 | Route to Stadium | 6 | région | Falcon shoes |  |
+| 356 | mr30b12 | Route to Stadium | 6 | région | Cosmic Blast |  |
+| 361 | mr30b13 | Route to Stadium | 6 | région | F-Dot Prison |  |
+| 362 | mr30b13 | Route to Stadium | 6 | région | Prestige gloves |  |
+| 363 | mr30b13 | Route to Stadium | 6 | région | Prestige boots |  |
+| 366 | mr30b15 | Route to Stadium | 6 | région | Asteroid Belt |  |
+| 371 | mr30b16 | Route to Stadium | 6 | région | Prestige Points × 1120 |  |
+| 372 | mr30b16 | Route to Stadium | 6 | région | Absolute Knights |  |
+| 376 | mr30b05 | Wildcat Stadium Entrance | 6 | cité | Friendship Points × 90 |  |
+| 377 | mr30b05 | Wildcat Stadium Entrance | 6 | cité | Bronze power pendant |  |
+| 386 | mr26b01 | Entrance | 7 | cité | Winged boots |  |
+| 387 | mr26b01 | Entrance | 7 | cité | Breakthrough 2 |  |
+| 391 | mr26b02 | Station | 7 | cité | Red token × 15 |  |
+| 392 | mr26b02 | Station | 7 | cité | F-Phoenix |  |
+| 396 | mr26b03 | Scrapyard | 7 | cité | Blue token × 15 |  |
+| 401 | mr31b06 | Port Peacock | 1 | cité | Whale Guard |  |
+| 402 | mr31b06 | Port Peacock | 1 | cité | Friendship Points × 120 |  |
+| 406 | mr31b11 | Route to Stadium | 1 | région | Red token × 15 |  |
+| 411 | mr31b12 | Route to Stadium | 1 | région | Double Tornado |  |
+| 412 | mr31b12 | Route to Stadium | 1 | région | Bikers boots |  |
+| 413 | mr31b12 | Route to Stadium | 1 | région | Old pin badge |  |
+| 416 | mr31b13 | Route to Stadium | 1 | région | No Element |  |
+| 417 | mr31b13 | Route to Stadium | 1 | région | Prestige Points × 777 |  |
+| 421 | mr31b14 | Route to Stadium | 1 | région | Victory boots |  |
+| 422 | mr31b14 | Route to Stadium | 1 | région | Jinx |  |
+| 423 | mr31b14 | Route to Stadium | 1 | région | The Tube |  |
+| 426 | mr31b15 | Route to Stadium | 1 | région | Land bracelet |  |
+| 431 | mr31b16 | Route to Stadium | 1 | région | Andes Antlion |  |
+| 436 | mr31b05 | Peacock Stadium Entrance | 1 | région | Bronze shield pendant |  |
+| 441 | mr32b07 | Port Condor | 1 | cité | Yellow token × 15 |  |
+| 442 | mr32b07 | Port Condor | 1 | cité | Special bar |  |
+| 446 | mr32b06 | Condor Stadium Entrance | 8 | cité | Blue token × 15 |  |
+| 451 | mr32b12 | Condor Tower 1F | 1 | région | Red token × 15 |  |
+| 452 | mr32b12 | Condor Tower 1F | 1 | région | Special drink |  |
+| 456 | mr32b13 | Condor Tower 2F | 1 | région | Special bar |  |
+| 457 | mr32b13 | Condor Tower 2F | 1 | région | Yellow token × 15 |  |
+| 461 | mr32b14 | Condor Tower 3F | 10 | cité | Growth boots |  |
+| 462 | mr32b14 | Condor Tower 3F | 10 | cité | Motivator boots |  |
+| 463 | mr32b14 | Condor Tower 3F | 10 | cité | Wrath boots |  |
+| 466 | mr32b15 | Condor Tower 4F | 1 | région | Old pin badge |  |
+| 467 | mr32b15 | Condor Tower 4F | 1 | région | Friendship Points × 150 |  |
+| 471 | mr32b16 | Condor Tower 5F | 1 | région | Rolling Thunder |  |
+| 472 | mr32b16 | Condor Tower 5F | 1 | région | Prestige Points × 975 |  |
+| 476 | mr32b17 | Condor Tower 6F | 1 | région | Pegasus Shot |  |
+| 477 | mr32b17 | Condor Tower 6F | 1 | région | Concert Ticket |  |
+| 481 | mr27b01 | Main Street | 9 | cité | Yellow token × 15 |  |
+| 482 | mr27b01 | Main Street | 9 | cité | Prestige Points × 1020 |  |
+| 483 | mr27b01 | Main Street | 9 | cité | Stamina bar |  |
+| 484 | mr27b01 | Main Street | 9 | cité | Bronze power pendant |  |
+| 486 | mr27b02 | Back Alley | 9 | cité | Fine veggies |  |
+| 487 | mr27b02 | Back Alley | 9 | cité | Fervour bracelet |  |
+| 491 | mr27b03 | Side Street | 9 | cité | Exotic bracelet |  |
+| 496 | mr33b08 | Port Turtle | 9 | cité | Fine veggies |  |
+| 497 | mr33b08 | Port Turtle | 9 | cité | Silver shield pendant |  |
+| 501 | mr33b11 | Route to Stadium | 9 | région | Special bar |  |
+| 506 | mr33b12 | Route to Stadium | après la fin | cité | Fervour bracelet |  |
+| 507 | mr33b12 | Route to Stadium | après la fin | cité | Soul boots |  |
+| 511 | mr33b14 | Route to Stadium | 9 | région | Fine veggies |  |
+| 512 | mr33b14 | Route to Stadium | 9 | région | Brainy boots |  |
+| 513 | mr33b14 | Route to Stadium | 9 | région | Silver power pendant |  |
+| 516 | mr33b15 | Route to Stadium | 9 | région | Catenaccio Counter |  |
+| 517 | mr33b15 | Route to Stadium | 9 | région | Special drink |  |
+| 518 | mr33b15 | Route to Stadium | 9 | région | Fine veggies |  |
+| 521 | mr33b16 | Route to Stadium | 9 | région | Friendship Points × 200 |  |
+| 522 | mr33b16 | Route to Stadium | 9 | région | Hyper bar |  |
+| 523 | mr33b16 | Route to Stadium | 9 | région | Super water |  |
+| 526 | mr33b17 | Route to Stadium | 9 | région | Blue token × 15 |  |
+| 527 | mr33b17 | Route to Stadium | 9 | région | Pep boots |  |
+| 528 | mr33b17 | Route to Stadium | 9 | région | Prestige Points × 1470 |  |
+| 531 | mr33b18 | Route to Stadium | 9 | cité | Red token × 20 |  |
+| 536 | mr33b19 | Route to Stadium | 9 | cité | Final Notebook Vol. 1 |  |
+| 537 | mr33b19 | Route to Stadium | 9 | cité | Yellow token × 20 |  |
+| 541 | mr33b07 | Turtle Stadium Entrance | 9 | cité | Exotic bracelet |  |
+| 546 | mr28b01 | Entrance | 10 | cité | Fast Forward |  |
+| 547 | mr28b01 | Entrance | 10 | cité | Body Shield |  |
+| 551 | mr28b02 | Gathering Place | 10 | cité | Blue token × 20 |  |
+| 552 | mr28b02 | Gathering Place | 10 | cité | Lightning boots |  |
+| 553 | mr28b02 | Gathering Place | 10 | cité | Final Notebook Vol. 8 |  |
+| 561 | mr21b02 | Titanic Stadium | 5 | cité | Victory boots |  |
+| 562 | mr21b02 | Titanic Stadium | 5 | cité | Special bar |  |
+| 566 | mr21i01 | Titanic Stadium Hall | 5 | cité | Gaudy bracelet |  |
+| 567 | mr21i01 | Titanic Stadium Hall | 5 | cité | Super water |  |
+| 568 | mr21i01 | Titanic Stadium Hall | 5 | cité | Bronze power pendant |  |
+| 571 | mr21i02 | T Stadium Locker Room | 5 | région | Bronze shield pendant |  |
+| 576 | mr09b01 | Deer Park | 5 | région | Blue token × 10 |  |
+| 577 | mr09b01 | Deer Park | 5 | région | Move It! |  |
+| 578 | mr09b01 | Deer Park | 5 | région | Stylish bracelet |  |
+| 581 | mr09b02 | Deer Park - Statue | 5 | cité | F-Ghost Dance |  |
+| 582 | mr09b02 | Deer Park - Statue | 5 | cité | Assault Shot |  |
+| 586 | mr09b03 | Nara - East | 5 | région | Double Cyclone |  |
+| 587 | mr09b03 | Nara - East | 5 | région | Red token × 10 |  |
+| 591 | mr09b04 | Nara - West | 5 | région | Graft boots |  |
+| 596 | mr10b01 | Alpine - School | ? | inconnu | Whirlwind Cut |  |
+| 597 | mr10b01 | Alpine - School | ? | inconnu | Snow boots |  |
+| 598 | mr10b01 | Alpine - School | ? | inconnu | Blue token × 5 |  |
+| 601 | mr10b02 | Alpine - Pitch | ? | inconnu | Stamina bar |  |
+| 602 | mr10b02 | Alpine - Pitch | ? | inconnu | Utter Gutsiness Bat |  |
+| 606 | mr10b03 | Hokkaido - City | ? | inconnu | Stylish bracelet |  |
+| 607 | mr10b03 | Hokkaido - City | ? | inconnu | Whirlwind |  |
+| 608 | mr10b03 | Hokkaido - City | ? | inconnu | Sports drink |  |
+| 609 | mr10b03 | Hokkaido - City | ? | inconnu | Red token × 5 |  |
+| 611 | mr10b05 | Northern Ridge | ? | inconnu | Freeze Shot |  |
+| 612 | mr10b05 | Northern Ridge | ? | inconnu | Deceptor Dribble |  |
+| 613 | mr10b05 | Northern Ridge | ? | inconnu | Yellow token × 5 |  |
+| 616 | mr11b02 | Cloister Divinity | ? | inconnu | Kung fu gloves |  |
+| 617 | mr11b02 | Cloister Divinity | ? | inconnu | Heavy Mettle |  |
+| 618 | mr11b02 | Cloister Divinity | ? | inconnu | F-Double Dog |  |
+| 619 | mr11b02 | Cloister Divinity | ? | inconnu | Hyper bar |  |
+| 621 | mr11b03 | Kyoto - City | ? | inconnu | Blue token × 10 |  |
+| 622 | mr11b03 | Kyoto - City | ? | inconnu | Red token × 10 |  |
+| 623 | mr11b03 | Kyoto - City | ? | inconnu | Speed Plus |  |
+| 626 | mr12b03 | Ehime - City | ? | inconnu | Yellow token × 15 |  |
+| 627 | mr12b03 | Ehime - City | ? | inconnu | F-Wild Park |  |
+| 631 | mr12b06 | Docks | ? | inconnu | Jet black boots |  |
+| 632 | mr12b06 | Docks | ? | inconnu | Charm Up! |  |
+| 633 | mr12b06 | Docks | ? | inconnu | Royal Redux Ticket |  |
+| 636 | mr13b01 | Entrance | ? | inconnu | Passion bracelet |  |
+| 637 | mr13b01 | Entrance | ? | inconnu | Red token × 5 |  |
+| 641 | mr13b02 | Naniwa Land Plaza | ? | inconnu | Prestige Points × 945 |  |
+| 642 | mr13b02 | Naniwa Land Plaza | ? | inconnu | F-Super Star 5 |  |
+| 643 | mr13b02 | Naniwa Land Plaza | ? | inconnu | Defence Plus |  |
+| 644 | mr13b02 | Naniwa Land Plaza | ? | inconnu | Epsilon Ticket |  |
+| 646 | mr13b04 | Osaka - City | ? | inconnu | Banana Shot |  |
+| 647 | mr13b04 | Osaka - City | ? | inconnu | Naniwa boots |  |
+| 651 | mr13b05 | Shopping Area | ? | inconnu | Ganymede Ray |  |
+| 652 | mr13b05 | Shopping Area | ? | inconnu | Friendship Points × 65 |  |
+| 656 | mr14b01 | Fauxshore | ? | inconnu | Prestige Points × 1100 |  |
+| 657 | mr14b01 | Fauxshore | ? | inconnu | Super water |  |
+| 658 | mr14b01 | Fauxshore | ? | inconnu | Cool Up! |  |
+| 659 | mr14b01 | Fauxshore | ? | inconnu | F-Aegis |  |
+| 661 | mr14b02 | Fukuoka - City | ? | inconnu | Red token × 15 |  |
+| 662 | mr14b02 | Fukuoka - City | ? | inconnu | Big Fan |  |
+| 666 | mr15b01 | Mary Times | ? | inconnu | Recovery |  |
+| 667 | mr15b01 | Mary Times | ? | inconnu | Arrow boots |  |
+| 668 | mr15b01 | Mary Times | ? | inconnu | Gale Dash |  |
+| 669 | mr15b01 | Mary Times | ? | inconnu | Bronze shield pendant |  |
+| 671 | mr15b03 | Okinawa - City | ? | inconnu | Table-Turner |  |
+| 672 | mr15b03 | Okinawa - City | ? | inconnu | Prestige Points × 770 |  |
+| 673 | mr15b03 | Okinawa - City | ? | inconnu | Red token × 10 |  |
+| 674 | mr15b03 | Okinawa - City | ? | inconnu | Titanium bracelet |  |
+| 676 | mr21i06 | Liocott Airport | 5 | cité | Prestige Points × 580 |  |
+| 677 | mr21i06 | Liocott Airport | 5 | cité | Map of Okinawa |  |
+| 681 | mr21b05 | Liocott Hospital | 7 | cité | Land Dragon |  |
+| 682 | mr21b05 | Liocott Hospital | 7 | cité | Wish bracelet |  |
+| 686 | mr21i04 | Liocott Hospital | 7 | cité | Feather boots |  |
+| 691 | mr21i05 | Liocott Hospital | 7 | cité | Comeback Kid |  |
+| 696 | mr88b01 | Zoolan’s Mansion | 9 | cité | Yellow token × 20 |  |
+| 697 | mr88b01 | Zoolan’s Mansion | 9 | cité | Friendship Points × 160 |  |
+| 701 | mr88i01 | Mansion Hallway | 8 | cité | Eagle Buster |  |
+| 706 | mr01i19 | Gym | 2 | région | Slow-Mo |  |
+| 707 | mr01i19 | Gym | 2 | région | Fervour bracelet |  |
+| 711 | mr19b03 | Sweet Shop Area | 2 | région | Emperor Penguin No. 3 |  |
+| 712 | mr19b03 | Sweet Shop Area | 2 | région | Ticket from the Future |  |
+| 716 | mr19i07 | Storage Room | 2 | région | Emperor Penguin X |  |
+| 717 | mr19i07 | Storage Room | 2 | région | Crescent Moon |  |
+| 721 | mr15b04 | Lighthouse Top | ? | inconnu | Marine boots |  |
+| 726 | mr88i10 | Celestial Garden | après la fin | cité | F-Pantheon |  |
+| 727 | mr88i10 | Celestial Garden | après la fin | cité | Tri-Pegasus |  |
+| 731 | mr88i11 | Demonic Gate | après la fin | cité | F-Pandemonium |  |
+| 732 | mr88i11 | Demonic Gate | après la fin | cité | Triple Boost |  |
+| 736 | mr34b11 | Mt Magnitude | après la fin | voisin | Fine veggies |  |
+| 741 | mr34b12 | Mt Magnitude | après la fin | voisin | Prestige Points × 4000 |  |
+| 746 | mr34b13 | Mt Magnitude | après la fin | voisin | Red token × 20 |  |
+| 751 | mr34b14 | Mt Magnitude | après la fin | voisin | Blue token × 20 |  |
+| 752 | mr34b14 | Mt Magnitude | après la fin | voisin | Legendary boots |  |
+| 756 | mr34b16 | Mt Magnitude | après la fin | voisin | Yellow token × 20 |  |
+| 757 | mr34b16 | Mt Magnitude | après la fin | voisin | Friendship Points × 480 |  |
+| 761 | mr34b17 | Mt Magnitude | après la fin | voisin | Gold power pendant |  |
+| 766 | mr34b18 | Mt Magnitude | après la fin | voisin | The Galaxy |  |
+| 771 | mr34b19 | Mt Magnitude | après la fin | voisin | Gold shield pendant |  |
+| 776 | mr34b20 | Mt Magnitude | après la fin | voisin | Inazuma-1 Drop |  |
+| 781 | mr34i01 | Legendary Land | après la fin | cité | Dark Matter |  |
+| 782 | mr34i01 | Legendary Land | après la fin | cité | Final Notebook Vol. 6 |  |
+| 786 | mr88b40 | Future - Residential Area | après la fin | voisin | Red token × 20 |  |
+| 787 | mr88b40 | Future - Residential Area | après la fin | voisin | Special bar |  |
+| 791 | mr88b42 | Future - Laboratory | après la fin | voisin | Prestige Points × 4200 |  |
+| 801 | mr35b12 | Sewer | après la fin | voisin | Omega Hand |  |
+| 802 | mr35b12 | Sewer | après la fin | voisin | Almighty Cannon |  |
+| 811 | mr88i24 | Canon’s House | ? | inconnu | Blue token × 20 |  |
+| 816 | mr16b01 | Forest Entrance | après la fin | voisin | Bikers boots |  |
+| 817 | mr16b01 | Forest Entrance | après la fin | voisin | Fine veggies |  |
+| 821 | mr16b03 | Road To Lab | après la fin | voisin | Road Roller |  |
+| 826 | mr16b06 | Road To Lab | après la fin | voisin | Wrath boots |  |
+| 831 | mr16b07 | Road To Lab | après la fin | voisin | Yellow token × 10 |  |
+| 836 | mr16b10 | Road To Lab | après la fin | voisin | Lightning Sprint |  |
+| 841 | mr16b11 | Road To Lab | après la fin | voisin | Prestige Points × 1650 |  |
+| 846 | mr16b13 | Road To Lab | après la fin | voisin | Blue token × 10 |  |
+| 851 | mr16b15 | Road To Lab | après la fin | voisin | Special bar |  |
+| 856 | mr16b17 | Road To Lab | après la fin | voisin | Old pin badge |  |
+| 861 | mr16b22 | Forest Maze | après la fin | après la fin | Dual Smash |  |
+| 866 | mr16b24 | Forest Maze | après la fin | après la fin | Lightning boots |  |
+| 871 | mr16b26 | Forest Maze | après la fin | après la fin | Red token × 10 |  |
+| 876 | mr16b28 | Forest Maze | après la fin | après la fin | Pep boots |  |
+| 881 | mr16b30 | Forest Maze | après la fin | après la fin | Silver shield pendant |  |
+| 886 | mr16b32 | Forest Maze | après la fin | après la fin | Speed Plus |  |
+| 891 | mr16b34 | Forest Maze | après la fin | après la fin | Inazuma bracelet |  |
+| 896 | mr16b36 | Forest Maze | après la fin | après la fin | Dual Strike |  |
+| 901 | mr16b37 | Forest Maze | après la fin | après la fin | Silver power pendant |  |
+| 906 | mr16b40 | Deep Forest Cave | après la fin | après la fin | Maize boots |  |
+| 907 | mr16b40 | Deep Forest Cave | après la fin | après la fin | Forest gloves |  |
+| 908 | mr16b40 | Deep Forest Cave | après la fin | après la fin | F-Free March |  |
+| 911 | mr16i05 | Alius Crystal Room | ? | inconnu | Legendary Wolf |  |
+| 916 | mr16i06 | Alius Academy Pitch | ? | inconnu | Silver shield pendant |  |
+| 917 | mr16i06 | Alius Academy Pitch | ? | inconnu | Space boots |  |
+| 921 | mr16i07 | Laboratory Car Park | ? | inconnu | Friendship Points × 230 |  |
+| 922 | mr16i07 | Laboratory Car Park | ? | inconnu | Lucky bracelet |  |
+| 926 | mr16i09 | Alius Crystal Room | ? | inconnu | Planet Shield |  |
+| 927 | mr16i09 | Alius Crystal Room | ? | inconnu | Prestige Points × 3000 |  |
+| 931 | mr16i10 | Laboratory GF | ? | inconnu | Never Give Up |  |
+| 936 | mr16i12 | Laboratory GF | ? | inconnu | Blue token × 15 |  |
+| 941 | mr16i13 | Laboratory 1F | ? | inconnu | Planet boots |  |
+| 946 | mr16i17 | Laboratory 1F | ? | inconnu | Yellow token × 15 |  |
+| 951 | mr16i18 | Laboratory 1F | ? | inconnu | Macro gloves |  |
+| 952 | mr16i18 | Laboratory 1F | ? | inconnu | Wormhole |  |
+| 956 | mr16i19 | Laboratory 1F | ? | inconnu | Special drink |  |
+| 961 | mr16i20 | Laboratory 2F | ? | inconnu | Fine veggies |  |
+| 966 | mr16i24 | Laboratory 2F | ? | inconnu | Silver power pendant |  |
+| 971 | mr16i27 | Laboratory 2F | ? | inconnu | Scorched boots |  |
+| 976 | mr16i28 | Laboratory 2F | ? | inconnu | Red token × 15 |  |
+| 977 | mr16i28 | Laboratory 2F | ? | inconnu | Cosmic Blast |  |
+| 981 | mr16i29 | Laboratory 2F | ? | inconnu | Exotic bracelet |  |
+| 986 | mr16i30 | Laboratory 3F | ? | inconnu | Old pin badge |  |
+| 991 | mr16i38 | Laboratory 3F | ? | inconnu | Frozen boots |  |
+| 996 | mr16i39 | Laboratory 3F | ? | inconnu | Power Element |  |
+| 1001 | mr16i40 | Laboratory 3F | ? | inconnu | Cosmos bracelet |  |
+
+## Cartes
+
+Source : paquet `mr` (`mrXXyYY.mbld`, C17) ; nom du lieu = texte du repère de mini-carte `0x4037` des scripts `eve` ; sorties `0x4027` et portes `0x4021` (24 arguments, clé = argument 22, à revoir au #6). Chapitre et source : voir « Coffres ».
+
+| Carte | Lieu | Chapitre | Source | Mène à |
+|---|---|---|---|---|
+| mr01b07 | Inazuma Hospital | 4 | cité | mr01i29 |
+| mr01i19 | Gym | 2 | région | mr19b02 |
+| mr01i27 | Hospital 2F | 2 | région | mr07i03 |
+| mr01i29 | Hospital Reception | 2 | cité | mr01b07, mr07i03 |
+| mr02b02 | Tower | 4 | cité | mr01i02, mr02b13, mr02i11 |
+| mr02b03 | River Bank Pitch | 1 | cité | mr02b04 |
+| mr02b04 | River Bank | 1 | cité | mr02b03 |
+| mr02b05 | Mark’s Street | 1 | cité | mr02i12 |
+| mr02b07 | Inazuma Station | 1 | région | mr02i13, mr02i14, mr04b01, mr06b01 |
+| mr02b08 | Shopping Area | 1 | cité | mr02b09, mr02b11, mr02i01, mr02i02, mr02i03, mr02i04, mr02i08 |
+| mr02b09 | Shopping Arcade | 1 | cité | mr02b07, mr02b08, mr02b10, mr02i05, mr02i06, mr02i07 |
+| mr02b10 | Warehouse Area | 1 | région | mr02b09 |
+| mr02b11 | Entertainment Alley | 1 | région | mr02b08, mr02b12 |
+| mr02b12 | Shopping Area Pitch | 2 | cité | mr02b11 |
+| mr02b13 | Tower Top | 1 | région | mr02b02 |
+| mr02b15 | Hidden Hill | 2 | cité |  |
+| mr02i01 | G-Mart | 1 | région | mr02b08 |
+| mr02i02 | Kool Kit | 1 | région | mr02b08 |
+| mr02i03 | Chemist | 1 | région | mr02b08 |
+| mr02i04 | Model Shop | 1 | région | mr02b08 |
+| mr02i05 | Rai Rai Noodles | 1 | cité | mr02b09 |
+| mr02i06 | Game Shop | 1 | région | mr02b09 |
+| mr02i07 | Kool Kit | 1 | région | mr02b09 |
+| mr02i08 | Maid Café | 1 | région | mr02b08 |
+| mr02i11 | Tower Hut | 1 | région | mr02b02 |
+| mr02i12 | Mark’s House | 1 | cité | mr02b05, mr07i02 |
+| mr02i13 | G-Mart | 1 | région | mr02b07 |
+| mr02i14 | Chemist | 1 | région | mr02b07 |
+| mr03b01 | Royal Academy | ? | inconnu | mr03i01 |
+| mr03i01 | Royal Academy Gate | ? | inconnu | mr03b01 |
+| mr07b03 | Raimon Gate | 4 | cité | mr19b01, mr19b02, mr19i01, mr19i03 |
+| mr07i01 | Governor’s Bunker | 4 | région | mr19i08 |
+| mr07i02 | Mark’s Room | 4 | cité | mr02i12 |
+| mr07i03 | Hospital 1F | 4 | cité | mr01i27, mr01i29 |
+| mr07i06 | Outside Bunker | 4 | région | mr07i01, mr19i08 |
+| mr08b01 | Umbrella Junior High | ? | inconnu | mr00b01 |
+| mr09b01 | Deer Park | 5 | région | mr09b02, mr09b04 |
+| mr09b02 | Deer Park - Statue | 5 | cité | mr09b01 |
+| mr09b03 | Nara - East | 5 | région | mr09b04, mr09i01, mr09i03 |
+| mr09b04 | Nara - West | 5 | région | mr09b01, mr09b03, mr09i02 |
+| mr09i01 | Magic Moves | 5 | région | mr09b03 |
+| mr09i02 | G-Mart | 5 | région | mr09b04 |
+| mr09i03 | Kool Kit | 5 | région | mr09b03 |
+| mr10b01 | Alpine - School | ? | inconnu | mr10b02 |
+| mr10b02 | Alpine - Pitch | ? | inconnu | mr10b01, mr10b05 |
+| mr10b03 | Hokkaido - City | ? | inconnu | mr10i01, mr10i02, mr10i03 |
+| mr10b05 | Northern Ridge | ? | inconnu | mr10b02 |
+| mr10i01 | Magic Moves | ? | inconnu | mr10b03 |
+| mr10i02 | G-Mart | ? | inconnu | mr10b03 |
+| mr10i03 | Kool Kit | ? | inconnu | mr10b03 |
+| mr11b02 | Cloister Divinity | ? | inconnu |  |
+| mr11b03 | Kyoto - City | ? | inconnu | mr11i02, mr11i03 |
+| mr11i02 | G-Mart | ? | inconnu | mr11b03 |
+| mr11i03 | Kool Kit | ? | inconnu | mr11b03 |
+| mr12b03 | Ehime - City | ? | inconnu | mr12i01, mr12i02 |
+| mr12b06 | Docks | ? | inconnu |  |
+| mr12i01 | Magic Moves | ? | inconnu | mr12b03 |
+| mr12i02 | G-Mart | ? | inconnu | mr12b03 |
+| mr13b01 | Entrance | ? | inconnu | mr13b02 |
+| mr13b02 | Naniwa Land Plaza | ? | inconnu | mr13b01 |
+| mr13b04 | Osaka - City | ? | inconnu | mr13b05, mr13i02 |
+| mr13b05 | Shopping Area | ? | inconnu | mr13b04, mr13i01, mr13i03, mr13i04 |
+| mr13i01 | Magic Moves | ? | inconnu | mr13b05 |
+| mr13i02 | G-Mart | ? | inconnu | mr13b04 |
+| mr13i03 | Kool Kit | ? | inconnu | mr13b05 |
+| mr13i04 | Pancake Café | ? | inconnu | mr13b05 |
+| mr14b01 | Fauxshore | ? | inconnu |  |
+| mr14b02 | Fukuoka - City | ? | inconnu | mr14i01, mr14i03 |
+| mr14i01 | Magic Moves | ? | inconnu | mr14b02 |
+| mr14i03 | Kool Kit | ? | inconnu | mr14b02 |
+| mr15b01 | Mary Times | ? | inconnu |  |
+| mr15b03 | Okinawa - City | ? | inconnu | mr15i01, mr15i02, mr15i03 |
+| mr15b04 | Lighthouse Top | ? | inconnu | mr15i05 |
+| mr15i01 | Magic Moves | ? | inconnu | mr15b03 |
+| mr15i02 | G-Mart | ? | inconnu | mr15b03 |
+| mr15i03 | Kool Kit | ? | inconnu | mr15b03 |
+| mr15i05 | Lighthouse GF | ? | inconnu | mr15b03, mr15b04, mr15i06 |
+| mr15i06 | Lighthouse Hut | ? | inconnu | mr15i05 |
+| mr16b01 | Forest Entrance | après la fin | voisin | mr16b02, mr16b19, mr16b20 |
+| mr16b02 | Road To Lab | après la fin | voisin | mr16b01, mr16b03, mr16b04 |
+| mr16b03 | Road To Lab | après la fin | voisin | mr16b02, mr16b04 |
+| mr16b04 | Road To Lab | après la fin | voisin | mr16b02, mr16b03, mr16b05, mr16b07, mr16b12 |
+| mr16b05 | Road To Lab | après la fin | voisin | mr16b04, mr16b06, mr16b08 |
+| mr16b06 | Road To Lab | après la fin | voisin | mr16b05 |
+| mr16b07 | Road To Lab | après la fin | voisin | mr16b04 |
+| mr16b08 | Road To Lab | après la fin | voisin | mr16b05, mr16b09 |
+| mr16b09 | Road To Lab | après la fin | voisin | mr16b08, mr16b10, mr16b11 |
+| mr16b10 | Road To Lab | après la fin | voisin | mr16b09 |
+| mr16b11 | Road To Lab | après la fin | voisin | mr16b09, mr16b12, mr16b14, mr16b15 |
+| mr16b12 | Road To Lab | après la fin | voisin | mr16b04, mr16b11, mr16b13 |
+| mr16b13 | Road To Lab | après la fin | voisin | mr16b12 |
+| mr16b14 | Road To Lab | après la fin | voisin | mr16b11 |
+| mr16b15 | Road To Lab | après la fin | voisin | mr16b11, mr16b16 |
+| mr16b16 | Road To Lab | après la fin | voisin | mr16b15, mr16b17, mr16b18, mr16b19 |
+| mr16b17 | Road To Lab | après la fin | voisin | mr16b16 |
+| mr16b18 | Road To Lab | après la fin | voisin | mr16b16 |
+| mr16b19 | Road To Lab | après la fin | voisin | mr16b01, mr16b16 |
+| mr16b20 | Forest Maze | après la fin | après la fin | mr16b01, mr16b21, mr16b23 |
+| mr16b21 | Forest Maze | après la fin | après la fin | mr16b20, mr16b22 |
+| mr16b22 | Forest Maze | après la fin | après la fin | mr16b21 |
+| mr16b23 | Forest Maze | après la fin | après la fin | mr16b20, mr16b23, mr16b25 |
+| mr16b24 | Forest Maze | après la fin | après la fin | mr16b25 |
+| mr16b25 | Forest Maze | après la fin | après la fin | mr16b23, mr16b24, mr16b26 |
+| mr16b26 | Forest Maze | après la fin | après la fin | mr16b25, mr16b26, mr16b27 |
+| mr16b27 | Forest Maze | après la fin | après la fin | mr16b26, mr16b29 |
+| mr16b28 | Forest Maze | après la fin | après la fin | mr16b29 |
+| mr16b29 | Forest Maze | après la fin | après la fin | mr16b27, mr16b28, mr16b30, mr16b31 |
+| mr16b30 | Forest Maze | après la fin | après la fin | mr16b29, mr16b30 |
+| mr16b31 | Forest Maze | après la fin | après la fin | mr16b29, mr16b32, mr16b33 |
+| mr16b32 | Forest Maze | après la fin | après la fin | mr16b31 |
+| mr16b33 | Forest Maze | après la fin | après la fin | mr16b31, mr16b33, mr16b34 |
+| mr16b34 | Forest Maze | après la fin | après la fin | mr16b33, mr16b35 |
+| mr16b35 | Forest Maze | après la fin | après la fin | mr16b34, mr16b35, mr16b36, mr16b37 |
+| mr16b36 | Forest Maze | après la fin | après la fin | mr16b35 |
+| mr16b37 | Forest Maze | après la fin | après la fin | mr16b35, mr16b37, mr16b38 |
+| mr16b38 | Forest Maze | après la fin | après la fin | mr16b37, mr16b38, mr16b39 |
+| mr16b39 | Forest Maze | après la fin | après la fin | mr16b38, mr16b40 |
+| mr16b40 | Deep Forest Cave | après la fin | après la fin | mr16b39 |
+| mr16i05 | Alius Crystal Room | ? | inconnu | mr16i09, mr16i20 |
+| mr16i06 | Alius Academy Pitch | ? | inconnu | mr16i33 |
+| mr16i07 | Laboratory Car Park | ? | inconnu | mr16i10 (clé 80) |
+| mr16i09 | Alius Crystal Room | ? | inconnu | mr16i05 |
+| mr16i10 | Laboratory GF | ? | inconnu | mr16i07, mr16i11, mr16i12, mr16i13 |
+| mr16i11 | Laboratory GF | ? | inconnu | mr16i10 |
+| mr16i12 | Laboratory GF | ? | inconnu | mr16i10 |
+| mr16i13 | Laboratory 1F | ? | inconnu | mr16i10, mr16i14, mr16i15, mr16i17, mr16i18, mr16i19, mr16i20 |
+| mr16i14 | Laboratory 1F | ? | inconnu | mr16i13, mr16i16 |
+| mr16i15 | Laboratory 1F | ? | inconnu | mr16i13 |
+| mr16i16 | Laboratory 1F | ? | inconnu | mr16i14, mr16i25 |
+| mr16i17 | Laboratory 1F | ? | inconnu | mr16i13 |
+| mr16i18 | Laboratory 1F | ? | inconnu | mr16i13 |
+| mr16i19 | Laboratory 1F | ? | inconnu | mr16i13 |
+| mr16i20 | Laboratory 2F | ? | inconnu | mr16i05, mr16i13, mr16i21, mr16i22, mr16i26, mr16i29, mr16i30 |
+| mr16i21 | Laboratory 2F | ? | inconnu | mr16i20 |
+| mr16i22 | Laboratory 2F | ? | inconnu | mr16i20, mr16i27 |
+| mr16i23 | Laboratory 2F | ? | inconnu | mr16i31, mr16i33 |
+| mr16i24 | Laboratory 2F | ? | inconnu | mr16i32 |
+| mr16i25 | Laboratory 2F | ? | inconnu | mr16i16, mr16i28 |
+| mr16i26 | Laboratory 2F | ? | inconnu | mr16i20 |
+| mr16i27 | Laboratory 2F | ? | inconnu | mr16i22 |
+| mr16i28 | Laboratory 2F | ? | inconnu | mr16i25 |
+| mr16i29 | Laboratory 2F | ? | inconnu | mr16i20 |
+| mr16i30 | Laboratory 3F | ? | inconnu | mr16i20, mr16i34, mr16i35, mr16i36, mr16i37, mr16i38, mr16i39 |
+| mr16i31 | Laboratory 3F | ? | inconnu | mr16i23, mr16i36, mr16i40 |
+| mr16i32 | Laboratory 3F | ? | inconnu | mr16i24, mr16i34 |
+| mr16i33 | Laboratory 3F | ? | inconnu | mr16i06, mr16i23 |
+| mr16i34 | Laboratory 3F | ? | inconnu | mr16i30, mr16i32 |
+| mr16i35 | Laboratory 3F | ? | inconnu | mr16i30 |
+| mr16i36 | Laboratory 3F | ? | inconnu | mr16i30, mr16i31 |
+| mr16i37 | Laboratory 3F | ? | inconnu | mr16i30 |
+| mr16i38 | Laboratory 3F | ? | inconnu | mr16i30 |
+| mr16i39 | Laboratory 3F | ? | inconnu | mr16i30 |
+| mr16i40 | Laboratory 3F | ? | inconnu | mr16i31 |
+| mr17d01 | Training Facility | ? | inconnu | mr17d01, mr17d07 |
+| mr17d02 | Training Facility | ? | inconnu | mr17d02, mr17d08 |
+| mr17d03 | Training Facility | ? | inconnu | mr17d03, mr17d09 |
+| mr17d04 | Training Facility | ? | inconnu | mr17d04, mr17d10 |
+| mr17d05 | Training Facility | ? | inconnu | mr17d05, mr17d11 |
+| mr17d06 | Training Facility | ? | inconnu | mr17d06, mr17d12 |
+| mr17d07 | Training Facility | ? | inconnu |  |
+| mr17d08 | Training Facility | ? | inconnu |  |
+| mr17d09 | Training Facility | ? | inconnu |  |
+| mr17d10 | Training Facility | ? | inconnu |  |
+| mr17d11 | Training Facility | ? | inconnu |  |
+| mr17d12 | Training Facility | ? | inconnu |  |
+| mr17d91 | New Training Facility | ? | inconnu | mr17d91, mr17d93 |
+| mr17d92 | New Training Facility | ? | inconnu | mr17d92, mr17d94 |
+| mr17d93 | New Training Facility | ? | inconnu |  |
+| mr17d94 | New Training Facility | ? | inconnu |  |
+| mr19b01 | Raimon Club Room | 2 | cité | mr07b03, mr19i03, mr19i08 |
+| mr19b02 | Raimon Gym | 4 | cité | mr01i19 (clé 78), mr07b03, mr19b03 (clé 79) |
+| mr19b03 | Sweet Shop Area | 2 | région | mr19b02, mr19i06 |
+| mr19i01 | Main Building GF | 2 | région | mr07b03, mr19i02 |
+| mr19i02 | Main Building 1F | 2 | région | mr19i01, mr19i04 |
+| mr19i03 | Dormitory GF | 2 | cité | mr07b03, mr19b01, mr19i05 |
+| mr19i04 | Main Building 2F | 2 | région | mr19i02 |
+| mr19i05 | Dormitory 1F | 2 | cité | mr19i03 |
+| mr19i06 | Sweet Shop | 2 | région | mr19b03 |
+| mr19i07 | Storage Room | 2 | région | mr19i08 |
+| mr19i08 | Club Room | 2 | cité | mr19b01, mr19i07 (clé 77) |
+| mr20b01 | Tokyo International Airport | 2 | région | mr20i01 |
+| mr20b02 | Hobbes’s Hut | 3 | cité | mr20i02 |
+| mr20b03 | Hobbes’s Hut | 3 | cité | mr20b06, mr20i02 |
+| mr20b04 | FF Stadium Entrance | 2 | cité | mr20i03 |
+| mr20b05 | Football Federation Building | 2 | cité | mr20i05 |
+| mr20b06 | Near Hobbes’s Hut | 3 | cité | mr20b03 |
+| mr20i01 | Tokyo International Airport | 2 | cité | mr20b01 |
+| mr20i02 | Hobbes’s Hut Interior | 3 | cité | mr20b03 |
+| mr20i03 | FF Stadium Hall | 2 | cité | mr20b04, mr20i04 |
+| mr20i04 | FF Stadium | 2 | cité | mr20i03 |
+| mr20i05 | Football Federation Lobby | 2 | cité | mr20b05, mr20i06 |
+| mr20i06 | Football Federation Archives | 2 | cité | mr20i05 |
+| mr20i07 | FFI Hall | 2 | cité | mr20b05, mr20i06 |
+| mr21b01 | Liocott Airport | 5 | cité | mr21i06 |
+| mr21b02 | Titanic Stadium | 5 | cité | mr21i01 |
+| mr21b03 | Port Liocott | 5 | cité |  |
+| mr21b04 | Central Park | 5 | cité | mr21i10 |
+| mr21b05 | Liocott Hospital | 7 | cité | mr21i04 |
+| mr21i01 | Titanic Stadium Hall | 5 | cité | mr21b02, mr21i02, mr21i03, mr21i07, mr21i08 |
+| mr21i02 | T Stadium Locker Room | 5 | région | mr21i01 |
+| mr21i03 | Titanic Stadium | 5 | cité | mr21i01 |
+| mr21i04 | Liocott Hospital | 7 | cité | mr21b05, mr21i05 |
+| mr21i05 | Liocott Hospital | 7 | cité | mr21i04 |
+| mr21i06 | Liocott Airport | 5 | cité | mr21b01 |
+| mr21i07 | T Stadium Locker Room | 6 | cité | mr21i01 |
+| mr21i08 | T Stadium Locker Room | 5 | région | mr21i01 |
+| mr21i10 | New Training Facility | 5 | région | mr21b04 |
+| mr22b01 | Shopping Area | 5 | cité | mr22b02, mr22i01, mr22i02, mr22i05 |
+| mr22b02 | Dormitory | 5 | cité | mr22b01 |
+| mr22i01 | Magic Moves & Kool Kit | 5 | région | mr22b01 |
+| mr22i02 | G-Mart | 5 | région | mr22b01 |
+| mr22i03 | Dormitory GF | 5 | cité | mr22b02, mr22i04 |
+| mr22i04 | Dormitory 1F | 6 | cité | mr22i03 |
+| mr22i05 | Training Facility Reception | 5 | cité | mr22b01 |
+| mr23b01 | Fountain Street | 5 | cité | mr23b02, mr23i01 |
+| mr23b02 | Empty Plot | 5 | cité | mr23b01, mr23i02 |
+| mr23i01 | Magic Moves & Kool Kit | 5 | cité | mr23b01 |
+| mr23i02 | G-Mart | 5 | cité | mr23b02 |
+| mr24b01 | Main Street | 6 | cité | mr24b02, mr24i02, mr24i03 |
+| mr24b02 | Park | 6 | cité | mr24b01, mr24i01 |
+| mr24b04 | Football Pitch | 6 | cité |  |
+| mr24i01 | Magic Moves | 6 | région | mr24b02 |
+| mr24i02 | Kool Kit | 6 | région | mr24b01 |
+| mr24i03 | G-Mart | 6 | région | mr24b01 |
+| mr25b01 | Main Street | 6 | cité | mr25b02, mr25b03, mr25i01, mr25i03 |
+| mr25b02 | Statue Square | 6 | cité | mr25b01 |
+| mr25b03 | Y-Junction | 6 | cité | mr25b01, mr25i02 |
+| mr25i01 | Magic Moves | 6 | cité | mr25b01 |
+| mr25i02 | Kool Kit | 6 | région | mr25b03 |
+| mr25i03 | G-Mart | 6 | région | mr25b01 |
+| mr26b01 | Entrance | 7 | cité | mr26b02, mr26b03, mr26i03 |
+| mr26b02 | Station | 7 | cité | mr26b01, mr26i01 |
+| mr26b03 | Scrapyard | 7 | cité | mr26b01, mr26i02 |
+| mr26i01 | Magic Moves | 7 | région | mr26b02 |
+| mr26i02 | Kool Kit | 7 | région | mr26b03 |
+| mr26i03 | G-Mart | 7 | région | mr26b01 |
+| mr27b01 | Main Street | 9 | cité | mr27b02, mr27b03, mr27i03, mr88b01 |
+| mr27b02 | Back Alley | 9 | cité | mr27b01, mr27i02 |
+| mr27b03 | Side Street | 9 | cité | mr27b01, mr27i01 |
+| mr27i01 | Magic Moves | 9 | région | mr27b03 |
+| mr27i02 | Kool Kit | 9 | région | mr27b02 |
+| mr27i03 | G-Mart | 9 | région | mr27b01 |
+| mr28b01 | Entrance | 10 | cité | mr28b02, mr28i02 |
+| mr28b02 | Gathering Place | 10 | cité | mr28b01, mr28i01 |
+| mr28i01 | Kool Kit | 10 | région | mr28b02 |
+| mr28i02 | G-Mart | 10 | région | mr28b01 |
+| mr29b04 | Hydra Stadium Entrance | 8 | cité | mr29b15, mr29i01 |
+| mr29b05 | Port Hydra | 8 | cité | mr29b11 |
+| mr29b11 | Route to Stadium | 8 | région | mr29b05, mr29b12 |
+| mr29b12 | Route to Stadium | 8 | région | mr29b11, mr29b13 |
+| mr29b13 | Route to Stadium | 8 | cité | mr29b12, mr29b14, mr29b15 |
+| mr29b14 | Route to Stadium | 8 | région | mr29b13 |
+| mr29b15 | Route to Stadium | 8 | région | mr29b04, mr29b13 |
+| mr29i01 | Hydra Stadium | 8 | cité | mr29b04 |
+| mr30b05 | Wildcat Stadium Entrance | 6 | cité | mr30b16, mr30i01 |
+| mr30b06 | Port Wildcat | 6 | cité | mr30b11 |
+| mr30b11 | Route to Stadium | 6 | région | mr30b06, mr30b12, mr30b13 |
+| mr30b12 | Route to Stadium | 6 | région | mr30b11, mr30b13 |
+| mr30b13 | Route to Stadium | 6 | région | mr30b11, mr30b12, mr30b14, mr30b15 |
+| mr30b14 | Route to Stadium | 6 | région | mr30b13 |
+| mr30b15 | Route to Stadium | 6 | région | mr30b13, mr30b16 |
+| mr30b16 | Route to Stadium | 6 | région | mr30b05, mr30b15 |
+| mr30i01 | Wildcat Stadium | 6 | cité | mr30b05 |
+| mr31b05 | Peacock Stadium Entrance | 1 | région | mr31b16, mr31i01 |
+| mr31b06 | Port Peacock | 1 | cité | mr31b11 |
+| mr31b11 | Route to Stadium | 1 | région | mr31b06, mr31b12 |
+| mr31b12 | Route to Stadium | 1 | région | mr31b11, mr31b13 |
+| mr31b13 | Route to Stadium | 1 | région | mr31b12, mr31b14 |
+| mr31b14 | Route to Stadium | 1 | région | mr31b13, mr31b15 |
+| mr31b15 | Route to Stadium | 1 | région | mr31b14, mr31b16 |
+| mr31b16 | Route to Stadium | 1 | région | mr31b15 |
+| mr31i01 | Peacock Stadium | 7 | cité | mr31b05 |
+| mr32b06 | Condor Stadium Entrance | 8 | cité | mr32b07, mr32b11 |
+| mr32b07 | Port Condor | 1 | cité | mr32b06 |
+| mr32b11 | Condor Tower GF | 1 | région | mr32b06, mr32b12 |
+| mr32b12 | Condor Tower 1F | 1 | région | mr32b11, mr32b13 |
+| mr32b13 | Condor Tower 2F | 1 | région | mr32b12, mr32b14, mr32b15 |
+| mr32b14 | Condor Tower 3F | 10 | cité | mr32b13, mr32b15 |
+| mr32b15 | Condor Tower 4F | 1 | région | mr32b13, mr32b14, mr32b16 |
+| mr32b16 | Condor Tower 5F | 1 | région | mr32b15, mr32b17 |
+| mr32b17 | Condor Tower 6F | 1 | région | mr32b16, mr32i01 |
+| mr32i01 | Condor Stadium | 1 | cité | mr32b17 |
+| mr33b07 | Turtle Stadium Entrance | 9 | cité | mr33i01 |
+| mr33b08 | Port Turtle | 9 | cité | mr33b13 |
+| mr33b11 | Route to Stadium | 9 | région | mr33b12, mr33b15 |
+| mr33b12 | Route to Stadium | après la fin | cité | mr33b11, mr33b13, mr33b15 |
+| mr33b13 | Route to Stadium | 9 | région | mr33b08, mr33b12, mr33b14 |
+| mr33b14 | Route to Stadium | 9 | région | mr33b13, mr33b16 |
+| mr33b15 | Route to Stadium | 9 | région | mr33b11, mr33b12, mr33b16, mr33b17 |
+| mr33b16 | Route to Stadium | 9 | région | mr33b14, mr33b15 |
+| mr33b17 | Route to Stadium | 9 | région | mr33b15, mr33b18 |
+| mr33b18 | Route to Stadium | 9 | cité | mr33b17, mr33b19 |
+| mr33b19 | Route to Stadium | 9 | cité | mr33b18, mr33b20 |
+| mr33b20 | Route to Stadium | 9 | région | mr33b19 |
+| mr33i01 | Turtle Stadium | 9 | cité | mr33b07 |
+| mr34b01 | Mt Magnitude Entrance | après la fin | voisin | mr34b11 |
+| mr34b11 | Mt Magnitude | après la fin | voisin | mr34b01, mr34b12 |
+| mr34b12 | Mt Magnitude | après la fin | voisin | mr34b11, mr34b13 |
+| mr34b13 | Mt Magnitude | après la fin | voisin | mr34b12, mr34b14, mr34b15 |
+| mr34b14 | Mt Magnitude | après la fin | voisin | mr34b13 |
+| mr34b15 | Mt Magnitude | après la fin | voisin | mr34b13, mr34b16 |
+| mr34b16 | Mt Magnitude | après la fin | voisin | mr34b15, mr34b17, mr34b19 |
+| mr34b17 | Mt Magnitude | après la fin | voisin | mr34b16, mr34b18 |
+| mr34b18 | Mt Magnitude | après la fin | voisin | mr34b17, mr88i11 |
+| mr34b19 | Mt Magnitude | après la fin | voisin | mr34b16, mr34b20 |
+| mr34b20 | Mt Magnitude | après la fin | voisin | mr34b19, mr88i10 |
+| mr34b21 | Mt Magnitude | après la fin | voisin | mr34b15, mr34i01 |
+| mr34i01 | Legendary Land | après la fin | cité | mr34b21 |
+| mr35b01 | Ogre Stadium Entrance | après la fin | cité | mr35b12, mr35i02 |
+| mr35b11 | Underground Passage | après la fin | voisin | mr35b12, mr88b40 |
+| mr35b12 | Sewer | après la fin | voisin | mr35b01, mr35b11 |
+| mr35i01 |  | ? | inconnu | mr35b01 |
+| mr88b01 | Zoolan’s Mansion | 9 | cité | mr27b01, mr88i01 |
+| mr88b02 | ??? | prologue | cité | mr88b03 |
+| mr88b03 | ??? | 10 | cité | mr88b02 |
+| mr88b40 | Future - Residential Area | après la fin | voisin | mr35b11, mr88b41 |
+| mr88b41 | Future - Street | prologue | vu en jeu | mr88b40, mr88b42 |
+| mr88b42 | Future - Laboratory | après la fin | voisin | mr88b41 |
+| mr88b51 | New River Bank | prologue | cité |  |
+| mr88i01 | Mansion Hallway | 8 | cité | mr88b01, mr88i08, mr88i09 |
+| mr88i02 | Mansion Side Room | 9 | cité | mr88i09 |
+| mr88i08 | Mansion Hallway | 8 | voisin | mr88i01 |
+| mr88i09 | Mansion Hallway | 9 | voisin | mr88i01, mr88i02 |
+| mr88i10 | Celestial Garden | après la fin | cité | mr34b20 |
+| mr88i11 | Demonic Gate | après la fin | cité | mr34b18 |
+| mr88i21 | Training Facility | 1 | cité | mr21b04 |
+| mr88i22 | Revolutionaries’ Forum | 4 | cité | mr21b04 |
+| mr88i23 | Prof. Killard’s Lab | après la fin | cité | mr88b42 |
+| mr88i24 | Canon’s House | ? | inconnu | mr88b40 |
+| mr88i99 | Italy - Hospital | 8 | cité |  |
+| mr99i03 | Inazuma Bus | 4 | cité | mr00b01 |
 
 ## Boutiques
 

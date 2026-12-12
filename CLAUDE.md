@@ -69,8 +69,10 @@ Premier regard sur les ROM : [research/etude_rom.md](research/etude_rom.md). Dé
 - 2026-12-12 : **#3 fait**, étude de faisabilité validée (D17–D21) : v1 = coffres, matchs, fins de chapitre, dons ;
   fin de l'histoire ; un world pour les 3 versions (Ogre d'abord) ; les 3 cartouches ont le même module (C16) ;
   356 coffres posés (C17).
-  - **À faire ensuite** : #5–#8 (dater les coffres, clés / tickets / cartes de région, graphe des cartes, ordre de
-    l'histoire), puis #9–#11 en jeu (*Bomb Blast* et *Lightning Bolt* sont copiées).
+  - Nuit du 2026-12-12 : travail seul, journal [research/nuit_2026-12-12.md](research/nuit_2026-12-12.md).
+  - **#5 fait** : coffres posés, lieux, chapitres (hypothèse avec source, C18, C19, D22).
+  - **À faire ensuite** : #6–#8 (clés / tickets / cartes de région, graphe des cartes, ordre de l'histoire), puis
+    #9–#11 en jeu (*Bomb Blast* et *Lightning Bolt* sont copiées).
 
 ## Gestion de projet
 - Kanban : <https://github.com/users/Aure33/projects/5>.

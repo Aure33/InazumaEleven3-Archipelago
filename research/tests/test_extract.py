@@ -73,3 +73,71 @@ def test_shops() -> None:
 def test_chapter_starts_stop_at_debug() -> None:
     text = "---章スタート---\r\neve31010000.ssd,１章\r\neve31120000.ssd,プロローグ\r\n---デバッグ---\r\neve39010000.ssd,x\r\n"
     assert read_chapter_starts(text.encode("cp932")) == [(31010000, "１章"), (31120000, "プロローグ")]
+
+
+def test_scene_chapters_follow_the_debug_list() -> None:
+    from extract_rom_data import scene_chapters
+
+    text = "-debug-\n39020000\n-event-\n32500100\n32010100\n32500120\n32020100\n"
+    assert scene_chapters(text) == {32500100: 0, 32010100: 1, 32500120: 1, 32020100: 2}
+
+
+def test_chapter_start() -> None:
+    from extract_rom_data import chapter_start
+
+    assert chapter_start(31010000) == 1
+    assert chapter_start(31120000) == 0  # prologue
+    assert chapter_start(31200000) is None
+    assert chapter_start(31010001) is None
+
+
+def test_date_maps_sources() -> None:
+    from extract_rom_data import Mention, date_maps
+
+    mentions = [Mention(2, False, frozenset({"mr19b01"})), Mention(2, False, frozenset({"mr19b02"})),
+                Mention(1, False, frozenset({"mr19b02"})), Mention(5, False, frozenset({"mr21b01"}))]
+    dated = date_maps(["mr19b01", "mr19b02", "mr19b03", "mr21b01", "mr16b20", "mr88b41"], mentions, {"mr16b20"})
+    assert dated["mr19b01"] == (2, "cité")
+    assert dated["mr19b02"] == (2, "cité")  # pas avant le chapitre de son groupe
+    assert dated["mr19b03"] == (2, "région")
+    assert dated["mr16b20"] == (11, "après la fin")
+    assert dated["mr88b41"] == (0, "vu en jeu")
+
+
+def test_spread_dates_takes_the_latest_neighbour_and_skips_keys() -> None:
+    from extract_rom_data import spread_dates
+
+    links = {"mr01b01": [("mr01b02", 0)], "mr02b01": [("mr01b02", 0), ("mr02b02", 77)]}
+    out = spread_dates({"mr01b01": (1, "cité"), "mr02b01": (4, "cité")}, links)
+    assert out["mr01b02"] == (4, "voisin")
+    assert "mr02b02" not in out
+
+
+def test_map_links_and_chest_links() -> None:
+    from extract_rom_data import chest_links, map_links
+    from ssd import Instruction
+
+    code = [Instruction(1, 0x4027, (1,) * 25, tuple([0] * 25)), Instruction(2, 0x4020, (), ()),
+            Instruction(3, 0x4021, (1, 1, 1, 1), (4, 2, 0, 1)), Instruction(4, 0x4021, (1,) * 24, tuple([0] * 22 + [85, 0]))]
+    texts = {1: [(12, b"mr07b03")], 4: [(7, b"mr19i08")]}
+    assert map_links(code, texts) == [("mr07b03", 0), ("mr19i08", 85)]
+    assert [link.args[1] for link in chest_links(code)] == [2]
+
+
+def test_map_objects() -> None:
+    from extract_rom_data import read_map_objects
+
+    record = bytearray(56)
+    record[0], record[1] = 2, 3
+    struct.pack_into("<I", record, 0x28, 192)
+    other = bytearray(56)
+    other[0], other[1] = 1, 1
+    assert read_map_objects(struct.pack("<I", 2).ljust(16, b"\0") + bytes(other) + bytes(record)) == {2: 192}
+
+
+def test_minimap_names() -> None:
+    from extract_rom_data import minimap_names
+    from ssd import Instruction
+
+    code = [Instruction(20, 0x4037, (), ())]
+    assert minimap_names(code, {20: [(3, b"Future - Street"), (2, b"mr88b41_mn")]}) == {"mr88b41": "Future - Street"}
