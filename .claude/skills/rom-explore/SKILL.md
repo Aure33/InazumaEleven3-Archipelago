@@ -1,9 +1,22 @@
 ---
 name: rom-explore
-description: Méthode pour lire la ROM d'Inazuma Eleven 3 (DS) sans émulateur : fichiers et tables (ndspy), scripts SSD (ssd.py), textes, code ARM9 et overlays (capstone, rom_find.py), comparaison Spark / Bomber / The Ogre, texte japonais. À utiliser avant toute recherche en mémoire, pour trouver un format de fichier, une table de noms, une commande de script ou la fonction qui écrit une valeur.
+description: Méthode pour lire la ROM d'Inazuma Eleven 3 sans émulateur : jeu 3DS européen (RomFS, archive Level-5 B123, code ARM11 et modules CRO) et ROM DS japonaises de référence (ndspy), scripts SSD (ssd.py), textes, code ARM9 et overlays (capstone, rom_find.py), comparaison Spark / Bomber / The Ogre, texte japonais. À utiliser avant toute recherche en mémoire, pour trouver un format de fichier, une table de noms, une commande de script ou la fonction qui écrit une valeur.
 ---
 
 # Lire la ROM (Inazuma Eleven 3)
+
+## 0. Le jeu 3DS (la cible, D10)
+- Fichier : `/mnt/c/Users/aurej/archipelago/ie3_research/ie3_ogre_eu.3ds` (`paths.ROMS["ogre3ds"]`), jamais
+  `D:\ROM _3ds`. Image NCSD décryptée ; partition 0 = NCCH `CTR-P-AXGP` à 0x4000 (C5).
+- RomFS : offset dans l'en-tête NCCH (+0x1B0, en unités de 0x200), en-tête IVFC, données au niveau 3 (C6). Pas
+  encore d'outil dans le dépôt : en écrire un (`research/scripts/`, avec test) ou utiliser une bibliothèque
+  (ex. `pyctr`, à ajouter à `requirements.txt`).
+- Données : `archive_op.fa` (signature `B123`, archive Level-5 ; tables de noms probablement compressées). À
+  comprendre (#4), puis y chercher les fichiers `data_iz` connus du DS (même nom ? même format ?).
+- Code : `.code` de l'ExeFS (ARM11, souvent compressé en « LZ inversé ») et `cro/ina_main3ogre.cro`,
+  `cro/ina_menu.cro` (modules relogeables, signature `CRO0` à +0x80). Désassembler avec capstone (ARM / Thumb).
+- Textes : anglais, français, allemand (où et comment : à trouver).
+- Les sections suivantes décrivent les **ROM DS japonaises**, utiles comme référence (D11).
 
 Toujours sur les **copies de Claude** (`/mnt/c/Users/aurej/archipelago/ie3_research/ie3_*.nds`), jamais sur
 `D:\Rom DS`. Python : `research/.venv/bin/python`. ROM de travail : `IE3_ROM=spark|bomber|ogre`
@@ -53,12 +66,12 @@ data = rom.getFileByName("data_iz/logic/item.dat")  # pas de dossier de langue d
 - Bornes de la BSS : paramètres du module ARM9, à côté de la signature `0xDEC00621 0x2106C0DE` (IE1 C51). Comparer
   ces bornes entre versions donne le décalage des adresses.
 
-## 5. Comparer les versions
+## 5. Comparer les versions (DS)
 - Spark / Bomber : mêmes fichiers sauf vidéos et images de fin ; seul `INAZUMA.INI` diffère parmi les fichiers communs
   (C2). ARM9 de même taille : comparer octet par octet.
 - The Ogre : autre jeu sur le même moteur (1 852 fichiers contre 3 805, 133 overlays contre 127, ARM9 plus court,
   cartes en paquet). Tout y est à revérifier à part.
-- Une ROM traduite par des fans (si l'utilisateur en choisit une) : comparer ses fichiers et son ARM9 à l'originale.
+- La 3DS face au DS : chercher dans `archive_op.fa` les fichiers qui existent sur DS et comparer leur contenu.
 
 ## 6. Noter
 - Constat (C) ou décision (D) dans `research/decisions.md`, avec la méthode (« lecture de la ROM, fichier X »).

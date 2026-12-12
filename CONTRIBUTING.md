@@ -47,7 +47,7 @@ The repository is private on a free plan, so GitHub cannot enforce these rules. 
 | Label | Use |
 |---|---|
 | `type: *` | Kind of work: `bug`, `feature`, `research`, `tooling`, `docs`, `ci` |
-| `version: *` | `all` (Spark, Bomber and The Ogre alike) or `specific` (differs between them) |
+| `version: *` | `all` (every supported 3DS version and language alike) or `specific` (differs between them) |
 | `area: *` | Part of the project: `world`, `client`, `logic`, `rom-data`, `poptracker`, `language` |
 | `needs-user` | Waiting for an action or a decision from the project owner |
 | `blocked` | Cannot progress until something else is done |

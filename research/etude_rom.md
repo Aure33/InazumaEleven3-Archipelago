@@ -1,4 +1,21 @@
-# Inazuma Eleven 3 (DS) : premier regard sur les ROM
+# Inazuma Eleven 3 : premier regard sur les ROM
+
+## Le jeu 3DS européen (la cible du world, D10)
+
+Date : 2026-12-12. Lu en Python simple (en-têtes NCSD / NCCH, RomFS), rien vu en jeu.
+
+| Version | Fichier de l'utilisateur (`D:\ROM _3ds\`) | Copie de Claude (`ie3_research\`) | Code | SHA-1 |
+|---|---|---|---|---|
+| Team Ogre Attacks! (FR : Les Ogres attaquent !) | `Inazuma Eleven 3 - Team Ogre Attacks! (Europe) (En,Fr,De).3ds` | `ie3_ogre_eu.3ds` | **`CTR-P-AXGP`**, Title ID `00040000000F7F00` | `1622f3d8143b5e719089c641b67c441a3bca6492` |
+
+- Image NCSD de 2 Gio (non réduite), **décryptée** (C5). Langues : anglais, français, allemand.
+- RomFS (C6) : 1 723 fichiers ; `archive_op.fa` (1,01 Go, signature `B123`) contient l'essentiel des données ;
+  dossiers `en/`, `fr/`, `de/` (sons et voix) ; code dans `.code` et `cro/ina_main3ogre.cro`, `cro/ina_menu.cro`.
+- Les autres versions européennes (*Lightning Bolt* = Spark, *Bomb Blast* = Bomber) ne sont pas copiées.
+- À faire : lire `archive_op.fa` (#4), puis vérifier si on y retrouve les fichiers `data_iz` du DS (`item.dat`,
+  `treasurebox.dat`, scripts SSD…).
+
+## Les ROM DS japonaises (référence seulement, D11)
 
 Date : 2026-12-11. Lu avec `ndspy` dans les ROM de l'utilisateur (`D:\Rom DS\`, lecture seule) et les outils repris
 d'IE2 ; rien n'est encore vérifié en jeu. Fait par la conversation d'IE1, à la création du projet.

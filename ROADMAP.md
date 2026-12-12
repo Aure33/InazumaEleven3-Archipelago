@@ -1,8 +1,9 @@
 # Roadmap
 
-The aim is an [Archipelago](https://archipelago.gg) world for *Inazuma Eleven 3: Sekai e no Chousen!!* (Nintendo DS),
-released in Japan only in three versions: *Spark* (`BE8J`), *Bomber* (`BEZJ`) and *The Ogre* (`BOEJ`). It is played in
-BizHawk with the generic BizHawk Client and **without patching the ROM**.
+The aim is an [Archipelago](https://archipelago.gg) world for *Inazuma Eleven 3* on **Nintendo 3DS
+(European release)**, starting with *Team Ogre Attacks!* (`AXGP`; English, French, German). It is played in BizHawk
+(3DS core *Encore*) with the generic BizHawk Client and **without patching the ROM**. The Japanese DS releases (*Spark*,
+*Bomber*, *The Ogre*) are only a reference.
 
 It follows the [Inazuma Eleven](https://github.com/Aure33/InazumaEleven-Archipelago) and
 [Inazuma Eleven 2](https://github.com/Aure33/InazumaEleven2-Archipelago) worlds: same engine, same file formats, same
@@ -20,20 +21,20 @@ progression; goals (end of the story, a chosen chapter, post-game routes); Progr
 grades, challenge wins, recruits, shop checks, experience multiplier, DeathLink; chests and shops that name the
 Archipelago item; a `.apie3` launch file; a PopTracker pack.
 
-Open questions for M1: which language is played (Japanese ROM or a fan translation), which version is the main one,
-and whether The Ogre is supported in the same world.
+Open questions for M1: does BizHawk's 3DS core run the game with readable, stable memory and a working Lua remote
+(#18), and how is the Level-5 `archive_op.fa` read (#4)? *Lightning Bolt* and *Bomb Blast* may be added later.
 
 ## Milestones
 
 | # | Milestone | Done when |
 |---|---|---|
 | M0 | Project setup | Board, labels, milestones, templates, ROADMAP, CONTRIBUTING, CI and research tools exist, and CI is green on `main` |
-| M1 | ROM data and feasibility | The language choice is made with the owner; a script reads items, chests, matches, milestones, teams, maps and techniques from the ROMs and writes their names to `research/rom_names.md`; the feasibility study is validated |
-| M2 | Memory map | `research/ram_map.md` lists the chest flags, story flag, inventory, received-items counter, player position, scene state and match state, each verified in game on the main ROM, and the addresses of the other versions are known |
-| M3 | Minimal world (v0.1.0) | A chapter 1 world generates for the supported versions and its tests pass in CI |
-| M4 | Minimal client (v0.1.0) | In a live test on each supported version the client sends a check, receives an item, takes back the original item and resends offline checks without duplicates; the `.apie3` file starts BizHawk and the client |
+| M1 | ROM data and feasibility | The 3DS platform check is done (#18); a script reads items, chests, matches, milestones, teams, maps and techniques from the 3DS ROM and writes their names to `research/rom_names.md`; the feasibility study is validated |
+| M2 | Memory map | `research/ram_map.md` lists the chest flags, story flag, inventory, received-items counter, player position, scene state and match state, each verified in game in English and French |
+| M3 | Minimal world (v0.1.0) | A chapter 1 world generates and its tests pass in CI |
+| M4 | Minimal client (v0.1.0) | In a live test (English and French) the client sends a check, receives an item, takes back the original item and resends offline checks without duplicates; the `.apie3` file starts BizHawk and the client |
 | M5 | Full story (v0.1.0) | All chapters are in the world with per-location logic, the goal is the end of the story, and mass seed generation passes |
-| M6 | PopTracker pack | A pack with the same logic as the world, with pins on the minimaps, shows correct locations on a real seed of each supported version |
+| M6 | PopTracker pack | A pack with the same logic as the world, with pins on the minimaps, shows correct locations on a real seed |
 | M7 | Options | Each chosen option is in the world, tested in game and documented |
 | M8 | First multiworld (v1.0.0) | A full multiworld with other players is finished without blocking, and v1.0.0 is released |
 

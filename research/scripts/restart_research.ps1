@@ -4,8 +4,8 @@
 #   powershell.exe -ExecutionPolicy Bypass -File restart_research.ps1                  # relancer avec remote.lua
 #   powershell.exe -ExecutionPolicy Bypass -File restart_research.ps1 -Lua <session>   # ex. trace_session.luases
 #   powershell.exe -ExecutionPolicy Bypass -File restart_research.ps1 -NoStart         # seulement fermer
-#   powershell.exe -ExecutionPolicy Bypass -File restart_research.ps1 -Rom ie3_bomber.nds  # autre ROM de Claude
-param([switch]$NoStart, [string]$Lua = "$env:USERPROFILE\archipelago\ie3_research\remote.lua", [string]$Rom = "ie3_spark.nds")
+#   powershell.exe -ExecutionPolicy Bypass -File restart_research.ps1 -Rom ie3_spark.nds  # ROM DS de référence
+param([switch]$NoStart, [string]$Lua = "$env:USERPROFILE\archipelago\ie3_research\remote.lua", [string]$Rom = "ie3_ogre_eu.3ds")
 $research = "$env:USERPROFILE\archipelago"
 Get-CimInstance Win32_Process -Filter "Name='EmuHawk.exe'" | ForEach-Object {
   if ($_.CommandLine -like "*BizHawk-research*" -and $_.CommandLine -like "*ie3_research*") { Stop-Process -Id $_.ProcessId; "ferme $($_.ProcessId)" } else { "laisse $($_.ProcessId)" }

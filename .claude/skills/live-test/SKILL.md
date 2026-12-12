@@ -5,6 +5,11 @@ description: Procédure d'essai réel d'Inazuma Eleven 3 avec Archipelago (serve
 
 # Essai réel (Inazuma Eleven 3)
 
+> **Jeu 3DS (D10–D13).** Le world vise *Team Ogre Attacks!* 3DS européen (`ie3_research\ie3_ogre_eu.3ds`, cœur
+> *Encore* de BizHawk). Ce qui suit vient d'IE1 / IE2 (DS) : les étapes restent bonnes, mais les noms de domaine
+> mémoire, les adresses `0x02…`, le stylet et les outils DS sont **à adapter à la 3DS** (#18). Les ROM DS japonaises
+> ne servent que de référence.
+
 Les modèles sont IE1 et IE2 : `tools/live_test.sh`, `tools/friend.py`, `tools/mass_seeds.py`,
 `tools/check_poptracker.py` des dépôts `~/Coding/ArchipelagoRom/InazumaEleven-Archipelago` et
 `~/Coding/ArchipelagoRom/InazumaEleven2-Archipelago`. Ils sont à reprendre ici au jalon M3/M4 ; adapter les noms
@@ -22,8 +27,8 @@ Les modèles sont IE1 et IE2 : `tools/live_test.sh`, `tools/friend.py`, `tools/m
    - `C:\Users\aurej\archipelago\Archipelago-research` (son `host.yaml` est à Claude) ;
    - `C:\Users\aurej\archipelago\BizHawk-research` ;
    - `C:\Users\aurej\archipelago\PopTracker-research` ;
-   - les ROM `ie3_research\ie3_*.nds`.
-   - **Avant et après** : copier la SaveRAM de recherche d'IE3 (`BizHawk-research\NDS\SaveRAM\`) dans un dossier
+   - la ROM `ie3_research\ie3_ogre_eu.3ds` (jeu 3DS).
+   - **Avant et après** : copier la SaveRAM de recherche d'IE3 (dossier du cœur 3DS dans `BizHawk-research\`, à repérer au 1er lancement, #18) dans un dossier
      de sauvegarde, puis la remettre : charger un état réécrit la SaveRAM (leçon d'IE1).
 4. Remplacer l'apworld de `Archipelago-research\custom_worlds` seulement quand son BizHawk Client est fermé.
 5. Ne pas toucher à `C:\ProgramData\Archipelago` (celui de l'utilisateur) sauf demande explicite.
@@ -50,7 +55,7 @@ Les modèles sont IE1 et IE2 : `tools/live_test.sh`, `tools/friend.py`, `tools/m
   --ap-host localhost:38281 --ap-slot Mark` (PopTracker de Claude, sauvegarder puis remettre
   `portable-config\PopTracker\PopTracker.json` et `pack-conf.json` : il est prêté à l'utilisateur), capture avec
   `winshot.ps1 -Process poptracker -Title ""`. Il ouvre l'onglet de la zone envoyée par le client.
-- **Les trois versions** : refaire au moins l'essai de base sur chaque ROM prise en charge.
+- **Langues** : refaire au moins l'essai de base en anglais et en français.
 
 ## 4. Après
 - Fermer ses programmes, par PID.

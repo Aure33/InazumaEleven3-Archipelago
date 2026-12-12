@@ -1,12 +1,17 @@
 ---
 name: ram-diff
-description: Procédure pour trouver ou confirmer une adresse mémoire d'Inazuma Eleven 3 (DS, Spark / Bomber / The Ogre) dans BizHawk, pilotée par la télécommande (photos avant / après, traçage des accès, écriture sur les états de Claude) et notée dans research/ram_map.md. À utiliser dès qu'on cherche où le jeu range une valeur (coffre ouvert, objet, argent, étape d'histoire, position, état du jeu).
+description: Procédure pour trouver ou confirmer une adresse mémoire d'Inazuma Eleven 3 (jeu 3DS européen Team Ogre Attacks!, cœur Encore) dans BizHawk, pilotée par la télécommande (photos avant / après, traçage des accès, écriture sur les états de Claude) et notée dans research/ram_map.md. À utiliser dès qu'on cherche où le jeu range une valeur (coffre ouvert, objet, argent, étape d'histoire, position, état du jeu).
 ---
 
 # Trouver une adresse mémoire (Inazuma Eleven 3)
 
+> **Jeu 3DS (D10–D13).** Le world vise *Team Ogre Attacks!* 3DS européen (`ie3_research\ie3_ogre_eu.3ds`, cœur
+> *Encore* de BizHawk). Ce qui suit vient d'IE1 / IE2 (DS) : les étapes restent bonnes, mais les noms de domaine
+> mémoire, les adresses `0x02…`, le stylet et les outils DS sont **à adapter à la 3DS** (#18). Les ROM DS japonaises
+> ne servent que de référence.
+
 Tout se fait :
-- sur les copies de recherche (`ie3_research\ie3_<version>.nds` : la ROM principale d'abord, puis les deux autres) ;
+- sur la copie de recherche du jeu 3DS (`ie3_research\ie3_ogre_eu.3ds`) ;
 - dans le **BizHawk de recherche** ;
 - sur les **états de Claude** (emplacements 7, 8, 9 et états nommés).
 
@@ -20,7 +25,7 @@ Jamais sur les sauvegardes de l'utilisateur, et seulement quand il ne joue pas.
 3. Vérifier que l'utilisateur ne joue pas et qu'aucun de ses BizHawk / BizHawk Client n'est ouvert :
    `powershell.exe -NoProfile -Command "Get-CimInstance Win32_Process | Where-Object { $_.Name -match 'EmuHawk|Archipelago' } | Select ProcessId,CommandLine"`.
 4. Lancer BizHawk avec la télécommande (et le traçage si besoin, session `trace_session.luases`) :
-   `EmuHawk.exe --lua=C:\Users\aurej\archipelago\ie3_research\remote.lua C:\Users\aurej\archipelago\ie3_research\ie3_spark.nds`
+   `EmuHawk.exe --lua=C:\Users\aurej\archipelago\ie3_research\remote.lua C:\Users\aurej\archipelago\ie3_research\ie3_ogre_eu.3ds`
 5. Se placer juste avant l'action et sauver dans un emplacement de Claude : `remote.py "save 9"`.
 
 ## 1. Photos avant / après
@@ -42,15 +47,15 @@ Jamais sur les sauvegardes de l'utilisateur, et seulement quand il ne joue pas.
 1. Écrire sur l'état de Claude (`remote.py "write 0CAD51 05"`), puis regarder l'effet : menu, porte, coffre.
 2. Persistance : sauvegarder **en jeu**, redémarrer (`reboot`), recharger. Même adresse, même valeur ?
 3. Pour un drapeau, noter l'octet **et** le bit (bit 0 = 0x01, bit 7 = 0x80).
-4. **Trois versions** : refaire la vérification sur les deux autres ROM (même adresse ? décalage ? IE1 : EN = FR −
-   0x560 pour toute la BSS ; IE2 : FR = EN + 0x620 ; The Ogre a un ARM9 plus court, C2).
+4. **Langues et lancements** : vérifier que l'adresse est la même en anglais et en français (choix de langue de la
+   console / du jeu) et après un redémarrage complet de l'émulateur (modules `.cro` chargés à l'exécution, C6).
 
 ## 4. Noter (obligatoire)
 Dans `research/ram_map.md`, pour chaque élément : offset Main RAM, adresse DS, taille, sens, adresse dans chaque version,
 statut, comment trouvé, date. Le statut ✅ demande au moins 2 essais concordants en jeu, dont un après rechargement de
 la partie. Ajouter le constat (C) dans `research/decisions.md`.
 
-## Pièges connus (IE1, IE2)
+## Pièges connus (IE1, IE2 sur DS : à revérifier sur 3DS)
 - Les ordres `read` / `write` prennent un **offset « Main RAM »** (sans `02` : `0CAD51`) ; `trace.py` prend une
   **adresse DS** (`020CAD51`). Adresse DS = 0x02000000 + offset.
 - Une téléportation (écrire la position) ne déclenche ni zone ni sortie : il faut **entrer à pied, depuis
