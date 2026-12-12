@@ -74,7 +74,8 @@ Premier regard sur les ROM : [research/etude_rom.md](research/etude_rom.md). Dé
   - **#6 fait** : cartes de région = voyages (progression), tickets = équipes de compétition, 4 portes à clé (C20,
     C21, D23).
   - **#7 fait** : carte générale (24 régions, ouvertures), chapitre des cartes par le graphe (C22, C23, D24).
-  - **À faire ensuite** : #8 (ordre de l'histoire), puis
+  - **#8 fait** : `story_flow.md` (matchs, fin = Little Gigantes, après-jeu jusqu'à Team Ogre, C24, D25).
+  - **À faire ensuite** :
     #9–#11 en jeu (*Bomb Blast* et *Lightning Bolt* sont copiées).
 
 ## Gestion de projet
