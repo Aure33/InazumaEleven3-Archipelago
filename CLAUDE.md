@@ -79,8 +79,10 @@ Premier regard sur les ROM : [research/etude_rom.md](research/etude_rom.md). Dé
   - **#10 en partie, #11 fait** : inventaire, points, compteur libre, scène ✅ ; mêmes adresses en français et dans
     les 3 versions (C26, C27).
   - **#12 fait** : world minimal (`worlds/inazuma_eleven_3`, données par `build_world_data.py`, D28), lié au clone
-    d'Archipelago (`.git/info/exclude`). Pas encore de client.
-  - **À faire ensuite** : fin de #10 (un vrai coffre ouvert, matchs, défis), #13 (client minimal + `.apie3`).
+    d'Archipelago (`.git/info/exclude`).
+  - **#13 en partie** : client minimal essayé en réel (C28, D29) ; `.apie3` attend le choix de l'utilisateur (D30).
+  - **À faire ensuite** : fin de #10 (un vrai coffre ouvert : Mark est bloqué dans la rue du futur, matchs, défis),
+    fin de #13 (rechargement, `.apie3`), #14 (histoire entière), puis M6–M8.
 
 ## Gestion de projet
 - Kanban : <https://github.com/users/Aure33/projects/5>.
