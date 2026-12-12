@@ -1,0 +1,326 @@
+"""Build the PopTracker pack of the world from its own data, so the two never diverge (issue #15).
+
+The pack has one tab per area with a card per room (its chests are pins), a Story tab with the story matches and the end
+of each chapter, and the progression items (door keys and region maps). Chest positions on the room maps are not known
+yet (research/decisions.md, C17: the map object records hold no position), so the pins of a card stand in a row, in the
+order of the chest numbers: hover a pin to read its name.
+
+Logic: the same as rules.py, location by location (door keys, region maps), plus the story chapter the player has
+reached (the client stores it in the server's data storage, client.tracker_keys). Autotracking uses the Archipelago
+connection of PopTracker: received items and checked locations come from the server, slot_data gives the goal chapter
+(later locations are hidden).
+
+Run with the Python of the Archipelago clone (it imports the world):
+    ~/Coding/ArchipelagoRom/Archipelago/.venv/bin/python tools/build_poptracker.py [--deploy <PopTracker packs folder>]
+Output: build/poptracker/inazuma_eleven_3/ and build/poptracker/inazuma_eleven_3.zip. Nothing of the game goes in it.
+"""
+from __future__ import annotations
+
+import json
+import os
+import shutil
+import sys
+from collections import defaultdict
+from pathlib import Path
+
+REPO = Path(__file__).resolve().parent.parent
+ARCHIPELAGO = Path(os.environ.get("ARCHIPELAGO", Path.home() / "Coding/ArchipelagoRom/Archipelago"))
+sys.path.insert(0, str(ARCHIPELAGO))
+
+from PIL import Image, ImageDraw, ImageFont
+
+from worlds.inazuma_eleven_3.client import tracker_keys
+from worlds.inazuma_eleven_3.items import GAME_NAME, ITEM_NAME_TO_ID, PROGRESSION_ITEMS
+from worlds.inazuma_eleven_3.location_data import CHESTS, STORY_MATCHES, ChestData
+from worlds.inazuma_eleven_3.locations import LAST_CHAPTER, LOCATION_NAME_TO_ID, chapter_name
+
+OUT = REPO / "build/poptracker/inazuma_eleven_3"
+VERSION = json.loads((REPO / "worlds/inazuma_eleven_3/archipelago.json").read_text())["world_version"]
+FONT = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
+BACKGROUND, GOLD, WHITE = (24, 24, 30), (245, 215, 120), (235, 235, 235)
+
+# Door keys and region maps (progression, rules.py): PopTracker code, colour of the generated icon, short label.
+KEYS = {"Club room key": ("clubroom", (150, 100, 60), "CR"), "Gym key": ("gym", (230, 140, 40), "GY"),
+        "Sweet shop key": ("sweetshop", (220, 100, 160), "SS"), "Laboratory key": ("laboratory", (60, 140, 220), "LB"),
+        "Map of Nara": ("nara", (120, 190, 60), "Na"), "Map of Osaka": ("osaka", (200, 70, 60), "Os"),
+        "Map of Naniwa Land": ("naniwa", (170, 80, 190), "NL"), "Map of Fukuoka": ("fukuoka", (60, 180, 170), "Fu"),
+        "Map of Okinawa": ("okinawa", (230, 200, 60), "Ok")}
+assert set(KEYS) == PROGRESSION_ITEMS, "every progression item of the world needs an icon here"
+MAPS = tuple(name for name in KEYS if name.startswith("Map of"))
+
+# One tab per area, chosen by the start of the map code (the same prefixes open the tab when following the player).
+BOARDS = (("Inazuma Town", ("mr01", "mr02")), ("Raimon and Schools", ("mr03", "mr07", "mr08")),
+          ("Japan", ("mr09", "mr13", "mr14", "mr15")), ("Training Camp", ("mr19", "mr20")),
+          ("Liocott", ("mr21", "mr22", "mr23", "mr24", "mr25", "mr26", "mr27", "mr28")),
+          ("Stadium Ports", ("mr29", "mr30", "mr31", "mr32", "mr33")), ("Other", ("mr88",)))
+COLUMNS, CARD_W, TITLE_H, GAP, PIN, PINS_PER_ROW, ROW_H = 3, 360, 30, 14, 20, 12, 28
+STORY_COLUMNS, STORY_W, STORY_H = 2, 420, 170
+
+
+def font(size: int) -> ImageFont.FreeTypeFont | ImageFont.ImageFont:
+    try:
+        return ImageFont.truetype(FONT, size)
+    except OSError:
+        return ImageFont.load_default()
+
+
+def place_of(data: ChestData) -> str:
+    return data.name.split(" - ", 1)[0]
+
+
+def board_of(map_code: str) -> str:
+    return next(title for title, prefixes in BOARDS if map_code.startswith(prefixes))
+
+
+def map_id(title: str) -> str:
+    return title.lower().replace(" ", "_")
+
+
+def pin_spot(x: int, y: int, index: int) -> tuple[int, int]:
+    return x + 14 + (index % PINS_PER_ROW) * (PIN + 8), y + TITLE_H + 6 + PIN // 2 + (index // PINS_PER_ROW) * ROW_H
+
+
+def build_board(rooms: dict[str, list[ChestData]]) -> tuple[Image.Image, dict[str, tuple[int, int]]]:
+    """A card per room in columns (each card goes to the shortest column), and the pin spot of every chest."""
+    cards = []
+    for map_code, chests in sorted(rooms.items(), key=lambda item: (min(d.chapter for d in item[1]), item[0])):
+        rows = -(-len(chests) // PINS_PER_ROW)
+        cards.append((map_code, sorted(chests, key=lambda d: d.number), TITLE_H + rows * ROW_H + 14))
+    columns = min(COLUMNS, len(cards))
+    heights = [GAP] * columns
+    placed = []
+    for card in cards:
+        column = heights.index(min(heights))
+        placed.append((card, GAP + column * (CARD_W + GAP), heights[column]))
+        heights[column] += card[2] + GAP
+    canvas = Image.new("RGB", (GAP + columns * (CARD_W + GAP), max(heights)), BACKGROUND)
+    draw = ImageDraw.Draw(canvas)
+    spots: dict[str, tuple[int, int]] = {}
+    for (map_code, chests, height), x, y in placed:
+        draw.rounded_rectangle((x, y, x + CARD_W, y + height), radius=8, outline=(90, 90, 110), width=2)
+        draw.text((x + 10, y + 7), place_of(chests[0]), font=font(15), fill=GOLD)
+        draw.text((x + CARD_W - 10, y + 8), f"Ch. {min(d.chapter for d in chests)}", font=font(13), fill=WHITE,
+                  anchor="ra")
+        for index, data in enumerate(chests):
+            spots[data.name] = pin_spot(x, y, index)
+    return canvas, spots
+
+
+def story_spot(chapter: int, row: int, index: int) -> tuple[int, int]:
+    x, y = ((chapter - 1) % STORY_COLUMNS) * STORY_W, ((chapter - 1) // STORY_COLUMNS) * STORY_H
+    return x + 130 + index * 36, y + 62 + row * 48
+
+
+def story_board() -> Image.Image:
+    rows = -(-LAST_CHAPTER // STORY_COLUMNS)
+    image = Image.new("RGB", (STORY_COLUMNS * STORY_W, rows * STORY_H), BACKGROUND)
+    draw = ImageDraw.Draw(image)
+    for chapter in range(1, LAST_CHAPTER + 1):
+        x, y = ((chapter - 1) % STORY_COLUMNS) * STORY_W, ((chapter - 1) // STORY_COLUMNS) * STORY_H
+        draw.rounded_rectangle((x + 6, y + 6, x + STORY_W - 6, y + STORY_H - 6), radius=10, outline=(200, 160, 60),
+                               width=3)
+        draw.text((x + 18, y + 12), f"Chapter {chapter}", font=font(22), fill=GOLD)
+        draw.text((x + 18, y + 52), "Matches", font=font(15), fill=WHITE)
+        draw.text((x + 18, y + 100), "Completed", font=font(15), fill=WHITE)
+    return image
+
+
+def item_icon(colour: tuple[int, int, int], label: str, size: int = 26) -> Image.Image:
+    image = Image.new("RGBA", (64, 64), (0, 0, 0, 0))
+    draw = ImageDraw.Draw(image)
+    draw.rounded_rectangle((3, 3, 61, 61), radius=12, fill=colour, outline=(255, 255, 255), width=3)
+    draw.text((32, 33), label, font=font(size), fill=(255, 255, 255), anchor="mm")
+    return image
+
+
+def location(name: str, chapter: int, rules: list[list[str]], map_name: str, spot: tuple[int, int],
+             goal: int | None = None) -> dict:
+    """`rules`: alternatives (any one opens it), each a list of item codes that are all needed; `goal`: the first goal
+    chapter that includes the location (its chapter by default)."""
+    access = [",".join([f"chapter:{chapter}", *codes]) for codes in rules or [[]]]
+    return {"name": name, "access_rules": access, "visibility_rules": [f"goalch:{goal or chapter}"],
+            "sections": [{"name": "Item", "item_count": 1}],
+            "map_locations": [{"map": map_name, "x": spot[0], "y": spot[1]}]}
+
+
+def chest_rules(data: ChestData) -> list[list[str]]:
+    """The keys of its door (all of them) and, in a region that a map opens, any one of those maps (rules.py)."""
+    keys = [KEYS[key][0] for key in data.keys]
+    if not data.region_maps:
+        return [keys]
+    return [[*keys, KEYS[region_map][0]] for region_map in data.region_maps]
+
+
+def build() -> None:
+    if OUT.exists():
+        shutil.rmtree(OUT)
+    (OUT / "images/maps").mkdir(parents=True)
+    (OUT / "images/items").mkdir(parents=True)
+
+    rooms_by_board: dict[str, dict[str, list[ChestData]]] = defaultdict(lambda: defaultdict(list))
+    for data in CHESTS:
+        rooms_by_board[board_of(data.map)][data.map].append(data)
+    maps, locations, mapping = [], [], {}
+    for title, _ in BOARDS:
+        canvas, spots = build_board(rooms_by_board[title])
+        canvas.save(OUT / f"images/maps/{map_id(title)}.png")
+        maps.append({"name": map_id(title), "location_size": PIN, "location_border_thickness": 3,
+                     "img": f"images/maps/{map_id(title)}.png"})
+        for room in rooms_by_board[title].values():
+            for data in room:
+                locations.append(location(data.name, data.chapter, chest_rules(data), map_id(title), spots[data.name]))
+
+    story_board().save(OUT / "images/maps/story.png")
+    maps.append({"name": "story", "location_size": 28, "location_border_thickness": 3, "img": "images/maps/story.png"})
+    matches: dict[int, list[str]] = defaultdict(list)
+    for match in sorted(STORY_MATCHES, key=lambda m: m.story_step):
+        matches[match.chapter].append(match.name)
+    for chapter, names in matches.items():
+        for index, name in enumerate(names):
+            locations.append(location(name, chapter, [[]], "story", story_spot(chapter, 0, index)))
+    for chapter in range(1, LAST_CHAPTER):  # a chapter's end is a location only when the goal comes after it
+        locations.append(location(chapter_name(chapter), chapter, [[]], "story", story_spot(chapter, 1, 0),
+                                  goal=chapter + 1))
+    for entry in locations:
+        mapping[LOCATION_NAME_TO_ID[entry["name"]]] = f"@{entry['name']}/Item"
+    expected = {LOCATION_NAME_TO_ID[data.name] for data in CHESTS}
+    expected |= {LOCATION_NAME_TO_ID[m.name] for m in STORY_MATCHES}
+    expected |= {LOCATION_NAME_TO_ID[chapter_name(c)] for c in range(1, LAST_CHAPTER)}
+    assert set(mapping) == expected, "every location of the world must be in the pack"
+
+    for name, (code, colour, label) in KEYS.items():
+        item_icon(colour, label).save(OUT / f"images/items/{code}.png")
+    item_icon((200, 160, 60), "Ch", 24).save(OUT / "images/items/chapter.png")
+    item_icon((90, 90, 100), "Map", 20).save(OUT / "images/items/followmap.png")
+    Image.new("RGBA", (8, 8), (0, 0, 0, 0)).save(OUT / "images/items/switch.png")
+    # A one-stage progressive item that loops: a left click turns the key on and off (a toggle only turns off with a
+    # right click), and the autotracking still sets it with .Active.
+    items = [{"name": name, "type": "progressive", "codes": code, "allow_disabled": True, "loop": True,
+              "stages": [{"name": name, "codes": code, "img": f"images/items/{code}.png"}]}
+             for name, (code, _, _) in KEYS.items()]
+    items += [
+        {"name": "Story chapter reached", "type": "consumable", "codes": "chapter", "img": "images/items/chapter.png",
+         "min_quantity": 1, "max_quantity": LAST_CHAPTER, "initial_quantity": 1},
+        {"name": "Goal chapter", "type": "consumable", "codes": "goalch", "img": "images/items/switch.png",
+         "max_quantity": LAST_CHAPTER, "initial_quantity": LAST_CHAPTER},
+        {"name": "Map (open the tab of the area you are in)", "type": "toggle", "codes": "followmap",
+         "img": "images/items/followmap.png", "initial_active_state": True},
+    ]
+
+    tabs = [{"title": "Story", "content": {"type": "map", "maps": ["story"]}}]
+    tabs += [{"title": title, "content": {"type": "map", "maps": [map_id(title)]}} for title, _ in BOARDS]
+    grid = [["chapter", *(code for code, _, _ in KEYS.values()), "followmap"]]
+    files = {
+        "manifest.json": {
+            "name": "Inazuma Eleven 3 Archipelago", "game_name": GAME_NAME, "package_uid": "ap_inazuma_eleven_3",
+            "package_version": VERSION, "platform": "3ds", "author": "Aure33", "min_poptracker_version": "0.25.4",
+            "variants": {"standard": {"display_name": "Map Tracker", "flags": ["ap"]}},
+        },
+        "items/items.json": items,
+        "maps/maps.json": maps,
+        "locations/locations.json": locations,
+        "layouts/tracker.json": {
+            "tracker_default": {"type": "dock", "content": [
+                {"type": "itemgrid", "dock": "top", "item_size": 48, "rows": grid},
+                {"type": "tabbed", "tabs": tabs},
+            ]},
+            "tracker_broadcast": {"type": "itemgrid", "item_size": 48, "rows": grid},
+        },
+    }
+    for path, content in files.items():
+        (OUT / path).parent.mkdir(parents=True, exist_ok=True)
+        (OUT / path).write_text(json.dumps(content, indent=2) + "\n", encoding="utf-8")
+
+    keys = tracker_keys(0, 0)
+    item_lines = [f"    [{ITEM_NAME_TO_ID[name]}] = \"{code}\"," for name, (code, _, _) in KEYS.items()]
+    location_lines = [f"    [{ap_id}] = {json.dumps(path, ensure_ascii=False)}," for ap_id, path in sorted(mapping.items())]
+    tab_lines = [f"    [\"{prefix}\"] = \"{title}\"," for title, prefixes in BOARDS for prefix in prefixes]
+    scripts = {
+        "scripts/init.lua": """Tracker:AddItems("items/items.json")
+Tracker:AddMaps("maps/maps.json")
+Tracker:AddLocations("locations/locations.json")
+Tracker:AddLayouts("layouts/tracker.json")
+ScriptHost:LoadScript("scripts/autotracking.lua")
+""",
+        "scripts/mapping.lua": "-- Generated by tools/build_poptracker.py: do not edit by hand.\nITEM_MAPPING = {\n"
+                              + "\n".join(item_lines) + "\n}\nLOCATION_MAPPING = {\n" + "\n".join(location_lines)
+                              + "\n}\nMAP_TABS = {\n" + "\n".join(tab_lines) + "\n}\n"
+                              + f"MAP_KEY_PREFIX = \"{keys['map'][:-len('0_0')]}\"\n"
+                              + f"CHAPTER_KEY_PREFIX = \"{keys['chapter'][:-len('0_0')]}\"\n",
+        "scripts/autotracking.lua": """ScriptHost:LoadScript("scripts/mapping.lua")
+
+local map_key = nil
+local chapter_key = nil
+
+local function set_count(code, count)
+    local item = Tracker:FindObjectForCode(code)
+    if item then item.AcquiredCount = count end
+end
+
+function onClear(slot_data)
+    for _, code in pairs(ITEM_MAPPING) do
+        local item = Tracker:FindObjectForCode(code)
+        if item then item.Active = false end
+    end
+    for _, path in pairs(LOCATION_MAPPING) do
+        local section = Tracker:FindObjectForCode(path)
+        if section then section.AvailableChestCount = section.ChestCount end
+    end
+    if slot_data["goal_chapter"] ~= nil then set_count("goalch", slot_data["goal_chapter"]) end
+    set_count("chapter", 1)
+    -- Current map and chapter, stored by the client.
+    local suffix = Archipelago.TeamNumber .. "_" .. Archipelago.PlayerNumber
+    map_key = MAP_KEY_PREFIX .. suffix
+    chapter_key = CHAPTER_KEY_PREFIX .. suffix
+    Archipelago:SetNotify({map_key, chapter_key})
+    Archipelago:Get({map_key, chapter_key})
+end
+
+function onStorage(key, value)
+    if key == chapter_key and type(value) == "number" then
+        set_count("chapter", value)
+    elseif key == map_key and type(value) == "string" then
+        local follow = Tracker:FindObjectForCode("followmap")
+        if follow and not follow.Active then return end
+        local tab = MAP_TABS[string.sub(value, 1, 4)]
+        if tab then Tracker:UiHint("ActivateTab", tab) end
+    end
+end
+
+function onItem(index, item_id, item_name, player_number)
+    local code = ITEM_MAPPING[item_id]
+    if not code then return end
+    local item = Tracker:FindObjectForCode(code)
+    if item then item.Active = true end
+end
+
+function onLocation(location_id, location_name)
+    local path = LOCATION_MAPPING[location_id]
+    if not path then return end
+    local section = Tracker:FindObjectForCode(path)
+    if section then section.AvailableChestCount = section.AvailableChestCount - 1 end
+end
+
+Archipelago:AddClearHandler("clear handler", onClear)
+Archipelago:AddItemHandler("item handler", onItem)
+Archipelago:AddLocationHandler("location handler", onLocation)
+Archipelago:AddSetReplyHandler("storage handler", function(key, value, old_value) onStorage(key, value) end)
+Archipelago:AddRetrievedHandler("storage retrieved handler", onStorage)
+""",
+    }
+    (OUT / "scripts").mkdir()
+    for path, content in scripts.items():
+        (OUT / path).write_text(content, encoding="utf-8")
+
+    archive = shutil.make_archive(str(OUT), "zip", OUT)
+    print(f"Pack: {OUT} ({len(maps)} maps, {len(mapping)} locations); archive: {archive}")
+
+
+if __name__ == "__main__":
+    build()
+    if "--deploy" in sys.argv[1:]:
+        target = Path(sys.argv[sys.argv.index("--deploy") + 1]) / "inazuma_eleven_3"
+        if target.exists():
+            shutil.rmtree(target)
+        shutil.copytree(OUT, target)
+        print(f"Copied to: {target}")

@@ -2,7 +2,8 @@ from unittest import TestCase
 
 from .. import ram
 from ..client import (CHEST_CONTENTS, DOOR_KEY_IDS, STORY_STEPS, Snapshot, chest_opened, done_locations, in_game,
-                      key_quantities, newly_opened, received_writes, release_of)
+                      key_quantities, newly_opened, received_writes, release_of, tracker_keys,
+                      chapter_of)
 from ..items import ITEM_NAME_TO_ID
 from ..location_data import STORY_MATCHES
 from ..locations import CHAPTER_ID_BASE, CHEST_ID_BASE, LOCATION_NAME_TO_ID
@@ -21,6 +22,14 @@ class TestClient(TestCase):
         self.assertEqual("Bomb Blast", release_of(ram.CODE_SIGNATURE, bytes.fromhex("0400a0e3")))
         self.assertIsNone(release_of(bytes(8), version))
         self.assertIsNone(release_of(ram.CODE_SIGNATURE, bytes.fromhex("0600a0e3")))
+
+    def test_tracker_values(self) -> None:
+        self.assertEqual(1, chapter_of(10040))
+        self.assertEqual(5, chapter_of(53000))
+        self.assertEqual(10, chapter_of(110000))  # after the end of the story: still the last chapter
+        keys = tracker_keys(0, 2)
+        self.assertEqual("inazuma_eleven_3_map_0_2", keys["map"])
+        self.assertEqual("inazuma_eleven_3_chapter_0_2", keys["chapter"])
 
     def test_in_game(self) -> None:
         self.assertTrue(in_game(b"mr88b41\0"))
