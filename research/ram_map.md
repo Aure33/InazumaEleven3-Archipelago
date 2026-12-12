@@ -28,7 +28,7 @@ IE1 C81)**, score et chrono, compteurs de Défis, points (motivation / amitié o
 | **Scène occupée** | FCRAM | **0x72DEA18** | u32 | ✅ | 1 pendant les scènes et dialogues de l'ouverture, 0 au contrôle de Mark et menu ouvert (photos de 2 lancements, puis `watch` sur une nouvelle partie) ; même motif qu'IE1 C71 (C26) | 2026-12-12 |
 | **Étape de scène** | FCRAM | **0x72DEA30** | u32 | 🟡 | 2, 3, 4, 1 pendant les scènes, 0 au contrôle (même essai) | 2026-12-12 |
 | Partie chargée ? | FCRAM | 0x72DEA28 | u32 | 🔍 | 0 à l'écran titre, 1 après la 1re scène ; 0 juste après Continue | 2026-12-12 |
-| Position de Mark | FCRAM | ? | | 🔍 | Pas trouvée : les copies de X trouvées (0xD5337C…) vont avec la caméra. Pas utile au client de la v1 | 2026-12-12 |
+| Position de Mark | FCRAM | ? | | 🔍 | Pas trouvée : la caméra (0x7B18 œil, 0xE504 matrice de vue) et les os de Mark dans un anneau d'animation (0x940000–0x9C0000, sans adresse fixe) sont connus, pas la vraie position (C30). Pas utile au client de la v1 | 2026-12-12 |
 | Carte en cours (texte `mrXXyYY`, vide à l'écran titre) — candidat 1 | FCRAM | 0x72DF008 | 8 | 🟡 | photos titre / prologue, 3 lancements EN, EN, FR (C13) ; reste à voir un changement de carte (#10) | 2026-12-12 |
 | Carte en cours — candidat 2 | FCRAM | 0x72DF3B8 | 8 | 🟡 | idem (C13) | 2026-12-12 |
 
