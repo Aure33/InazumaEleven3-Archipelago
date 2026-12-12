@@ -1,0 +1,267 @@
+"""BizHawk client: sends the checks read in the game's memory and gives the received items. The game is not changed.
+
+A chest still gives its original item and the client takes it back right after; received items are added to the bag (or
+to the points), and how many were given is kept in the save, at ram.RECEIVED_ITEMS_COUNTER, so a reload never gives
+them twice. Modelled on the Inazuma Eleven 2 client.
+"""
+from __future__ import annotations
+
+import logging
+import re
+from collections.abc import Collection, Iterable
+from typing import TYPE_CHECKING, NamedTuple
+
+from NetUtils import ClientStatus
+import worlds._bizhawk as bizhawk
+from worlds._bizhawk.client import BizHawkClient
+
+from . import ram
+from .items import GAME_NAME, ITEM_NAME_TO_ID
+from .location_data import CHESTS, ITEMS, POINTS, STORY_MATCHES
+from .locations import CHAPTER_ID_BASE, CHEST_ID_BASE, LAST_CHAPTER, LOCATION_NAME_TO_ID, chapter_end_step
+
+if TYPE_CHECKING:
+    from worlds._bizhawk.context import BizHawkClientContext
+
+logger = logging.getLogger("Client")
+
+MAP_CODE = re.compile(rb"mr\d\d[a-z]\d\d\0")
+ITEM_NAMES = {ap_id: name for name, ap_id in ITEM_NAME_TO_ID.items()}
+POINTS_BY_ID = {ITEM_NAME_TO_ID[name]: (kind, amount) for name, (kind, amount) in POINTS.items()}
+STORY_STEPS = {
+    **{LOCATION_NAME_TO_ID[data.name]: data.story_step for data in STORY_MATCHES},
+    **{CHAPTER_ID_BASE + chapter: chapter_end_step(chapter) for chapter in range(1, LAST_CHAPTER)},
+}
+"""Story match or chapter completion location -> the story step that shows it done."""
+DOOR_KEY_IDS = frozenset(number for name, (number, kind) in ITEMS.items() if kind == "key" and "key" in name.lower())
+"""Door keys: the doors check them in the bag, so their quantity is kept equal to the number received (IE2 D16)."""
+
+
+class Contents(NamedTuple):
+    """What a chest gives: `quantity` of inventory slot `item`, or `quantity` points of kind `points`."""
+    item: int
+    points: str
+    quantity: int
+
+
+def chest_contents(item_name: str, quantity: int) -> Contents:
+    if item_name in POINTS:
+        kind, amount = POINTS[item_name]
+        return Contents(0, kind, amount)
+    return Contents(ITEMS[item_name][0], "", quantity)
+
+
+CHEST_CONTENTS = {data.number: chest_contents(*data.contents) for data in CHESTS}
+"""Chest number -> what it gives in the original game, which the client takes back."""
+
+
+class Snapshot(NamedTuple):
+    map_code: bytes
+    story_step: int
+    chests: bytes
+    inventory: bytes
+    points: dict[str, int]
+    counter: int
+
+
+def release_of(signature: bytes, version: bytes) -> str | None:
+    """The release whose code this is (ram.RELEASES), or None for another game."""
+    if signature != ram.CODE_SIGNATURE or version[1:] != bytes.fromhex("00a0e3"):
+        return None
+    return ram.RELEASES.get(version[0])
+
+
+def in_game(map_code: bytes) -> bool:
+    """A save is loaded and the player is on a map: the map code is empty on the title screen."""
+    return MAP_CODE.fullmatch(map_code) is not None
+
+
+def chest_opened(chests: bytes, number: int) -> bool:
+    return 0 <= number < len(chests) * 8 and chests[number // 8] >> (number % 8) & 1 == 1
+
+
+def done_locations(snapshot: Snapshot, location_ids: Collection[int]) -> set[int]:
+    """Locations among `location_ids` that the game shows as done: story step reached or chest opened."""
+    return {location_id for location_id in location_ids
+            if (snapshot.story_step >= STORY_STEPS[location_id] if location_id in STORY_STEPS
+                else chest_opened(snapshot.chests, location_id - CHEST_ID_BASE))}
+
+
+def newly_opened(before: bytes, after: bytes, numbers: Iterable[int]) -> list[int]:
+    return [number for number in numbers if chest_opened(after, number) and not chest_opened(before, number)]
+
+
+def given_amount(contents: Contents, before: Snapshot, after: Snapshot) -> int:
+    """How much of `contents` the game added between two readings."""
+    if contents.points:
+        return after.points[contents.points] - before.points[contents.points]
+    return after.inventory[contents.item] - before.inventory[contents.item]
+
+
+def received_writes(snapshot: Snapshot, received_ids: list[int]) -> tuple[dict[int, int], dict[str, int]]:
+    """(inventory slot -> new quantity, points kind -> new total) once every item after the first `counter` received is
+    added."""
+    quantities: dict[int, int] = {}
+    points: dict[str, int] = {}
+    for ap_id in received_ids[snapshot.counter:]:
+        if ap_id in POINTS_BY_ID:
+            kind, amount = POINTS_BY_ID[ap_id]
+            points[kind] = min(points.get(kind, snapshot.points[kind]) + amount, ram.POINTS_CAP)
+        elif 0 < ap_id < len(snapshot.inventory):
+            quantities[ap_id] = min(quantities.get(ap_id, snapshot.inventory[ap_id]) + 1, ram.ITEM_CAP)
+        else:
+            logger.warning(f"Received an unknown item ID {ap_id}, skipped")
+    return quantities, points
+
+
+def key_quantities(inventory: bytes, received_ids: list[int]) -> dict[int, int]:
+    """Door keys whose quantity in the bag differs from the number received: slot -> the quantity to write. A key
+    bought in a shop is taken back."""
+    return {key: received_ids.count(key) for key in sorted(DOOR_KEY_IDS) if inventory[key] != received_ids.count(key)}
+
+
+def points_addresses() -> dict[str, int]:
+    return {"Prestige Points": ram.PRESTIGE_POINTS, "Friendship Points": ram.FRIENDSHIP_POINTS}
+
+
+class InazumaEleven3Client(BizHawkClient):
+    game = GAME_NAME
+    system = "3DS"
+
+    def __init__(self) -> None:
+        super().__init__()
+        self.previous: Snapshot | None = None
+        self.pending: list[int] = []
+        """Chests opened on this map whose original item has not been taken back yet."""
+
+    async def validate_rom(self, ctx: BizHawkClientContext) -> bool:
+        try:
+            signature, version = await bizhawk.read(ctx.bizhawk_ctx, [
+                (ram.CODE_START, len(ram.CODE_SIGNATURE), ram.FCRAM), (ram.VERSION_INSTRUCTION, 4, ram.FCRAM)])
+        except bizhawk.RequestFailedError:
+            return False
+        release = release_of(signature, version)
+        if release is None:
+            return False
+        logger.info(f"Inazuma Eleven 3: {release}")
+        self.previous, self.pending = None, []
+        ctx.game = self.game
+        ctx.items_handling = 0b111  # every item comes from the server, own world included (chests are taken back)
+        ctx.want_slot_data = True
+        ctx.watcher_timeout = 0.5
+        return True
+
+    async def read_snapshot(self, ctx: BizHawkClientContext) -> Snapshot:
+        map_code, step, chests, inventory, points, counter = await bizhawk.read(ctx.bizhawk_ctx, [
+            (ram.CURRENT_MAP, 8, ram.FCRAM),
+            (ram.STORY_STEP, 4, ram.FCRAM),
+            (ram.OPENED_CHESTS, ram.OPENED_CHESTS_SIZE, ram.FCRAM),
+            (ram.INVENTORY, ram.INVENTORY_SIZE, ram.FCRAM),
+            (ram.PRESTIGE_POINTS, 8, ram.FCRAM),
+            (ram.RECEIVED_ITEMS_COUNTER, 2, ram.FCRAM),
+        ])
+        return Snapshot(map_code, int.from_bytes(step, "little"), chests, inventory,
+                        {"Prestige Points": int.from_bytes(points[:4], "little"),
+                         "Friendship Points": int.from_bytes(points[4:], "little")},
+                        int.from_bytes(counter, "little"))
+
+    async def game_watcher(self, ctx: BizHawkClientContext) -> None:
+        if ctx.server is None or ctx.server.socket.closed or ctx.slot is None:
+            return
+        try:
+            snapshot = await self.read_snapshot(ctx)
+            if not in_game(snapshot.map_code):
+                self.previous, self.pending = None, []
+                return
+            new_checks = done_locations(snapshot, ctx.server_locations) - ctx.locations_checked
+            if new_checks:
+                ctx.locations_checked |= new_checks
+                await ctx.check_locations(new_checks)
+            snapshot = await self.take_back_original_items(ctx, snapshot)
+            goal_step = (ctx.slot_data or {}).get("goal_story_step", 0)
+            if not ctx.finished_game and goal_step and snapshot.story_step >= goal_step:
+                await ctx.send_msgs([{"cmd": "StatusUpdate", "status": ClientStatus.CLIENT_GOAL}])
+                ctx.finished_game = True
+            snapshot = await self.give_items(ctx, snapshot)
+            snapshot = await self.enforce_keys(ctx, snapshot)
+            self.previous = snapshot
+        except bizhawk.RequestFailedError:
+            pass
+
+    async def take_back_original_items(self, ctx: BizHawkClientContext, snapshot: Snapshot) -> Snapshot:
+        """A chest of this seed still gives its original item: remove it once the game has added it. Chests opened
+        while the client was away keep their item (nothing tells them apart from the player's own items)."""
+        previous = self.previous
+        if previous is None or previous.map_code != snapshot.map_code:
+            self.pending = []
+            return snapshot
+        watched = [location_id - CHEST_ID_BASE for location_id in ctx.server_locations
+                   if location_id - CHEST_ID_BASE in CHEST_CONTENTS]
+        self.pending += newly_opened(previous.chests, snapshot.chests, watched)
+        inventory = bytearray(snapshot.inventory)
+        points = dict(snapshot.points)
+        taken: list[int] = []
+        for number in self.pending:
+            contents = CHEST_CONTENTS[number]
+            if given_amount(contents, previous, snapshot) < contents.quantity:
+                continue  # not given yet (the item comes when the message closes)
+            if contents.points:
+                points[contents.points] -= contents.quantity
+            else:
+                inventory[contents.item] -= contents.quantity
+            taken.append(number)
+        if not taken:
+            return snapshot
+        writes, guards = [], [(ram.CURRENT_MAP, snapshot.map_code, ram.FCRAM)]
+        addresses = points_addresses()
+        for kind, total in points.items():
+            if total != snapshot.points[kind]:
+                writes.append((addresses[kind], total.to_bytes(4, "little"), ram.FCRAM))
+                guards.append((addresses[kind], snapshot.points[kind].to_bytes(4, "little"), ram.FCRAM))
+        for slot in {CHEST_CONTENTS[n].item for n in taken if not CHEST_CONTENTS[n].points}:
+            writes.append((ram.INVENTORY + slot, [inventory[slot]], ram.FCRAM))
+            guards.append((ram.INVENTORY + slot, [snapshot.inventory[slot]], ram.FCRAM))
+        if not await bizhawk.guarded_write(ctx.bizhawk_ctx, writes, guards):
+            return snapshot
+        self.pending = [number for number in self.pending if number not in taken]
+        return snapshot._replace(inventory=bytes(inventory), points=points)
+
+    async def give_items(self, ctx: BizHawkClientContext, snapshot: Snapshot) -> Snapshot:
+        """Add every item received since the last time and store how many were given in the save."""
+        received = [network_item.item for network_item in ctx.items_received]
+        if snapshot.counter >= len(received):
+            return snapshot
+        quantities, points = received_writes(snapshot, received)
+        writes = [(ram.INVENTORY + slot, [quantity], ram.FCRAM) for slot, quantity in quantities.items()]
+        guards = [(ram.INVENTORY + slot, [snapshot.inventory[slot]], ram.FCRAM) for slot in quantities]
+        addresses = points_addresses()
+        for kind, total in points.items():
+            writes.append((addresses[kind], total.to_bytes(4, "little"), ram.FCRAM))
+            guards.append((addresses[kind], snapshot.points[kind].to_bytes(4, "little"), ram.FCRAM))
+        writes.append((ram.RECEIVED_ITEMS_COUNTER, len(received).to_bytes(2, "little"), ram.FCRAM))
+        guards += [(ram.RECEIVED_ITEMS_COUNTER, snapshot.counter.to_bytes(2, "little"), ram.FCRAM),
+                   (ram.CURRENT_MAP, snapshot.map_code, ram.FCRAM)]
+        if not await bizhawk.guarded_write(ctx.bizhawk_ctx, writes, guards):
+            return snapshot
+        for ap_id in received[snapshot.counter:]:
+            await bizhawk.display_message(ctx.bizhawk_ctx, f"Received {ITEM_NAMES.get(ap_id, ap_id)}")
+        inventory = bytearray(snapshot.inventory)
+        for slot, quantity in quantities.items():
+            inventory[slot] = quantity
+        return snapshot._replace(inventory=bytes(inventory), points={**snapshot.points, **points},
+                                 counter=len(received))
+
+    async def enforce_keys(self, ctx: BizHawkClientContext, snapshot: Snapshot) -> Snapshot:
+        received = [network_item.item for network_item in ctx.items_received]
+        quantities = key_quantities(snapshot.inventory, received[:snapshot.counter])
+        if not quantities:
+            return snapshot
+        writes = [(ram.INVENTORY + slot, [quantity], ram.FCRAM) for slot, quantity in quantities.items()]
+        guards = [(ram.INVENTORY + slot, [snapshot.inventory[slot]], ram.FCRAM) for slot in quantities]
+        guards.append((ram.CURRENT_MAP, snapshot.map_code, ram.FCRAM))
+        if not await bizhawk.guarded_write(ctx.bizhawk_ctx, writes, guards):
+            return snapshot
+        inventory = bytearray(snapshot.inventory)
+        for slot, quantity in quantities.items():
+            inventory[slot] = quantity
+        return snapshot._replace(inventory=bytes(inventory))
