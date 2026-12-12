@@ -71,6 +71,17 @@ def release_of(signature: bytes, version: bytes) -> str | None:
     return ram.RELEASES.get(version[0])
 
 
+def tracker_keys(team: int, slot: int) -> dict[str, str]:
+    """Data storage keys read by the PopTracker pack: the current map code (to open its tab) and the story chapter
+    (what is reachable now)."""
+    return {"map": f"inazuma_eleven_3_map_{team}_{slot}", "chapter": f"inazuma_eleven_3_chapter_{team}_{slot}"}
+
+
+def chapter_of(story_step: int) -> int:
+    """The chapter of a story step (chapter x 10000 + step), the after-game counted as the last one."""
+    return max(1, min(LAST_CHAPTER, story_step // 10_000))
+
+
 def in_game(map_code: bytes) -> bool:
     """A save is loaded and the player is on a map: the map code is empty on the title screen."""
     return MAP_CODE.fullmatch(map_code) is not None
@@ -133,6 +144,7 @@ class InazumaEleven3Client(BizHawkClient):
         self.previous: Snapshot | None = None
         self.pending: list[int] = []
         """Chests opened on this map whose original item has not been taken back yet."""
+        self.sent_to_tracker: dict[str, object] = {}
 
     async def validate_rom(self, ctx: BizHawkClientContext) -> bool:
         try:
@@ -144,7 +156,7 @@ class InazumaEleven3Client(BizHawkClient):
         if release is None:
             return False
         logger.info(f"Inazuma Eleven 3: {release}")
-        self.previous, self.pending = None, []
+        self.previous, self.pending, self.sent_to_tracker = None, [], {}
         ctx.game = self.game
         ctx.items_handling = 0b111  # every item comes from the server, own world included (chests are taken back)
         ctx.want_slot_data = True
@@ -177,6 +189,7 @@ class InazumaEleven3Client(BizHawkClient):
             if new_checks:
                 ctx.locations_checked |= new_checks
                 await ctx.check_locations(new_checks)
+            await self.send_to_tracker(ctx, snapshot)
             snapshot = await self.take_back_original_items(ctx, snapshot)
             goal_step = (ctx.slot_data or {}).get("goal_story_step", 0)
             if not ctx.finished_game and goal_step and snapshot.story_step >= goal_step:
@@ -187,6 +200,17 @@ class InazumaEleven3Client(BizHawkClient):
             self.previous = snapshot
         except bizhawk.RequestFailedError:
             pass
+
+    async def send_to_tracker(self, ctx: BizHawkClientContext, snapshot: Snapshot) -> None:
+        """Store the current map and chapter in the server's data storage when they change, for the PopTracker pack."""
+        values = {"map": snapshot.map_code.rstrip(b"\0").decode("ascii", "replace"),
+                  "chapter": chapter_of(snapshot.story_step)}
+        keys = tracker_keys(ctx.team, ctx.slot)
+        for name, value in values.items():
+            if self.sent_to_tracker.get(keys[name]) != value:
+                await ctx.send_msgs([{"cmd": "Set", "key": keys[name], "default": value, "want_reply": False,
+                                      "operations": [{"operation": "replace", "value": value}]}])
+                self.sent_to_tracker[keys[name]] = value
 
     async def take_back_original_items(self, ctx: BizHawkClientContext, snapshot: Snapshot) -> Snapshot:
         """A chest of this seed still gives its original item: remove it once the game has added it. Chests opened

@@ -5,6 +5,9 @@ This file lists the notable changes to the world. Versions follow `world_version
 
 ## Unreleased
 
+- **PopTracker pack** (`inazuma_eleven_3_poptracker.zip`, built by `tools/build_poptracker.py`): chests by room, story
+  matches and chapter ends, keys and region maps, availability from the logic, autotracking; it follows the area you are
+  in (the client stores the current map and chapter in the server's data storage). No room pictures yet.
 - First world for *Inazuma Eleven 3: Team Ogre Attacks!* (European 3DS release): the treasure chests of the story,
   the story matches and the chapter completions are checks; region maps and door keys are progression; option
   **Goal Chapter** (10 = the whole story, beat Little Gigantes).
