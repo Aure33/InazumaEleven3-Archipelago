@@ -96,8 +96,8 @@ Premier regard sur les ROM : [research/etude_rom.md](research/etude_rom.md). Dé
   - **Pack PopTracker** : onglet « Shops » (C48), essayé avec un serveur local.
   - Carte en cours vérifiée (C50) ; un vrai coffre ouvert sur une 2e carte, numéro conforme (C51).
   - **Ordre demandé** (D34, 2026-12-13) : tout ce qui concerne le jeu d'abord, **le DeathLink (#47) en dernier**.
-  - **Histoire jouée au pilote** (`play.py`, `triggers.py`, C52–C54) : chapitres 1 et 2 finis, début du chapitre 3
-    (étape 30200, état `ogre_ch03_01_30200`). Une scène sautée en écrivant l'étape (20550 → 20600, gardien non
+  - **Histoire jouée au pilote** (`play.py`, `triggers.py`, C52–C54) : chapitres 1 et 2 finis, chapitre 3 jusqu'à
+    « recruter Direm » (étape 30700, état `ogre_ch03_05_30700_direm`, C55). Une scène sautée en écrivant l'étape (20550 → 20600, gardien non
     résolu, C53).
   - **À faire ensuite** : reste de #16 (une issue par option, #45 à #51, état dans
     [research/options.md](research/options.md)), fin de #10 (score adverse, défis), #14 (histoire entière), puis
