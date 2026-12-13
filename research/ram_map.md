@@ -33,8 +33,8 @@ IE1 C81)**, score et chrono, compteurs de Défis, points (motivation / amitié o
 | — PV / PT actuels | FCRAM | fiche + 0x34 / + 0x36 | u16 chacun | 🟡 | égaux au menu sur 4 joueurs (36 / 94 Mark, 16 / 59 Nathan) ; pas écrits | 2026-12-12 |
 | — Niveau | FCRAM | fiche + 0x4A | u8 | ✅ | écrire 9 → « Lv. 9 » au menu (Mark et Nathan) ; les caractéristiques affichées ne changent pas | 2026-12-12 |
 | Position de Mark | FCRAM | ? | | 🔍 | Pas trouvée : la caméra (0x7B18 œil, 0xE504 matrice de vue) et les os de Mark dans un anneau d'animation (0x940000–0x9C0000, sans adresse fixe) sont connus, pas la vraie position (C30). Pas utile au client de la v1 | 2026-12-12 |
-| Carte en cours (texte `mrXXyYY`, vide à l'écran titre) — candidat 1 | FCRAM | 0x72DF008 | 8 | 🟡 | photos titre / prologue, 3 lancements EN, EN, FR (C13) ; reste à voir un changement de carte (#10) | 2026-12-12 |
-| Carte en cours — candidat 2 | FCRAM | 0x72DF3B8 | 8 | 🟡 | idem (C13) | 2026-12-12 |
+| Carte en cours (texte `mrXXyYY`, vide à l'écran titre)  | FCRAM | 0x72DF008 | 8 | ✅ | 6 cartes différentes relues dans 6 états (`mr02b05`, `mr02b08`, `mr02i01`, `mr07b03`, `mr19b01`), vide à l'écran titre, titres de carte concordants (C13, C50) | 2026-12-13 |
+| Carte en cours — copie | FCRAM | 0x72DF3B8 | 8 | ✅ | 6 cartes différentes relues dans 6 états (`mr02b05`, `mr02b08`, `mr02i01`, `mr07b03`, `mr19b01`), vide à l'écran titre, titres de carte concordants (C13, C50) | 2026-12-13 |
 | Instruction « copie du gain d'expérience » (`mov r4, r2` = `02 40 A0 E1`), remplacée par `exp_multiplier` | FCRAM | 0x6FD9F2C | 4 | ✅ | module `ina_main3ogre.cro` + 0xBF2C (C36) ; x2 écrit à la main puis par le client, gain doublé ; agit seulement avant la 1re exécution ou après un chargement d'état (C37) | 2026-12-13 |
 | **Match : temps écoulé** (copie à +4) | FCRAM | **0x72E7A60** | u32, 1/30 s | ✅ | 3 moments au chrono connu du match 36, rejoué 2 fois (C46) | 2026-12-13 |
 | **Match : notre score** | FCRAM | **0x72E7AE8** | u16 ou u32 | 🟡 | 0 → 1 au but ; écrire 1 avant le coup d'envoi → « You won! » (C46) | 2026-12-13 |
