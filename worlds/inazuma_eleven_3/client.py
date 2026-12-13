@@ -21,6 +21,7 @@ from .experience import exp_word, needs_patch
 from .items import GAME_NAME, ITEM_NAME_TO_ID
 from .location_data import CHESTS, ITEMS, POINTS, STORY_MATCHES
 from .locations import CHAPTER_ID_BASE, CHEST_ID_BASE, LAST_CHAPTER, LOCATION_NAME_TO_ID, chapter_end_step
+from .rom import PATCH_FILE_ENDING
 
 if TYPE_CHECKING:
     from worlds._bizhawk.context import BizHawkClientContext
@@ -140,6 +141,7 @@ def points_addresses() -> dict[str, int]:
 class InazumaEleven3Client(BizHawkClient):
     game = GAME_NAME
     system = "3DS"
+    patch_suffix = PATCH_FILE_ENDING  # lets the Launcher open the .apie3 file
 
     def __init__(self) -> None:
         super().__init__()

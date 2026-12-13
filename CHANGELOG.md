@@ -5,6 +5,7 @@ This file lists the notable changes to the world. Versions follow `world_version
 
 ## Unreleased
 
+- Fixed: the Launcher did not recognise the `.apie3` file.
 - Option **Experience Multiplier** (x1.25 to x5): the client multiplies the experience your players gain. Connect the client
   before playing: a change made after experience was already gained waits until the game is restarted.
 - **PopTracker pack** (`inazuma_eleven_3_poptracker.zip`, built by `tools/build_poptracker.py`): chests by room, story
