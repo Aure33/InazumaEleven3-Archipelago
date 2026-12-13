@@ -95,6 +95,7 @@ Premier regard sur les ROM : [research/etude_rom.md](research/etude_rom.md). Dé
     15:00 → « You lost! » (C49).
   - **Pack PopTracker** : onglet « Shops » (C48), essayé avec un serveur local.
   - Carte en cours vérifiée (C50) ; un vrai coffre ouvert sur une 2e carte, numéro conforme (C51).
+  - **Ordre demandé** (D34, 2026-12-13) : tout ce qui concerne le jeu d'abord, **le DeathLink (#47) en dernier**.
   - **À faire ensuite** : reste de #16 (une issue par option, #45 à #51, état dans
     [research/options.md](research/options.md)), fin de #10 (score adverse, défis), #14 (histoire entière), puis
     M6–M8.
