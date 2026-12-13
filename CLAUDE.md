@@ -91,7 +91,9 @@ Premier regard sur les ROM : [research/etude_rom.md](research/etude_rom.md). Dé
   - **Fait aussi** (2026-12-13, travail seul) : `.apie3` réparé et essayé, les trois cartouches essayées avec le
     client (C42, C43, #13 fini) ; option `shop_checks` faite et essayée (C44, D33, sans renommage des articles).
   - **Match en mémoire** (C45, C46) : chrono, notre score et fin du match trouvés ; score adverse pas encore ;
-    `exp_multiplier` vu sur un vrai match. Match 36 rejouable à l'identique depuis `ogre_ch01_04_match36`.
+    `exp_multiplier` vu sur un vrai match. Match 36 rejouable à l'identique depuis `ogre_ch01_04_match36` ; chrono écrit à
+    15:00 → « You lost! » (C49).
+  - **Pack PopTracker** : onglet « Shops » (C48), essayé avec un serveur local.
   - **À faire ensuite** : reste de #16 (une issue par option, #45 à #51, état dans
     [research/options.md](research/options.md)), fin de #10 (score adverse, défis), #14 (histoire entière), puis
     M6–M8.
