@@ -101,6 +101,8 @@ Premier regard sur les ROM : [research/etude_rom.md](research/etude_rom.md). Dé
     résolu, C53).
   - **Dons de l'histoire** (#46, C56) : 11 lieux, reprise des objets mélangés par le client ; White boots essayées en
     réel (C57), les autres dons pas vus.
+  - **`progressive_chapters`** (#45, C58) : codé et testé pour les ch. 2 et 3, désactivé par défaut, **pas encore
+    essayé en jeu** (PR en brouillon).
   - **À faire ensuite** : reste de #16 (une issue par option, #45 à #51, état dans
     [research/options.md](research/options.md)), fin de #10 (score adverse, défis), #14 (histoire entière), puis
     M6–M8.

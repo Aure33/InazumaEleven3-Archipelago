@@ -5,7 +5,7 @@ from BaseClasses import Tutorial
 from worlds.AutoWorld import WebWorld, World
 
 from . import client as client  # importing the module registers the BizHawk client
-from . import items, locations, regions, rules
+from . import chapters, items, locations, regions, rules
 from .options import InazumaEleven3Options
 from .rom import InazumaEleven3ProcedurePatch, InazumaEleven3Settings
 
@@ -61,6 +61,8 @@ class InazumaEleven3World(World):
                     contents.append(key)
             if data.region_maps and not set(data.region_maps) & set(contents):
                 contents.append(data.region_maps[0])
+        if self.options.progressive_chapters:
+            contents += [items.PROGRESSIVE_CHAPTER] * chapters.items_needed(goal)
         items.create_all_items(self, contents)
 
     def create_item(self, name: str) -> items.InazumaEleven3Item:
@@ -79,5 +81,7 @@ class InazumaEleven3World(World):
         goal = self.options.goal_chapter.value
         # The client will send the goal when the story step reaches goal_story_step (research/ram_map.md).
         return {"goal_chapter": goal, "goal_story_step": locations.chapter_end_step(goal),
+                # The client holds each new chapter until its Progressive Chapter item is received (chapters.py).
+                "progressive_chapters": self.options.progressive_chapters.value,
                 "exp_multiplier": self.options.exp_multiplier.value,
                 "shop_checks": self.options.shop_checks.value}

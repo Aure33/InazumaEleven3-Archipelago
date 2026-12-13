@@ -5,6 +5,8 @@ This file lists the notable changes to the world. Versions follow `world_version
 
 ## Unreleased
 
+- Option **Progressive Chapters** (off by default): a new chapter waits for one more Progressive Chapter item. Only
+  chapters 2 and 3 wait for now. Not tried in game yet.
 - **Story gifts** are checks (11 of them, up to chapter 10). The White boots, Big Bang, Jet Stream and the pendant of
   your choice go to the multiworld and the client takes the story's copy back; quest items and the kit stay with you.
   Tried in game with the White boots; the other gifts are not seen in game yet.

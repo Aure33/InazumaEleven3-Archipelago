@@ -1,6 +1,6 @@
 from collections import Counter
 
-from ..items import ITEM_NAME_TO_ID, PROGRESSION_ITEMS
+from ..items import ITEM_NAME_TO_ID, PROGRESSION_ITEMS, PROGRESSIVE_CHAPTER
 from ..location_data import CHESTS, ITEMS, POINTS, STORY_GIFTS, STORY_MATCHES
 from ..locations import (LOCATION_NAME_TO_ID, included_chapter_ends, included_chests, included_gifts,
                          included_matches, included_shop_goods, original_contents)
@@ -69,6 +69,32 @@ class TestData(InazumaEleven3TestBase):
                 self.assertTrue(set(data.items) <= numbers, data)
         self.assertIn("Big Bang", original_contents(10))
         self.assertNotIn("Big Bang", original_contents(9))
+
+
+class TestProgressiveChapters(WorldContents, InazumaEleven3TestBase):
+    options = {"progressive_chapters": True}
+
+    def test_contents(self) -> None:
+        self.check_locations_and_pool()
+        self.assertEqual(2, sum(item.name == PROGRESSIVE_CHAPTER for item in self.multiworld.itempool))
+
+    def test_chapters_wait_for_the_item(self) -> None:
+        second, third = self.world.get_location("Chapter 2 Complete"), self.world.get_location("Chapter 3 Complete")
+        items = self.get_items_by_name(PROGRESSIVE_CHAPTER)
+        self.assertFalse(second.can_reach(self.multiworld.state))
+        self.collect(items[0])
+        self.assertTrue(second.can_reach(self.multiworld.state))
+        self.assertFalse(third.can_reach(self.multiworld.state))
+        self.collect(items[1])
+        self.assertTrue(third.can_reach(self.multiworld.state))
+
+
+class TestProgressiveChaptersChapterOne(WorldContents, InazumaEleven3TestBase):
+    options = {"progressive_chapters": True, "goal_chapter": 1}
+
+    def test_contents(self) -> None:
+        self.check_locations_and_pool()
+        self.assertFalse(self.get_items_by_name(PROGRESSIVE_CHAPTER))
 
 
 class TestShopChecks(WorldContents, InazumaEleven3TestBase):

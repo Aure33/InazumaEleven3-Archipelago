@@ -3,11 +3,12 @@ from unittest import TestCase
 from worlds.LauncherComponents import components
 
 from .. import ram
+from ..chapters import QUIET_STEPS, items_needed, reachable_chapter, step_to_write
 from ..client import (CHEST_CONTENTS, DOOR_KEY_IDS, SHOP_LOCATIONS, SHUFFLED_GIFTS, STORY_STEPS, Snapshot, bought,
                       chest_opened, done_locations, gift_take_backs, in_game, key_quantities, newly_opened, received_writes, release_of,
                       tracker_keys, chapter_of)
 from ..experience import EXP_WORDS, exp_word, needs_patch
-from ..items import ITEM_NAME_TO_ID
+from ..items import ITEM_NAME_TO_ID, PROGRESSIVE_CHAPTER
 from ..location_data import STORY_MATCHES
 from ..locations import CHAPTER_ID_BASE, CHEST_ID_BASE, LOCATION_NAME_TO_ID
 from ..options import ExpMultiplier
@@ -42,6 +43,28 @@ class TestClient(TestCase):
         self.assertTrue(needs_patch(exp_word(200), 100))  # a seed without the option after one with it
         self.assertFalse(needs_patch(exp_word(200), 200))
         self.assertFalse(needs_patch(bytes(4), 200))  # unknown code is left alone
+
+    def test_chapter_held_and_released(self) -> None:
+        self.assertEqual([0, 1, 2, 2], [items_needed(chapter) for chapter in (1, 2, 3, 10)])
+        self.assertEqual((20149, 2, True), step_to_write(20150, 0, 10))
+        self.assertIsNone(step_to_write(20150, 1, 10))
+        self.assertIsNone(step_to_write(20149, 0, 10))  # held already
+        self.assertEqual((20150, 2, False), step_to_write(20149, 1, 10))
+        self.assertEqual((30199, 3, True), step_to_write(30200, 1, 10))
+        self.assertEqual((30200, 3, False), step_to_write(30199, 2, 10))
+        self.assertIsNone(step_to_write(30200, 0, 2))  # past the goal chapter: nothing is locked
+        self.assertIsNone(step_to_write(20200, 0, 10))  # the scene has been played: too late to hold
+
+    def test_chapter_shown_to_the_tracker(self) -> None:
+        self.assertEqual(1, reachable_chapter(2, 0))
+        self.assertEqual(2, reachable_chapter(3, 1))
+        self.assertEqual(7, reachable_chapter(7, 2))
+        for chapter, step in QUIET_STEPS.items():
+            self.assertEqual(chapter, step // 10_000)
+
+    def test_chapter_item_is_not_put_in_the_bag(self) -> None:
+        quantities, points = received_writes(snapshot(), [ITEM_NAME_TO_ID[PROGRESSIVE_CHAPTER]])
+        self.assertEqual(({}, {}), (quantities, points))
 
     def test_launcher_opens_the_patch(self) -> None:
         client = next(component for component in components if component.display_name == "BizHawk Client")

@@ -17,8 +17,9 @@ import worlds._bizhawk as bizhawk
 from worlds._bizhawk.client import BizHawkClient
 
 from . import ram
+from .chapters import reachable_chapter, step_to_write
 from .experience import exp_word, needs_patch
-from .items import GAME_NAME, ITEM_NAME_TO_ID
+from .items import GAME_NAME, ITEM_NAME_TO_ID, PROGRESSIVE_CHAPTER
 from .location_data import CHESTS, ITEMS, POINTS, STORY_GIFTS, STORY_MATCHES, GiftData
 from .locations import (CHAPTER_ID_BASE, CHEST_ID_BASE, LAST_CHAPTER, LOCATION_NAME_TO_ID, SHOP_GOODS,
                         chapter_end_step)
@@ -122,6 +123,8 @@ def received_writes(snapshot: Snapshot, received_ids: list[int]) -> tuple[dict[i
     quantities: dict[int, int] = {}
     points: dict[str, int] = {}
     for ap_id in received_ids[snapshot.counter:]:
+        if ap_id == ITEM_NAME_TO_ID[PROGRESSIVE_CHAPTER]:
+            continue  # nothing in the game: hold_chapters counts them
         if ap_id in POINTS_BY_ID:
             kind, amount = POINTS_BY_ID[ap_id]
             points[kind] = min(points.get(kind, snapshot.points[kind]) + amount, ram.POINTS_CAP)
@@ -164,6 +167,12 @@ SHOP_LOCATIONS = {LOCATION_NAME_TO_ID[name]: good for name, good in SHOP_GOODS.i
 def bought(price: int, spent: int, added: int) -> bool:
     """Whether a good was bought between two readings, from the points spent and the quantity added."""
     return 0 < price <= spent and added > 0
+
+
+def chapter_items(ctx: BizHawkClientContext) -> int:
+    """Progressive Chapter items received (option progressive_chapters)."""
+    wanted = ITEM_NAME_TO_ID[PROGRESSIVE_CHAPTER]
+    return sum(network_item.item == wanted for network_item in ctx.items_received)
 
 
 def points_addresses() -> dict[str, int]:
@@ -238,6 +247,8 @@ class InazumaEleven3Client(BizHawkClient):
                 ctx.finished_game = True
             snapshot = await self.give_items(ctx, snapshot)
             snapshot = await self.enforce_keys(ctx, snapshot)
+            if (ctx.slot_data or {}).get("progressive_chapters"):
+                snapshot = await self.hold_chapters(ctx, snapshot)
             self.previous = snapshot
         except bizhawk.RequestFailedError:
             pass
@@ -257,6 +268,8 @@ class InazumaEleven3Client(BizHawkClient):
         """Store the current map and chapter in the server's data storage when they change, for the PopTracker pack."""
         values = {"map": snapshot.map_code.rstrip(b"\0").decode("ascii", "replace"),
                   "chapter": chapter_of(snapshot.story_step)}
+        if (ctx.slot_data or {}).get("progressive_chapters"):
+            values["chapter"] = reachable_chapter(values["chapter"], chapter_items(ctx))
         keys = tracker_keys(ctx.team, ctx.slot)
         for name, value in values.items():
             if self.sent_to_tracker.get(keys[name]) != value:
@@ -386,3 +399,24 @@ class InazumaEleven3Client(BizHawkClient):
         for slot, quantity in quantities.items():
             inventory[slot] = quantity
         return snapshot._replace(inventory=bytes(inventory))
+
+    async def hold_chapters(self, ctx: BizHawkClientContext, snapshot: Snapshot) -> Snapshot:
+        """Option progressive_chapters (chapters.py): hold the story at the start of a chapter, release it once its
+        item is received. Never while a scene runs."""
+        change = step_to_write(snapshot.story_step, chapter_items(ctx), (ctx.slot_data or {}).get("goal_chapter", 0))
+        if change is None:
+            return snapshot
+        story_step, chapter, locked = change
+        idle = bytes(4)
+        guards = [(ram.CURRENT_MAP, snapshot.map_code, ram.FCRAM),
+                  (ram.STORY_STEP, snapshot.story_step.to_bytes(4, "little"), ram.FCRAM),
+                  (ram.SCENE_BUSY, idle, ram.FCRAM), (ram.SCENE_STEP, idle, ram.FCRAM)]
+        writes = [(ram.STORY_STEP, story_step.to_bytes(4, "little"), ram.FCRAM)]
+        if not await bizhawk.guarded_write(ctx.bizhawk_ctx, writes, guards):
+            return snapshot  # a scene is running: try again at the next pass
+        logger.info(f"Chapter {chapter} waits for a Progressive Chapter item." if locked else
+                    f"Chapter {chapter} is open: the story goes on.")
+        # Short: BizHawk cuts what is wider than its window.
+        await bizhawk.display_message(ctx.bizhawk_ctx, f"Chapter {chapter} locked: find the item" if locked
+                                      else f"Chapter {chapter} open")
+        return snapshot._replace(story_step=story_step)
