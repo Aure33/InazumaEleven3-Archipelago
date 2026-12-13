@@ -1,9 +1,9 @@
 from collections import Counter
 
 from ..items import ITEM_NAME_TO_ID, PROGRESSION_ITEMS
-from ..location_data import CHESTS, ITEMS, POINTS, STORY_MATCHES
-from ..locations import (LOCATION_NAME_TO_ID, included_chapter_ends, included_chests, included_matches,
-                         included_shop_goods)
+from ..location_data import CHESTS, ITEMS, POINTS, STORY_GIFTS, STORY_MATCHES
+from ..locations import (LOCATION_NAME_TO_ID, included_chapter_ends, included_chests, included_gifts,
+                         included_matches, included_shop_goods, original_contents)
 from . import InazumaEleven3TestBase
 
 
@@ -14,12 +14,13 @@ class WorldContents:
         goal = self.world.options.goal_chapter.value
         names = {location.name for location in self.multiworld.get_locations(self.player) if location.address}
         expected = ({data.name for data in included_chests(goal)} | {data.name for data in included_matches(goal)}
-                    | {f"Chapter {chapter} Complete" for chapter in included_chapter_ends(goal)})
+                    | {f"Chapter {chapter} Complete" for chapter in included_chapter_ends(goal)}
+                    | {data.name for data in included_gifts(goal)})
         expected |= set(included_shop_goods(goal, self.world.options.shop_checks.value))
         self.assertEqual(expected, names)
         pool = Counter(item.name for item in self.multiworld.itempool if item.player == self.player)
         self.assertEqual(len(names), sum(pool.values()))
-        self.assertGreaterEqual(pool, Counter(data.contents[0] for data in included_chests(goal)))
+        self.assertGreaterEqual(pool, Counter(original_contents(goal)))
         for data in included_chests(goal):
             for key in data.keys:
                 self.assertGreaterEqual(pool[key], 1, key)
@@ -57,6 +58,17 @@ class TestData(InazumaEleven3TestBase):
         self.assertTrue(all(name in ITEM_NAME_TO_ID for name in POINTS))
         self.assertTrue(all(1 <= data.chapter <= 10 for data in STORY_MATCHES))
         self.assertTrue(all(kind for _, kind in ITEMS.values()))
+
+    def test_story_gifts(self) -> None:
+        self.assertEqual(len(STORY_GIFTS), len({data.name for data in STORY_GIFTS}))
+        numbers = {number for number, _ in ITEMS.values()}
+        for data in STORY_GIFTS:
+            self.assertTrue(1 <= data.chapter <= 10, data)
+            self.assertEqual(data.chapter, min(10, data.story_step // 10_000 - (data.story_step % 10_000 == 0)), data)
+            if data.shuffled:
+                self.assertTrue(set(data.items) <= numbers, data)
+        self.assertIn("Big Bang", original_contents(10))
+        self.assertNotIn("Big Bang", original_contents(9))
 
 
 class TestShopChecks(WorldContents, InazumaEleven3TestBase):
