@@ -8,7 +8,7 @@ chacune ; les détails de chaque option sont **à valider** au moment de son iss
 | `goal_chapter` | fait | — |
 | `exp_multiplier` | fait, essayé (C37), vu sur un vrai match (C45) | — |
 | `shop_checks` | fait, essayé dans une boutique (C44) | renommer les articles (une écriture ne suffit pas, C47 : il faut intervenir dans le code) (boutiques dans le pack : faites) |
-| `progressive_chapters` | codé pour les ch. 2 et 3 (C58), désactivé par défaut tant qu'il n'est pas complet, **pas encore essayé en jeu** | essai en jeu des 2 attentes ; points d'attente des ch. 4 à 10 (jouer chaque début de chapitre) ; retour au Japon depuis Liocott |
+| `progressive_chapters` | codé pour les ch. 2 et 3 (C58), désactivé par défaut tant qu'il n'est pas complet ; les deux attentes essayées (C59) | points d'attente des ch. 4 à 10 (jouer chaque début de chapitre) ; retour au Japon depuis Liocott |
 | Dons de l'histoire (lieux) | fait (11 lieux, C56), un don essayé (C57) | — |
 | `death_link` + `death_link_penalty` | à faire | chrono, notre score et fin de match trouvés (C46) ; écrire le chrono à 15:00 fait perdre (C49, piste pour infliger le DeathLink) ; reste à reconnaître une défaite, le score adverse et des scores serrés |
 | `friendly_matches` + `friendly_match_grades` | à faire | parcours de compétition : où le jeu range victoires et notes |
