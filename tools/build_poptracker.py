@@ -33,7 +33,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 from worlds.inazuma_eleven_3.client import tracker_keys
 from worlds.inazuma_eleven_3.items import GAME_NAME, ITEM_NAME_TO_ID, PROGRESSION_ITEMS
-from worlds.inazuma_eleven_3.location_data import CHESTS, SHOPS, STORY_MATCHES, ChestData
+from worlds.inazuma_eleven_3.location_data import CHESTS, SHOPS, STORY_GIFTS, STORY_MATCHES, ChestData
 from worlds.inazuma_eleven_3.locations import LAST_CHAPTER, LOCATION_NAME_TO_ID, SHOP_GOODS, chapter_name
 from worlds.inazuma_eleven_3.options import ShopChecks
 
@@ -57,7 +57,7 @@ BOARDS = (("Inazuma Town", ("mr01", "mr02")), ("Raimon and Schools", ("mr03", "m
           ("Liocott", ("mr21", "mr22", "mr23", "mr24", "mr25", "mr26", "mr27", "mr28")),
           ("Stadium Ports", ("mr29", "mr30", "mr31", "mr32", "mr33")), ("Other", ("mr88",)))
 COLUMNS, CARD_W, TITLE_H, GAP, PIN, PINS_PER_ROW, ROW_H = 3, 360, 30, 14, 20, 12, 28
-STORY_COLUMNS, STORY_W, STORY_H = 2, 420, 170
+STORY_COLUMNS, STORY_W, STORY_H = 2, 420, 218
 SHOP_COLUMNS = 4
 
 
@@ -134,6 +134,7 @@ def story_board() -> Image.Image:
         draw.text((x + 18, y + 12), f"Chapter {chapter}", font=font(22), fill=GOLD)
         draw.text((x + 18, y + 52), "Matches", font=font(15), fill=WHITE)
         draw.text((x + 18, y + 100), "Completed", font=font(15), fill=WHITE)
+        draw.text((x + 18, y + 148), "Gifts", font=font(15), fill=WHITE)
     return image
 
 
@@ -196,6 +197,12 @@ def build() -> None:
     for chapter in range(1, LAST_CHAPTER):  # a chapter's end is a location only when the goal comes after it
         locations.append(location(chapter_name(chapter), chapter, [[]], "story", story_spot(chapter, 1, 0),
                                   goal=chapter + 1))
+    gifts: dict[int, list[str]] = defaultdict(list)
+    for gift in STORY_GIFTS:
+        gifts[gift.chapter].append(gift.name)
+    for chapter, names in gifts.items():
+        for index, name in enumerate(names):
+            locations.append(location(name, chapter, [[]], "story", story_spot(chapter, 2, index)))
     shops = {shop.number: shop for shop in SHOPS}
     goods: dict[str, list[Pin]] = defaultdict(list)
     for name, good in SHOP_GOODS.items():
@@ -213,6 +220,7 @@ def build() -> None:
     expected = {LOCATION_NAME_TO_ID[data.name] for data in CHESTS}
     expected |= {LOCATION_NAME_TO_ID[m.name] for m in STORY_MATCHES}
     expected |= {LOCATION_NAME_TO_ID[chapter_name(c)] for c in range(1, LAST_CHAPTER)}
+    expected |= {LOCATION_NAME_TO_ID[gift.name] for gift in STORY_GIFTS}
     expected |= {LOCATION_NAME_TO_ID[name] for name in SHOP_GOODS}
     assert set(mapping) == expected, "every location of the world must be in the pack"
 

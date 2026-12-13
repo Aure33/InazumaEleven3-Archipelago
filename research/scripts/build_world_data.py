@@ -18,7 +18,7 @@ from collections import Counter
 from extract_rom_data import AFTER_ENDING, CATEGORIES, REPO, Rom
 from level5 import unscramble
 from rom3ds import Game
-from story_steps import STORY_MATCHES, Story
+from story_steps import STORY_MATCHES, Scene, Story
 
 OUTPUT = REPO / "worlds" / "inazuma_eleven_3" / "location_data.py"
 KINDS = {0x01: "heal", 0x02: "heal", 0x03: "heal", 0x0E: "formation", 0x0F: "manual", 0x11: "formation",
@@ -36,6 +36,12 @@ SHOP_LINK_BASE = 400
 """0x4021 (8, 400 + n°) dans le script d'une carte : le comptoir de la boutique n° de shop.dat."""
 SHOP_GOODS = 8
 """Articles retenus par boutique, les moins chers d'abord (option shop_checks)."""
+KEPT_GIFTS = (0x09, 0x0C, 0x15)
+"""Catégories d'item.dat d'un don que le joueur garde (cahiers, objets de quête, maillot) : le lieu donne du filler."""
+UNIFORM = 0x15
+"""Un maillot redonné par une scène plus tardive n'est pas un 2e lieu."""
+CHOICE_GIFTS = {32101300: "Pendant"}
+"""Scène où le joueur choisit un seul des objets donnés (C56) : un lieu, tous les objets dans le pool."""
 
 
 def region_maps_needed(rom: Rom, code: str, region_maps: dict[str, int]) -> tuple[str, ...] | None:
@@ -81,6 +87,41 @@ def shop_rows(rom: Rom, region_maps: dict[str, int]) -> list[tuple]:
     return rows
 
 
+def scene_step(scene: Scene, scenes: dict[int, Scene]) -> int:
+    """Étape que la scène, ou la scène qu'elle enchaîne, règle : le don est alors fait (C56)."""
+    pending = [scene]
+    while pending:
+        current = pending.pop(0)
+        if current.steps:
+            return max(current.steps)
+        pending += [scenes[number] for number in current.scenes if number in scenes]
+    raise ValueError(f"scène {scene.number} : aucune étape après le don")
+
+
+def gift_rows(rom: Rom, story: Story) -> list[tuple]:
+    """Les dons de l'histoire : (nom du lieu, n°, objets possibles, chapitre, étape, dans le pool).
+    Le n° est celui de l'objet, plus 1000 si une scène plus tardive donne le même."""
+    items = rom.items["en"]
+    scenes = {scene.number: scene for scene in story.scenes}
+    seen: Counter[int] = Counter()
+    rows = []
+    for scene in story.scenes:
+        if not scene.gifts or not 1 <= scene.chapter <= LAST_CHAPTER:
+            continue
+        choice = CHOICE_GIFTS.get(scene.number)
+        found = list(dict.fromkeys(scene.gifts))  # plusieurs variantes d'une scène donnent le même objet une fois
+        for gift in [tuple(found)] if choice else [(number,) for number in found]:
+            first = items[gift[0]]
+            if seen[gift[0]] and first.category == UNIFORM:
+                continue
+            label = choice or first.name
+            name = f"{label} Gift" + (f" ({seen[gift[0]] + 1})" if seen[gift[0]] else "")
+            rows.append((name, gift[0] + 1000 * seen[gift[0]], gift, scene.chapter, scene_step(scene, scenes),
+                         first.category not in KEPT_GIFTS))
+            seen[gift[0]] += 1
+    return rows
+
+
 def kind_of(number: int, category: int) -> str:
     if number in REGION_MAPS or number in DOOR_KEYS:
         return "key"
@@ -115,7 +156,9 @@ def build(rom: Rom, story: Story) -> str:
             maps_needed, chapter = (), chest.chapter
         chests.append((chest, chapter, maps_needed, tuple(sorted(door_keys.get(chest.number, ())))))
 
+    gifts = gift_rows(rom, story)
     pool_numbers = {chest.content[0] for chest, *_ in chests} | set(REGION_MAPS) | set(DOOR_KEYS)
+    pool_numbers |= {number for *_, numbers, _, _, shuffled in gifts if shuffled for number in numbers}
     base_names = Counter(items[n].name for n in pool_numbers if n in items and n not in POINT_ITEMS)
 
     def item_name(number: int) -> str:
@@ -182,6 +225,19 @@ def build(rom: Rom, story: Story) -> str:
         '    """Region maps that open the chest\'s region on the Japan map (any of them); empty if the story opens it."""',
         "",
         "",
+        "class GiftData(NamedTuple):",
+        "    name: str",
+        "    number: int",
+        '    """Item number of the gift, plus 1000 for a later gift of the same item."""',
+        "    items: tuple[int, ...]",
+        '    """The item the scene gives, or the items the player chooses one of."""',
+        "    chapter: int",
+        "    story_step: int",
+        '    """The location is done once the story step reaches this value (read in the game scripts)."""',
+        "    shuffled: bool",
+        '    """The item goes to the item pool and the client takes the gift back; a quest item stays with the player."""',
+        "",
+        "",
         "class ShopData(NamedTuple):",
         "    number: int",
         '    """Line of the shop in shop.dat."""',
@@ -216,6 +272,11 @@ def build(rom: Rom, story: Story) -> str:
         "CHESTS: tuple[ChestData, ...] = (",
         *[f"    ChestData({name!r}, {number}, {code!r}, {chapter}, {contents!r}, {keys!r}, {maps!r}),"
           for name, number, code, chapter, contents, keys, maps in chest_rows],
+        ")",
+        "",
+        "STORY_GIFTS: tuple[GiftData, ...] = (",
+        *[f"    GiftData({name!r}, {number}, {numbers!r}, {chapter}, {step}, {shuffled}),"
+          for name, number, numbers, chapter, step, shuffled in gifts],
         ")",
         "",
         "SHOPS: tuple[ShopData, ...] = (",

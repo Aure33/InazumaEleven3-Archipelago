@@ -5,6 +5,9 @@ This file lists the notable changes to the world. Versions follow `world_version
 
 ## Unreleased
 
+- **Story gifts** are checks (11 of them, up to chapter 10). The White boots, Big Bang, Jet Stream and the pendant of
+  your choice go to the multiworld and the client takes the story's copy back; quest items and the kit stay with you.
+  Tried in game with the White boots; the other gifts are not seen in game yet.
 - Option **Shop Checks** (0 to 8 goods per shop): the first purchase of a good sends a check (tried in one shop). The
   shop does not show what it sends yet. The PopTracker pack has a **Shops** tab.
 - Fixed: the Launcher did not recognise the `.apie3` file.

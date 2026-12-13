@@ -4,8 +4,10 @@
 
 ## What is randomized?
 
-The contents of the treasure chests, the story matches and the chapter completions are checks. The original items of
-the chests are shuffled into the multiworld. The world is made for the European 3DS release *Team Ogre Attacks!*;
+The contents of the treasure chests, the story matches, the chapter completions and the gifts of the story are
+checks. The original items of the chests are shuffled into the multiworld, as are the White boots, Big Bang, Jet
+Stream and the pendant given by the story (the game gives them, then the client takes them back: keep it running).
+The quest items given by the story, and the Inazuma National kit, stay with you. The world is made for the European 3DS release *Team Ogre Attacks!*;
 *Bomb Blast* and *Lightning Bolt* are planned (they share the same game program).
 
 Chests that only appear after the end of the story, or in regions whose opening is not understood yet, are not
