@@ -19,10 +19,13 @@ POINTS_ID_BASE = {"Friendship Points": 10_000, "Prestige Points": 20_000}
 PROGRESSION_ITEMS = frozenset(name for name, (_, kind) in ITEMS.items() if kind == "key")
 USEFUL_KINDS = frozenset({"manual", "kit", "boots", "gloves", "bracelet", "pendant", "formation", "story"})
 FILLER_ITEM = "Mineral water"
+PROGRESSIVE_CHAPTER = "Progressive Chapter"
+"""Not an item of the game: the client holds each new chapter until it is received (chapters.py)."""
 
 ITEM_NAME_TO_ID: dict[str, int] = {
     **{name: number for name, (number, _) in ITEMS.items()},
     **{name: POINTS_ID_BASE[kind] + amount for name, (kind, amount) in POINTS.items()},
+    PROGRESSIVE_CHAPTER: 40_000,
 }
 
 ITEM_NAME_GROUPS: dict[str, set[str]] = {"Keys": set(PROGRESSION_ITEMS), "Points": set(POINTS)}
@@ -36,7 +39,7 @@ class InazumaEleven3Item(Item):
 
 
 def classification(name: str) -> ItemClassification:
-    if name in PROGRESSION_ITEMS:
+    if name in PROGRESSION_ITEMS or name == PROGRESSIVE_CHAPTER:
         return ItemClassification.progression
     if name in ITEMS and ITEMS[name][1] in USEFUL_KINDS:
         return ItemClassification.useful
