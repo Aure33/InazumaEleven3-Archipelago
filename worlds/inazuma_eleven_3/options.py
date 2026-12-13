@@ -1,6 +1,6 @@
 from dataclasses import dataclass
 
-from Options import Choice, PerGameCommonOptions, Range
+from Options import Choice, PerGameCommonOptions, Range, Toggle
 
 
 class GoalChapter(Range):
@@ -13,6 +13,16 @@ class GoalChapter(Range):
     range_start = 1
     range_end = 10
     default = 10
+
+
+class ProgressiveChapters(Toggle):
+    """
+    A new chapter waits for one more Progressive Chapter item. The chapter starts, then its story stops: you can walk
+    and travel as usual, but the next scene does not come until the item is received. For now only chapters 2 and 3
+    wait. Play with the client connected: it is the client that holds and releases the story.
+    """
+
+    display_name = "Progressive Chapters"
 
 
 class ExpMultiplier(Choice):
@@ -49,5 +59,6 @@ class ShopChecks(Range):
 @dataclass
 class InazumaEleven3Options(PerGameCommonOptions):
     goal_chapter: GoalChapter
+    progressive_chapters: ProgressiveChapters
     exp_multiplier: ExpMultiplier
     shop_checks: ShopChecks

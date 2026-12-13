@@ -4,7 +4,10 @@ from typing import TYPE_CHECKING
 
 from rule_builder.rules import Has, HasAll, HasAny
 
+from .chapters import QUIET_STEPS, items_needed
+from .items import PROGRESSIVE_CHAPTER
 from .locations import VICTORY, included_chests, included_shop_goods
+from .regions import chapter_region
 
 if TYPE_CHECKING:
     from . import InazumaEleven3World
@@ -28,4 +31,9 @@ def set_all_rules(world: InazumaEleven3World) -> None:
         location.item_rule = lambda item: not item.advancement
         if good.region_maps:
             world.set_rule(location, HasAny(*good.region_maps))
+    if world.options.progressive_chapters:
+        for chapter in QUIET_STEPS:
+            if chapter <= world.options.goal_chapter.value:
+                entrance = f"{chapter_region(chapter - 1)} -> {chapter_region(chapter)}"
+                world.set_rule(world.get_entrance(entrance), Has(PROGRESSIVE_CHAPTER, items_needed(chapter)))
     world.set_completion_rule(Has(VICTORY))

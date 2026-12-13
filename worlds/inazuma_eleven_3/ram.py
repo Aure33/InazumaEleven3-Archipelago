@@ -24,6 +24,8 @@ RECEIVED_ITEMS_COUNTER = 0x72DEABE
 """u16 kept in the save: the bits of chests 1008-1023, which no map places (C26, D26)."""
 SCENE_BUSY = 0x72DEA18
 """u32: 1 during a scene or a dialogue, 0 when the player has control (C26)."""
+SCENE_STEP = 0x72DEA30
+"""u32: the step of the running scene, 0 when the player has control (C26)."""
 INVENTORY = 0x72E7B10
 """1 byte per item: the quantity of item n is at INVENTORY + n (C26)."""
 INVENTORY_SIZE = 1024
