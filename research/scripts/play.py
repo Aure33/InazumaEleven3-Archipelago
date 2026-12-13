@@ -229,7 +229,7 @@ MAIN_MAP_LINK = 10
 """0x4021 (10, n°, …) : le passage d'une carte vers la carte générale (« Go to the main map? »)."""
 SPOTS = {"mr07b03": (148, 110), "mr02b08": (208, 135), "mr02b05": (65, 108), "mr02b04": (32, 224),
          "mr02b15": (36, 32), "mr20b05": (248, 62), "mr20b01": (240, 197),
-         "mr20b04": (93, 108)}
+         "mr20b04": (93, 108), "mr20b06": (43, 193)}
 """Lieux des cartes générales (stylet). Inazuma : Raimon, Shopping Area, Mark’s Street, River Bank, Hidden Hill
 (visible à partir de l'étape 20800) ; Tokyo : Fédération de football, aéroport, stade FF (étape 21850)."""
 
@@ -240,23 +240,19 @@ def page(map_code: str) -> str:
 
 
 def turn_page(to: str) -> None:
-    """D'une carte générale à l'autre par la carte du Japon. Le stylet seul ne choisit pas toujours : Circle Pad
-    puis A."""
-    if to == "tokyo":
-        call("touch 265 224 10", "wait 100", "press A 10", "wait 400",
-             "analog Circle_Pad_X=-100,Circle_Pad_Y=-60 20", "wait 30",
-             "press A 10", "wait 400")
-    else:
-        call("analog Circle_Pad_Y=-127 10", "wait 40", "press A 10", "wait 400",
-             "analog Circle_Pad_Y=127 10", "wait 40", "press A 10", "wait 400")
+    """D'une carte générale à l'autre : icône du Japon (stylet puis A), puis le curseur au Circle Pad (le stylet seul
+    ne choisit pas toujours) et A."""
+    pad = "Circle_Pad_X=-100,Circle_Pad_Y=-60 20" if to == "tokyo" else "Circle_Pad_Y=127 10"
+    call("touch 265 224 10", "wait 100", "press A 10", "wait 400", f"analog {pad}", "wait 40", "press A 10",
+         "wait 400")
 
 
 @cache
-def main_map_exits() -> dict[str, tuple[float, float]]:
+def main_map_exits() -> dict[str, list[tuple[float, float]]]:
     import extract_rom_data as data
     from rom3ds import Game
     rom = data.Rom(Game())
-    out: dict[str, tuple[float, float]] = {}
+    out: dict[str, list[tuple[float, float]]] = {}
     for code_name, script in rom.map_scripts.items():
         box = None
         for ins in script[0]:
@@ -264,8 +260,12 @@ def main_map_exits() -> dict[str, tuple[float, float]]:
                 box = (ins.args[1] / 4096, ins.args[3] / 4096)
             elif (ins.opcode == data.OP_LINK and len(ins.args) == 4 and ins.args[0] == MAIN_MAP_LINK
                   and box is not None):
-                out.setdefault(code_name, box)
+                out.setdefault(code_name, []).append(box)
     return out
+
+
+BUS_STEP = 30_000
+"""À partir de cette étape, le passage vers la carte générale propose aussi le bus de l'équipe (vu à 30200)."""
 
 
 def by_main_map(goal: str) -> bool:
@@ -279,9 +279,12 @@ def by_main_map(goal: str) -> bool:
         return False
     if now["map"] != leaving:
         travel(leaving)
-    if not ask_main_map(exits[leaving]):
+    here = state()["pos"]
+    nearest = sorted(exits[leaving], key=lambda spot_: math.dist(spot_, here))
+    if not any(ask_main_map(exit_spot) for exit_spot in nearest):
         return False
-    call("touch 258 115 10", "wait 400")
+    # « Go to the main map? » (Yes) ; à partir du chapitre 3, « Map / Bus / Back » : Map est plus haut
+    call(f"touch 258 {88 if now['step'] >= BUS_STEP else 115} 10", "wait 400")
     target = next(place for place, point in SPOTS.items() if point == spot)
     if page(target) != page(leaving):
         turn_page(page(target))
@@ -294,10 +297,12 @@ def ask_main_map(exit_spot: tuple[float, float]) -> bool:
     x, z = exit_spot
     for _ in range(6):
         now = go(x, z, reach=0.3, moves=60)
-        for dx, dz in ((0, 3), (0, -3), (3, 0), (-3, 0)):
+        for offset in (None, (0, 3), (0, -3), (3, 0), (-3, 0)):
             if now["busy"]:
                 break
-            now = push(now, dx, dz, 15)
+            # d'abord droit sur le passage (la marche peut s'arrêter juste avant), puis de côté
+            dx, dz = offset or (x - now["pos"][0], z - now["pos"][1])
+            now = push(now, dx, dz, 30 if offset is None else 15)
         if not now["busy"]:
             continue
         call("wait 400")  # un match de rue commence par un écran noir
@@ -408,7 +413,8 @@ def travel(goal: str) -> dict:
 def side(event: int) -> bool:
     """Scène annexe : bavardages (32018…, 32019…), conversations et matchs libres (32028…), zones interdites
     (32029…)."""
-    return 32_018_000 <= event < 32_020_000 or 32_028_000 <= event < 32_030_000
+    return (32_018_000 <= event < 32_020_000 or 32_028_000 <= event < 32_030_000
+            or 32_038_000 <= event < 32_040_000)
 
 
 def auto(seconds: float = 480) -> str:
