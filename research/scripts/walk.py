@@ -1,12 +1,19 @@
-"""Marche de Mark pilotée par la position de la caméra (C30 : œil de la caméra à FCRAM 0x7B18 / 0x7B1C / 0x7B20, floats).
+"""Marche de Mark en coordonnées du monde, et positions des coffres d'une carte (decisions.md, C41).
 
-La position exacte de Mark n'a pas d'adresse stable ; la caméra le suit à distance fixe, elle sert de repère. Chaque pas =
-un appui sur le pad pendant N images, puis lecture de l'œil.
+La position de Mark n'a pas d'adresse stable (C30), mais la caméra le suit : le point du sol qu'elle vise (œil à FCRAM
+0x7B18, matrice de vue à 0xE504) est sa position. Les coffres ont leur position dans le script de la carte : la boîte
+(0x4020) qui précède le lien de coffre (0x4021 (4, n°, …)), en virgule fixe (/ 4096).
 
-    research/.venv/bin/python research/scripts/walk.py probe        # 8 directions depuis la position actuelle
+    python3 research/scripts/walk.py where                  # position de Mark
+    python3 research/scripts/walk.py goto <x> <z> [pas]     # marcher en ligne (BizHawk de recherche ouvert)
+    research/.venv/bin/python research/scripts/walk.py chests mr07b03   # positions des coffres (lit la ROM)
+
+Vérifié sur la carte mr07b03, où le pad droit = x croissant et le pad haut = z décroissant ; une autre orientation de
+caméra demanderait de tourner les axes. Un coffre est un obstacle : se placer à côté, se tourner vers lui, puis A.
 """
 from __future__ import annotations
 
+import math
 import re
 import struct
 import subprocess
@@ -14,25 +21,13 @@ import sys
 from pathlib import Path
 
 HERE = Path(__file__).parent
-PY = sys.executable
-EYE = "7B18"
+EYE, VIEW, SCENE_BUSY = "7B18", "E504", "72DEA18"
+GROUND = 1.18
+"""Hauteur du sol sous Mark (C30)."""
+OP_BOX, OP_LINK, CHEST_LINK = 0x4020, 0x4021, 4
 DIRS = {"N": (0, 127), "NE": (90, 90), "E": (127, 0), "SE": (90, -90), "S": (0, -127), "SW": (-90, -90),
         "W": (-127, 0), "NW": (-90, 90)}
-
-
-def remote(*orders: str) -> list[str]:
-    out = subprocess.run([PY, str(HERE / "remote.py"), *orders], capture_output=True, text=True, check=True).stdout
-    return out.splitlines()
-
-
-def parse_eye(lines: list[str]) -> list[tuple[float, float, float]]:
-    eyes = []
-    for line in lines:
-        m = re.match(r"read 7B18 : (.*)", line)
-        if m:
-            raw = bytes(int(b, 16) for b in m.group(1).split())
-            eyes.append(struct.unpack("<3f", raw))
-    return eyes
+"""Directions du Circle Pad (utilisées par minimap.py)."""
 
 
 def step(direction: str, frames: int) -> str:
@@ -40,114 +35,104 @@ def step(direction: str, frames: int) -> str:
     return f"analog Circle_Pad_X={x},Circle_Pad_Y={y} {frames}"
 
 
-def probe(frames: int = 40) -> None:
-    orders = ["read 7B18 12"]
-    for name in DIRS:
-        orders += [step(name, frames), "wait 3", "read 7B18 12"]
-    eyes = parse_eye(remote(*orders))
-    prev = eyes[0]
-    print("start", tuple(round(v, 2) for v in prev))
-    for name, eye in zip(DIRS, eyes[1:]):
-        print(name, tuple(round(a - b, 2) for a, b in zip(eye, prev)))
-        prev = eye
+def remote(*orders: str) -> list[str]:
+    out = subprocess.run([sys.executable, str(HERE / "remote.py"), *orders], capture_output=True, text=True,
+                         check=True).stdout
+    return out.splitlines()
+
+
+def read_bytes(lines: list[str], address: str) -> bytes:
+    for line in lines:
+        match = re.match(rf"read {address} : (.*)", line)
+        if match:
+            return bytes(int(byte, 16) for byte in match.group(1).split())
+    raise ValueError(f"pas de lecture de {address}")
+
+
+def ground_point(eye: tuple[float, float, float], back: tuple[float, float, float]) -> tuple[float, float]:
+    """(x, z) où la caméra touche le sol. `back` = 3e ligne de la matrice de vue (du point visé vers l'œil)."""
+    distance = (eye[1] - GROUND) / back[1]
+    return eye[0] - back[0] * distance, eye[2] - back[2] * distance
+
+
+def position(lines: list[str]) -> tuple[float, float]:
+    eye = struct.unpack("<3f", read_bytes(lines, EYE))
+    view = struct.unpack("<12f", read_bytes(lines, VIEW))
+    return ground_point(eye, view[8:11])
+
+
+def where() -> tuple[float, float]:
+    return position(remote(f"read {EYE} 12", f"read {VIEW} 48"))
+
+
+def pad(dx: float, dz: float) -> tuple[int, int]:
+    """Position du Circle Pad pour avancer de (dx, dz)."""
+    def clamp(value: float) -> int:
+        return max(-127, min(127, int(value)))
+    return clamp(dx * 40), clamp(-dz * 40)
+
+
+def goto(x: float, z: float, steps: int = 25, tolerance: float = 1.2) -> tuple[float, float]:
+    """Marche vers (x, z) ; contourne un obstacle par le côté. S'arrête si une scène commence."""
+    current = where()
+    detour, side = 0, 1
+    for number in range(steps):
+        dx, dz = x - current[0], z - current[1]
+        if math.hypot(dx, dz) < tolerance:
+            break
+        pad_x, pad_y = pad(dx, dz)
+        frames = max(8, min(45, int(max(abs(dx), abs(dz)) * 12)))
+        if detour:
+            pad_x, pad_y = (0, 127 * side) if abs(dx) > abs(dz) else (127 * side, 0)
+            frames, detour = 30, detour - 1
+        lines = remote(f"analog Circle_Pad_X={pad_x},Circle_Pad_Y={pad_y} {frames}", "wait 8", f"read {EYE} 12",
+                       f"read {VIEW} 48", f"read {SCENE_BUSY} 4")
+        new = position(lines)
+        print(number, (pad_x, pad_y), "->", (round(new[0], 1), round(new[1], 1)), flush=True)
+        if read_bytes(lines, SCENE_BUSY)[0]:
+            print("scène")
+            return new
+        if not detour and math.hypot(new[0] - current[0], new[1] - current[1]) < 0.4:
+            detour, side = 2, -side
+        current = new
+    return current
+
+
+def chest_boxes(code: list) -> dict[int, tuple[float, float]]:
+    """N° du coffre dans la carte → (x, z), d'après les instructions du script de la carte."""
+    boxes: dict[int, tuple[float, float]] = {}
+    box = None
+    for instruction in code:
+        if instruction.opcode == OP_BOX:
+            box = (instruction.args[1] / 4096, instruction.args[3] / 4096)
+        elif (instruction.opcode == OP_LINK and len(instruction.args) == 4 and instruction.args[0] == CHEST_LINK
+              and box is not None):
+            boxes[instruction.args[1]] = box
+    return boxes
+
+
+def chest_positions(map_code: str) -> dict[int, tuple[float, float]]:
+    """N° de coffre (bit de la table) → (x, z) dans la carte `map_code`."""
+    import extract_rom_data
+    from rom3ds import Game
+    rom = extract_rom_data.Rom(Game())
+    numbers = extract_rom_data.read_map_objects(rom.crc_pack("mrobj", "{}obj.dat")[map_code])
+    boxes = chest_boxes(rom.map_scripts[map_code][0])
+    return {chest: boxes[local] for local, chest in numbers.items() if local in boxes}
+
+
+def main(argv: list[str]) -> None:
+    if argv[:1] == ["where"]:
+        print(tuple(round(value, 1) for value in where()))
+    elif argv[:1] == ["goto"]:
+        end = goto(float(argv[1]), float(argv[2]), int(argv[3]) if len(argv) > 3 else 25)
+        print("arrivé en", tuple(round(value, 1) for value in end))
+    elif argv[:1] == ["chests"]:
+        for chest, (x, z) in sorted(chest_positions(argv[1]).items()):
+            print(f"coffre {chest} : x {x:.1f}, z {z:.1f}")
+    else:
+        sys.exit(__doc__)
 
 
 if __name__ == "__main__":
-    if sys.argv[1:2] == ["probe"]:
-        probe()
-
-
-def read_u32(lines: list[str], addr: str) -> int | None:
-    for line in lines:
-        m = re.match(rf"read {addr} : (.*)", line)
-        if m:
-            return int.from_bytes(bytes(int(b, 16) for b in m.group(1).split()), "little")
-    return None
-
-
-def explore(steps: int, frames: int = 30, seed: int = 1) -> None:
-    """Marche au hasard vers les cases de la caméra les moins visitées, jusqu'à ce que l'étape de l'histoire (FCRAM
-    0x72D5018) ou la scène (0x72DEA18) change."""
-    import random
-    rng = random.Random(seed)
-    visits: dict[tuple[int, int], int] = {}
-    cell = 1.2
-    lines = remote("wait 5", "read 7B18 12", "read 72D5018 4", "read 72DEA18 4")
-    eye = parse_eye(lines)[0]
-    step0, scene0 = read_u32(lines, "72D5018"), read_u32(lines, "72DEA18")
-    models = {d: (0.0, 0.0) for d in DIRS}
-    cur = eye
-    prev_sc = scene0
-    for n in range(steps):
-        def key(p):
-            return int(p[0] // cell), int(p[2] // cell)
-        visits[key(cur)] = visits.get(key(cur), 0) + 1
-        best, best_score = None, None
-        for d, (dx, dz) in models.items():
-            guess = (cur[0] + (dx or 2.0 * (DIRS[d][0] + DIRS[d][1]) / 254), 0, cur[2] + (dz or 2.0 * (DIRS[d][0] - DIRS[d][1]) / 254))
-            score = visits.get(key(guess), 0) + rng.random() * 1.5
-            if best_score is None or score < best_score:
-                best, best_score = d, score
-        lines = remote(step(best, frames), "wait 12", "read 7B18 12", "read 72D5018 4", "read 72DEA18 4")
-        new = parse_eye(lines)[0]
-        models[best] = (new[0] - cur[0], new[2] - cur[2]) if abs(new[0] - cur[0]) + abs(new[2] - cur[2]) > 0.05 else (0.0, 0.0)
-        cur = new
-        s, sc = read_u32(lines, "72D5018"), read_u32(lines, "72DEA18")
-        if n % 10 == 0:
-            print(n, best, tuple(round(v, 1) for v in cur), s, sc, flush=True)
-        if s != step0:
-            print("CHANGE", n, s, sc, tuple(round(v, 1) for v in cur))
-            return
-        if cur[1] < 14.0:
-            print("DESCENDU", n, tuple(round(v, 1) for v in cur))
-            return
-        if sc and not prev_sc:  # dialogue : A tenu 12 images ferme une bulle ; l'indicateur reste à 1 après (constat)
-            print("scène", n, tuple(round(v, 1) for v in cur), flush=True)
-            for dx in (-1, 0, 1):  # zone de dialogue : on l'évite ensuite
-                for dz in (-1, 0, 1):
-                    k = (key(cur)[0] + dx, key(cur)[1] + dz)
-                    visits[k] = visits.get(k, 0) + 60
-            for _ in range(6):
-                lines = remote("press A 12", "wait 40", "read 72D5018 4")
-                s = read_u32(lines, "72D5018")
-                if s != step0:
-                    print("CHANGE", n, s)
-                    return
-        prev_sc = sc
-    print("fin sans changement", len(visits), "cases")
-
-
-if __name__ == "__main__" and sys.argv[1:2] == ["explore"]:
-    explore(int(sys.argv[2]) if len(sys.argv) > 2 else 100)
-
-
-def goto(tx: float, tz: float, steps: int = 80, frames: int = 25, tol: float = 2.0) -> None:
-    """Va vers (tx, tz) dans le repère de l'œil de la caméra : direction du pad la plus proche, une autre au hasard si
-    Mark est bloqué. Le pad N (0, 127) déplace l'œil de (+0.7, -0.7), E de (+0.4, +0.9) : mesuré par `probe`."""
-    import math
-    import random
-    rng = random.Random(3)
-    world = {"N": (0.71, -0.70), "NE": (1.0, -0.03), "E": (0.4, 0.92), "SE": (0.0, 0.5), "S": (0.0, -0.1),
-             "SW": (-0.9, -0.1), "W": (-0.7, -0.7), "NW": (-0.03, -0.5)}
-    lines = remote("wait 3", "read 7B18 12")
-    cur = parse_eye(lines)[0]
-    stuck = 0
-    for n in range(steps):
-        dx, dz = tx - cur[0], tz - cur[2]
-        if math.hypot(dx, dz) < tol:
-            print("arrivé", n, cur)
-            return
-        names = sorted(DIRS, key=lambda d: -(world[d][0] * dx + world[d][1] * dz) / (math.hypot(*world[d]) or 1))
-        pick = names[0] if stuck < 2 else rng.choice(names[:4])
-        lines = remote(step(pick, frames), "wait 10", "read 7B18 12", "read 72D5018 4")
-        new = parse_eye(lines)[0]
-        moved = math.hypot(new[0] - cur[0], new[2] - cur[2])
-        stuck = stuck + 1 if moved < 0.3 else 0
-        if n % 5 == 0:
-            print(n, pick, tuple(round(v, 1) for v in new), read_u32(lines, "72D5018"), flush=True)
-        cur = new
-    print("pas arrivé", cur)
-
-
-if __name__ == "__main__" and sys.argv[1:2] == ["goto"]:
-    goto(float(sys.argv[2]), float(sys.argv[3]), int(sys.argv[4]) if len(sys.argv) > 4 else 80)
+    main(sys.argv[1:])
