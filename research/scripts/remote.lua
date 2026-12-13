@@ -276,6 +276,11 @@ while true do
                 dump(hold.dump) -- photo prise bouton encore enfoncé (ordre « press <boutons> <images> <nom> »)
             end
         elseif hold.release > 0 then
+            if hold.analog then -- BizHawk garde un axe tenu tant qu'on ne le relâche pas avec une valeur vide
+                local free = {}
+                for axis in pairs(hold.analog) do free[axis] = "" end
+                joypad.setanalog(free)
+            end
             hold.release = hold.release - 1
         else
             hold = nil
