@@ -2,8 +2,8 @@
 
 Le script du chapitre C (`eve31000000 + C × 10000`) est une suite de fonctions (`0x3001 (n, type)`). Chacune commence
 par sa condition : la carte (`0x7011` suivi du texte `mrXXyYY`) et l'étape (variable 65541 : `0x7003` égale, `0x7006`
-et `0x7005` bornes, argument de gauche comparé à celui de droite). Les fonctions de type 4119 font apparaître les personnages (`0x305a (id, 1, x, y, z)`, en
-virgule fixe / 4096) ; les autres lancent une scène (`0x2010` / `0x200e`) quand on parle à l'un des personnages de la
+et `0x7005` bornes, argument de gauche comparé à celui de droite). Les fonctions de type 4119 font apparaître les personnages (`0x305a` ou `0x308c (id, 1, x, y, z)`, en
+virgule fixe / 4096) ; les autres lancent une scène (appel d'une fonction locale `0x20xx` avec son numéro) quand on parle à l'un des personnages de la
 liste (type 4116) ou quand on entre dans une zone (type 4118).
 
     research/.venv/bin/python research/scripts/triggers.py 10500        # ce qui attend le joueur à l'étape 10500
@@ -21,7 +21,10 @@ STORY_STEP = 65541
 OP_FUNCTION, OP_MAP, OP_SPAWN, OP_ID = 0x3001, 0x7011, 0x305A, 0x7003
 COMPARE = {0x7003: "=", 0x7005: "<", 0x7006: "<="}
 """(a, b) : a == b, a < b (hypothèse : borne haute d'une plage) ou a <= b."""
-EVENT_OPS = (0x2010, 0x200E)
+LOCAL_OPS = range(0x2000, 0x2100)
+"""Fonctions locales d'un script : leur numéro change d'un script à l'autre. Celle qui reçoit un n° de scène la
+lance."""
+EVENTS = range(32_000_000, 33_000_000)
 TALK, ZONE, SPAWN = 4116, 4118, 4119
 
 
@@ -64,8 +67,8 @@ def functions(code: list[ssd.Instruction], texts: dict[int, list[tuple[int, byte
             current.people.append(ins.args[1])
         elif ins.opcode == OP_SPAWN and len(ins.args) >= 5:
             current.spawns[ins.args[0]] = tuple(round(value / 4096, 2) for value in ins.args[2:5])
-        elif ins.opcode in EVENT_OPS:
-            current.events += [value for value in ins.args if value not in current.events]
+        elif ins.opcode in LOCAL_OPS:
+            current.events += [value for value in ins.args if value in EVENTS and value not in current.events]
     return out
 
 
