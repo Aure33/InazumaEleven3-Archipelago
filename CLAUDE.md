@@ -86,7 +86,10 @@ Premier regard sur les ROM : [research/etude_rom.md](research/etude_rom.md). Dé
   - **#16 en cours** : expérience trouvée (FCRAM 0x12BFF80 + 0x6C × joueur, niveau à +0x4A, C35) ; option
     `exp_multiplier` faite et essayée (C36, C37, D32 ; pas vue sur un vrai match). Le cœur Encore garde le code
     traduit : toute modification de code doit précéder la 1re exécution (C37).
-  - **À faire ensuite** : reste de #16 (autres options), fin de #10 (un vrai coffre ouvert, matchs, défis), #13 (rechargement sans doublon vu, C38), #14 (histoire entière), puis M6–M8.
+  - **Vrai coffre, coffre hors ligne, français et *Bomb Blast* vus en réel** (C39–C41, `walk.py`) : les quatre
+    points du jalon M4 sont vérifiés.
+  - **À faire ensuite** : reste de #16 (autres options), fin de #10 (matchs, défis), #14 (histoire entière), puis
+    M6–M8.
 
 ## Gestion de projet
 - Kanban : <https://github.com/users/Aure33/projects/5>.
