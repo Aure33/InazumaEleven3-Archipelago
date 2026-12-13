@@ -1,11 +1,11 @@
 from __future__ import annotations
 
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, NamedTuple
 
 from BaseClasses import ItemClassification, Location
 
 from .items import GAME_NAME, InazumaEleven3Item
-from .location_data import CHESTS, STORY_MATCHES, ChestData, MatchData
+from .location_data import CHESTS, SHOPS, STORY_MATCHES, ChestData, MatchData
 from .regions import chapter_region
 
 if TYPE_CHECKING:
@@ -17,6 +17,8 @@ CHAPTER_ID_BASE = 3_000
 """A chapter completion's location ID is CHAPTER_ID_BASE + the chapter."""
 MATCH_ID_BASE = 5_000
 """A story match's location ID is MATCH_ID_BASE + its number in the game's match table."""
+SHOP_ID_BASE = 12_000
+"""A shop good's location ID is SHOP_ID_BASE + 10 x its shop number + its rank, cheapest first."""
 LAST_CHAPTER = 10
 """Beating Little Gigantes ends chapter 10 and the story (research/decisions.md, C24, D25)."""
 VICTORY = "Victory"
@@ -33,16 +35,45 @@ def chapter_end_step(chapter: int) -> int:
 
 GOAL_EVENT = "Goal"
 
+class ShopGood(NamedTuple):
+    shop: int
+    map: str
+    chapter: int
+    region_maps: tuple[str, ...]
+    rank: int
+    """0 for the cheapest good of its shop: the option shop_checks keeps the ranks below its value."""
+    item: int
+    price: int
+
+
+SHOP_GOODS: dict[str, ShopGood] = {
+    f"{shop.name} - Buy {name}": ShopGood(shop.number, shop.map, shop.chapter, shop.region_maps, rank, item, price)
+    for shop in SHOPS for rank, (item, price, name) in enumerate(shop.goods)
+}
+"""Option shop_checks: buying a good the first time sends a check (research/decisions.md, C44)."""
+
+
+def shop_location_id(good: ShopGood) -> int:
+    return SHOP_ID_BASE + 10 * good.shop + good.rank
+
+
+def included_shop_goods(goal: int, checks: int) -> dict[str, ShopGood]:
+    """That many goods of each shop that opens before the goal."""
+    return {name: good for name, good in SHOP_GOODS.items() if good.rank < checks and good.chapter <= goal}
+
+
 LOCATION_NAME_TO_ID: dict[str, int] = {
     **{data.name: CHEST_ID_BASE + data.number for data in CHESTS},
     **{chapter_name(chapter): CHAPTER_ID_BASE + chapter for chapter in range(1, LAST_CHAPTER)},
     **{data.name: MATCH_ID_BASE + data.number for data in STORY_MATCHES},
+    **{name: shop_location_id(good) for name, good in SHOP_GOODS.items()},
 }
 
 LOCATION_NAME_GROUPS: dict[str, set[str]] = {
     "Chests": {data.name for data in CHESTS},
     "Story Matches": {data.name for data in STORY_MATCHES},
     "Chapter Completions": {chapter_name(chapter) for chapter in range(1, LAST_CHAPTER)},
+    "Shops": set(SHOP_GOODS),
 }
 
 
@@ -80,6 +111,8 @@ def create_all_locations(world: InazumaEleven3World) -> None:
         add(data.name, data.chapter, LOCATION_NAME_TO_ID[data.name])
     for data in included_matches(goal):
         add(data.name, data.chapter, LOCATION_NAME_TO_ID[data.name])
+    for name, good in included_shop_goods(goal, world.options.shop_checks.value).items():
+        add(name, good.chapter, LOCATION_NAME_TO_ID[name])
     for chapter in included_chapter_ends(goal):
         add(chapter_name(chapter), chapter, LOCATION_NAME_TO_ID[chapter_name(chapter)])
     goal_location = add(GOAL_EVENT, goal, None)

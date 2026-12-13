@@ -3,9 +3,9 @@ from unittest import TestCase
 from worlds.LauncherComponents import components
 
 from .. import ram
-from ..client import (CHEST_CONTENTS, DOOR_KEY_IDS, STORY_STEPS, Snapshot, chest_opened, done_locations, in_game,
-                      key_quantities, newly_opened, received_writes, release_of, tracker_keys,
-                      chapter_of)
+from ..client import (CHEST_CONTENTS, DOOR_KEY_IDS, SHOP_LOCATIONS, STORY_STEPS, Snapshot, bought, chest_opened,
+                      done_locations, in_game, key_quantities, newly_opened, received_writes, release_of,
+                      tracker_keys, chapter_of)
 from ..experience import EXP_WORDS, exp_word, needs_patch
 from ..items import ITEM_NAME_TO_ID
 from ..location_data import STORY_MATCHES
@@ -46,6 +46,13 @@ class TestClient(TestCase):
     def test_launcher_opens_the_patch(self) -> None:
         client = next(component for component in components if component.display_name == "BizHawk Client")
         self.assertIn(".apie3", client.file_identifier.suffixes)
+
+    def test_shop_purchase(self) -> None:
+        self.assertTrue(bought(10, 10, 1))
+        self.assertTrue(bought(10, 30, 3))
+        self.assertFalse(bought(10, 0, 1))  # given by a chest or the server
+        self.assertFalse(bought(10, 10, 0))  # something else was bought
+        self.assertFalse(any(good.item in DOOR_KEY_IDS for good in SHOP_LOCATIONS.values()))
 
     def test_in_game(self) -> None:
         self.assertTrue(in_game(b"mr88b41\0"))
