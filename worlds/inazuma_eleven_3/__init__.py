@@ -78,4 +78,5 @@ class InazumaEleven3World(World):
     def fill_slot_data(self) -> dict[str, Any]:
         goal = self.options.goal_chapter.value
         # The client will send the goal when the story step reaches goal_story_step (research/ram_map.md).
-        return {"goal_chapter": goal, "goal_story_step": locations.chapter_end_step(goal)}
+        return {"goal_chapter": goal, "goal_story_step": locations.chapter_end_step(goal),
+                "exp_multiplier": self.options.exp_multiplier.value}

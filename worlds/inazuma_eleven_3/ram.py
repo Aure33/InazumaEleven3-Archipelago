@@ -30,5 +30,8 @@ INVENTORY_SIZE = 1024
 PRESTIGE_POINTS = 0x72E7F30
 FRIENDSHIP_POINTS = 0x72E7F34
 """u32 each (C26)."""
+EXP_GAIN_CODE = 0x6FD9F2C
+"""The instruction of the "gain experience" routine that copies the gain (module ina_main3ogre.cro, loaded at FCRAM
+0x6FCE000, offset 0xBF2C; C36). Replaced by the option exp_multiplier (experience.py)."""
 ITEM_CAP = 99
 POINTS_CAP = 999_999

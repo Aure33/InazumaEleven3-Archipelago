@@ -1,4 +1,5 @@
-"""BizHawk client: sends the checks read in the game's memory and gives the received items. The game is not changed.
+"""BizHawk client: sends the checks read in the game's memory and gives the received items. The ROM is not modified;
+only the option exp_multiplier changes one instruction of the game in memory (experience.py).
 
 A chest still gives its original item and the client takes it back right after; received items are added to the bag (or
 to the points), and how many were given is kept in the save, at ram.RECEIVED_ITEMS_COUNTER, so a reload never gives
@@ -16,6 +17,7 @@ import worlds._bizhawk as bizhawk
 from worlds._bizhawk.client import BizHawkClient
 
 from . import ram
+from .experience import exp_word, needs_patch
 from .items import GAME_NAME, ITEM_NAME_TO_ID
 from .location_data import CHESTS, ITEMS, POINTS, STORY_MATCHES
 from .locations import CHAPTER_ID_BASE, CHEST_ID_BASE, LAST_CHAPTER, LOCATION_NAME_TO_ID, chapter_end_step
@@ -189,6 +191,7 @@ class InazumaEleven3Client(BizHawkClient):
             if new_checks:
                 ctx.locations_checked |= new_checks
                 await ctx.check_locations(new_checks)
+            await self.set_exp_multiplier(ctx)
             await self.send_to_tracker(ctx, snapshot)
             snapshot = await self.take_back_original_items(ctx, snapshot)
             goal_step = (ctx.slot_data or {}).get("goal_story_step", 0)
@@ -200,6 +203,17 @@ class InazumaEleven3Client(BizHawkClient):
             self.previous = snapshot
         except bizhawk.RequestFailedError:
             pass
+
+    async def set_exp_multiplier(self, ctx: BizHawkClientContext) -> None:
+        """Option exp_multiplier (experience.py). Checked at every pass: a reboot puts the original code back. A seed
+        without the option gets the original, in case another seed was played since the last reboot."""
+        percent = (ctx.slot_data or {}).get("exp_multiplier", 100)
+        current = (await bizhawk.read(ctx.bizhawk_ctx, [(ram.EXP_GAIN_CODE, 4, ram.FCRAM)]))[0]
+        if not needs_patch(current, percent):
+            return
+        if await bizhawk.guarded_write(ctx.bizhawk_ctx, [(ram.EXP_GAIN_CODE, exp_word(percent), ram.FCRAM)],
+                                       [(ram.EXP_GAIN_CODE, current, ram.FCRAM)]):
+            logger.info(f"Experience: x{percent / 100:g}.")
 
     async def send_to_tracker(self, ctx: BizHawkClientContext, snapshot: Snapshot) -> None:
         """Store the current map and chapter in the server's data storage when they change, for the PopTracker pack."""
