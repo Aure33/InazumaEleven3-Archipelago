@@ -36,6 +36,10 @@ IE1 C81)**, score et chrono, compteurs de Défis, points (motivation / amitié o
 | Carte en cours (texte `mrXXyYY`, vide à l'écran titre) — candidat 1 | FCRAM | 0x72DF008 | 8 | 🟡 | photos titre / prologue, 3 lancements EN, EN, FR (C13) ; reste à voir un changement de carte (#10) | 2026-12-12 |
 | Carte en cours — candidat 2 | FCRAM | 0x72DF3B8 | 8 | 🟡 | idem (C13) | 2026-12-12 |
 | Instruction « copie du gain d'expérience » (`mov r4, r2` = `02 40 A0 E1`), remplacée par `exp_multiplier` | FCRAM | 0x6FD9F2C | 4 | ✅ | module `ina_main3ogre.cro` + 0xBF2C (C36) ; x2 écrit à la main puis par le client, gain doublé ; agit seulement avant la 1re exécution ou après un chargement d'état (C37) | 2026-12-13 |
+| **Match : temps écoulé** (copie à +4) | FCRAM | **0x72E7A60** | u32, 1/30 s | ✅ | 3 moments au chrono connu du match 36, rejoué 2 fois (C46) | 2026-12-13 |
+| **Match : notre score** | FCRAM | **0x72E7AE8** | u16 ou u32 | 🟡 | 0 → 1 au but ; écrire 1 avant le coup d'envoi → « You won! » (C46) | 2026-12-13 |
+| Match : phase (0 avant le coup d'envoi, 1 en match, 2 fini) | FCRAM | 0x72E7AE0 | u8 | 🟡 | photos et lectures du match 36 ; reste à 2 après le match ; pas vu sur une défaite (C46) | 2026-12-13 |
+| Match : score adverse | FCRAM | ? | | 🔍 | pas trouvé (C46) | 2026-12-13 |
 
 ## Langues et versions (#11, C27)
 
@@ -62,3 +66,4 @@ Dossier `ie3_research\states\` (ordres `save <nom>` / `load <nom>`). Un état pa
 | `bomb_00_titre` / `bolt_00_titre` | Bomb Blast / Lightning Bolt EN | écran titre (New Game) | — | |
 | `bomb_ch01_01_foret` | Bomb Blast EN | étape 10070, contrôle (Helio) | `mr88b02` « ??? » | |
 | `ogre_ch01_01_futur_fr` | Team Ogre Attacks! FR (`CFGSystemLanguage` 2) | idem | `mr88b41` Futur - Rue | ne se charge qu'en français (C14) |
+| `ogre_match36_duel` / `ogre_match36_gagne` | Team Ogre Attacks! EN | match 36, duel à 12:00 / « You won! » 1-0 | stade de la rivière | pour le match en mémoire (C45, C46) |

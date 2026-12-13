@@ -153,7 +153,12 @@ local function run_order(words)
         if tonumber(words[2]) then
             savestate.loadslot(tonumber(words[2]))
         else
-            savestate.load(STATE_DIR .. words[2] .. ".State")
+            -- savestate.load ne signale pas un fichier absent : on le vérifie.
+            local path = STATE_DIR .. words[2] .. ".State"
+            local file = io.open(path, "rb")
+            if not file then error("état absent : " .. words[2]) end
+            file:close()
+            savestate.load(path)
         end
         note("load " .. words[2] .. " ok")
     elseif order == "touch" then
