@@ -90,8 +90,11 @@ Premier regard sur les ROM : [research/etude_rom.md](research/etude_rom.md). Dé
     points du jalon M4 sont vérifiés.
   - **Fait aussi** (2026-12-13, travail seul) : `.apie3` réparé et essayé, les trois cartouches essayées avec le
     client (C42, C43, #13 fini) ; option `shop_checks` faite et essayée (C44, D33, sans renommage des articles).
-  - **À faire ensuite** : reste de #16 (voir les issues par option), fin de #10 (matchs, défis), #14 (histoire
-    entière), puis M6–M8.
+  - **Match en mémoire** (C45, C46) : chrono, notre score et fin du match trouvés ; score adverse pas encore ;
+    `exp_multiplier` vu sur un vrai match. Match 36 rejouable à l'identique depuis `ogre_ch01_04_match36`.
+  - **À faire ensuite** : reste de #16 (une issue par option, #45 à #51, état dans
+    [research/options.md](research/options.md)), fin de #10 (score adverse, défis), #14 (histoire entière), puis
+    M6–M8.
 
 ## Gestion de projet
 - Kanban : <https://github.com/users/Aure33/projects/5>.
