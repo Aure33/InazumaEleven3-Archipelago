@@ -19,7 +19,7 @@ from worlds._bizhawk.client import BizHawkClient
 from . import ram
 from .experience import exp_word, needs_patch
 from .items import GAME_NAME, ITEM_NAME_TO_ID
-from .location_data import CHESTS, ITEMS, POINTS, STORY_MATCHES
+from .location_data import CHESTS, ITEMS, POINTS, STORY_GIFTS, STORY_MATCHES, GiftData
 from .locations import (CHAPTER_ID_BASE, CHEST_ID_BASE, LAST_CHAPTER, LOCATION_NAME_TO_ID, SHOP_GOODS,
                         chapter_end_step)
 from .rom import PATCH_FILE_ENDING
@@ -35,8 +35,11 @@ POINTS_BY_ID = {ITEM_NAME_TO_ID[name]: (kind, amount) for name, (kind, amount) i
 STORY_STEPS = {
     **{LOCATION_NAME_TO_ID[data.name]: data.story_step for data in STORY_MATCHES},
     **{CHAPTER_ID_BASE + chapter: chapter_end_step(chapter) for chapter in range(1, LAST_CHAPTER)},
+    **{LOCATION_NAME_TO_ID[data.name]: data.story_step for data in STORY_GIFTS},
 }
-"""Story match or chapter completion location -> the story step that shows it done."""
+"""Story match, chapter completion or story gift location -> the story step that shows it done."""
+SHUFFLED_GIFTS = {LOCATION_NAME_TO_ID[data.name]: data for data in STORY_GIFTS if data.shuffled}
+"""Story gift location -> the gift, for the gifts whose item is in the pool: the client takes them back."""
 DOOR_KEY_IDS = frozenset(number for name, (number, kind) in ITEMS.items() if kind == "key" and "key" in name.lower())
 """Door keys: the doors check them in the bag, so their quantity is kept equal to the number received (IE2 D16)."""
 
@@ -135,6 +138,25 @@ def key_quantities(inventory: bytes, received_ids: list[int]) -> dict[int, int]:
     return {key: received_ids.count(key) for key in sorted(DOOR_KEY_IDS) if inventory[key] != received_ids.count(key)}
 
 
+def gift_take_backs(floors: dict[int, int], snapshot: Snapshot,
+                    gifts: Iterable[GiftData]) -> tuple[dict[int, int], dict[int, int]]:
+    """(new floors, inventory slot -> quantity to write) for the story gifts to take back. Before its story step, the
+    floor of a gift's item is the least quantity seen in the bag, raised by what the client gives (give_items); the
+    scene gives the item just before the step, so once the step is reached one copy is removed if the bag holds more
+    than the floor (the item chosen, for a gift with a choice). A gift given while the client was closed is not seen:
+    the player keeps it."""
+    floors = dict(floors)
+    writes: dict[int, int] = {}
+    for gift in gifts:
+        for item in gift.items:
+            quantity = snapshot.inventory[item]
+            if snapshot.story_step < gift.story_step:
+                floors[item] = min(floors.get(item, quantity), quantity)
+            elif item in floors and quantity > floors.pop(item):
+                writes[item] = quantity - 1
+    return floors, writes
+
+
 SHOP_LOCATIONS = {LOCATION_NAME_TO_ID[name]: good for name, good in SHOP_GOODS.items()}
 """Shop location -> the good to buy (option shop_checks)."""
 
@@ -158,6 +180,8 @@ class InazumaEleven3Client(BizHawkClient):
         self.previous: Snapshot | None = None
         self.pending: list[int] = []
         """Chests opened on this map whose original item has not been taken back yet."""
+        self.gift_floors: dict[int, int] = {}
+        """Item of a story gift not given yet -> the quantity the bag would hold without it (gift_take_backs)."""
         self.sent_to_tracker: dict[str, object] = {}
 
     async def validate_rom(self, ctx: BizHawkClientContext) -> bool:
@@ -170,7 +194,7 @@ class InazumaEleven3Client(BizHawkClient):
         if release is None:
             return False
         logger.info(f"Inazuma Eleven 3: {release}")
-        self.previous, self.pending, self.sent_to_tracker = None, [], {}
+        self.previous, self.pending, self.sent_to_tracker, self.gift_floors = None, [], {}, {}
         ctx.game = self.game
         ctx.items_handling = 0b111  # every item comes from the server, own world included (chests are taken back)
         ctx.want_slot_data = True
@@ -197,7 +221,7 @@ class InazumaEleven3Client(BizHawkClient):
         try:
             snapshot = await self.read_snapshot(ctx)
             if not in_game(snapshot.map_code):
-                self.previous, self.pending = None, []
+                self.previous, self.pending, self.gift_floors = None, [], {}
                 return
             new_checks = done_locations(snapshot, ctx.server_locations) - ctx.locations_checked
             if new_checks:
@@ -206,6 +230,7 @@ class InazumaEleven3Client(BizHawkClient):
             await self.set_exp_multiplier(ctx)
             await self.send_to_tracker(ctx, snapshot)
             snapshot = await self.take_back_original_items(ctx, snapshot)
+            snapshot = await self.take_back_gifts(ctx, snapshot)
             snapshot = await self.check_shops(ctx, snapshot)
             goal_step = (ctx.slot_data or {}).get("goal_story_step", 0)
             if not ctx.finished_game and goal_step and snapshot.story_step >= goal_step:
@@ -277,6 +302,21 @@ class InazumaEleven3Client(BizHawkClient):
         self.pending = [number for number in self.pending if number not in taken]
         return snapshot._replace(inventory=bytes(inventory), points=points)
 
+    async def take_back_gifts(self, ctx: BizHawkClientContext, snapshot: Snapshot) -> Snapshot:
+        gifts = [gift for location_id, gift in SHUFFLED_GIFTS.items() if location_id in ctx.server_locations]
+        floors, writes = gift_take_backs(self.gift_floors, snapshot, gifts)
+        if writes and not await bizhawk.guarded_write(
+                ctx.bizhawk_ctx,
+                [(ram.INVENTORY + slot, [quantity], ram.FCRAM) for slot, quantity in writes.items()],
+                [(ram.INVENTORY + slot, [snapshot.inventory[slot]], ram.FCRAM) for slot in writes]
+                + [(ram.CURRENT_MAP, snapshot.map_code, ram.FCRAM)]):
+            return snapshot  # the floors are kept: the next pass tries again
+        self.gift_floors = floors
+        inventory = bytearray(snapshot.inventory)
+        for slot, quantity in writes.items():
+            inventory[slot] = quantity
+        return snapshot._replace(inventory=bytes(inventory))
+
     async def check_shops(self, ctx: BizHawkClientContext, snapshot: Snapshot) -> Snapshot:
         """Send the check of a good bought since the last pass in this room, and take one copy back. A purchase is the
         good added to the bag while Prestige Points are spent; one made with the client closed does not count."""
@@ -326,6 +366,8 @@ class InazumaEleven3Client(BizHawkClient):
             await bizhawk.display_message(ctx.bizhawk_ctx, f"Received {ITEM_NAMES.get(ap_id, ap_id)}")
         inventory = bytearray(snapshot.inventory)
         for slot, quantity in quantities.items():
+            if slot in self.gift_floors:  # received before the story gives it: not the gift
+                self.gift_floors[slot] += quantity - snapshot.inventory[slot]
             inventory[slot] = quantity
         return snapshot._replace(inventory=bytes(inventory), points={**snapshot.points, **points},
                                  counter=len(received))

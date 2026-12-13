@@ -3,8 +3,8 @@ from unittest import TestCase
 from worlds.LauncherComponents import components
 
 from .. import ram
-from ..client import (CHEST_CONTENTS, DOOR_KEY_IDS, SHOP_LOCATIONS, STORY_STEPS, Snapshot, bought, chest_opened,
-                      done_locations, in_game, key_quantities, newly_opened, received_writes, release_of,
+from ..client import (CHEST_CONTENTS, DOOR_KEY_IDS, SHOP_LOCATIONS, SHUFFLED_GIFTS, STORY_STEPS, Snapshot, bought,
+                      chest_opened, done_locations, gift_take_backs, in_game, key_quantities, newly_opened, received_writes, release_of,
                       tracker_keys, chapter_of)
 from ..experience import EXP_WORDS, exp_word, needs_patch
 from ..items import ITEM_NAME_TO_ID
@@ -46,6 +46,38 @@ class TestClient(TestCase):
     def test_launcher_opens_the_patch(self) -> None:
         client = next(component for component in components if component.display_name == "BizHawk Client")
         self.assertIn(".apie3", client.file_identifier.suffixes)
+
+    def test_gift_taken_back(self) -> None:
+        boots = next(gift for gift in SHUFFLED_GIFTS.values() if gift.name == "White boots Gift")
+        item = boots.items[0]
+        bag = bytearray(1024)
+        floors, writes = gift_take_backs({}, snapshot(step=boots.story_step - 100, inventory=bytes(bag)), [boots])
+        self.assertEqual(({item: 0}, {}), (floors, writes))
+        bag[item] = 1  # the scene gives it
+        self.assertEqual(({}, {item: 0}),
+                         gift_take_backs(floors, snapshot(step=boots.story_step, inventory=bytes(bag)), [boots]))
+        # received from the multiworld before the scene (the floor is raised): only the scene's copy goes
+        bag[item] = 2
+        self.assertEqual(({}, {item: 1}),
+                         gift_take_backs({item: 1}, snapshot(step=boots.story_step, inventory=bytes(bag)), [boots]))
+        # the client was not there before the scene: nothing is taken
+        self.assertEqual(({}, {}),
+                         gift_take_backs({}, snapshot(step=boots.story_step, inventory=bytes(bag)), [boots]))
+
+    def test_gift_with_a_choice(self) -> None:
+        pendant = next(gift for gift in SHUFFLED_GIFTS.values() if gift.name == "Pendant Gift")
+        kept, chosen, other = pendant.items
+        bag = bytearray(1024)
+        floors, _ = gift_take_backs({}, snapshot(step=pendant.story_step - 100, inventory=bytes(bag)), [pendant])
+        floors[kept] += 1  # received from the multiworld before the choice
+        bag[kept], bag[chosen] = 1, 1
+        floors, writes = gift_take_backs(floors, snapshot(step=pendant.story_step, inventory=bytes(bag)), [pendant])
+        self.assertEqual(({}, {chosen: 0}), (floors, writes))
+        self.assertNotIn(other, writes)
+
+    def test_gift_locations_follow_the_story(self) -> None:
+        for location_id, gift in SHUFFLED_GIFTS.items():
+            self.assertEqual(gift.story_step, STORY_STEPS[location_id])
 
     def test_shop_purchase(self) -> None:
         self.assertTrue(bought(10, 10, 1))

@@ -5,7 +5,7 @@ from typing import TYPE_CHECKING, NamedTuple
 from BaseClasses import ItemClassification, Location
 
 from .items import GAME_NAME, InazumaEleven3Item
-from .location_data import CHESTS, SHOPS, STORY_MATCHES, ChestData, MatchData
+from .location_data import CHESTS, ITEMS, SHOPS, STORY_GIFTS, STORY_MATCHES, ChestData, GiftData, MatchData
 from .regions import chapter_region
 
 if TYPE_CHECKING:
@@ -17,6 +17,8 @@ CHAPTER_ID_BASE = 3_000
 """A chapter completion's location ID is CHAPTER_ID_BASE + the chapter."""
 MATCH_ID_BASE = 5_000
 """A story match's location ID is MATCH_ID_BASE + its number in the game's match table."""
+GIFT_ID_BASE = 6_000
+"""A story gift's location ID is GIFT_ID_BASE + its number (location_data.GiftData)."""
 SHOP_ID_BASE = 12_000
 """A shop good's location ID is SHOP_ID_BASE + 10 x its shop number + its rank, cheapest first."""
 LAST_CHAPTER = 10
@@ -66,6 +68,7 @@ LOCATION_NAME_TO_ID: dict[str, int] = {
     **{data.name: CHEST_ID_BASE + data.number for data in CHESTS},
     **{chapter_name(chapter): CHAPTER_ID_BASE + chapter for chapter in range(1, LAST_CHAPTER)},
     **{data.name: MATCH_ID_BASE + data.number for data in STORY_MATCHES},
+    **{data.name: GIFT_ID_BASE + data.number for data in STORY_GIFTS},
     **{name: shop_location_id(good) for name, good in SHOP_GOODS.items()},
 }
 
@@ -73,6 +76,7 @@ LOCATION_NAME_GROUPS: dict[str, set[str]] = {
     "Chests": {data.name for data in CHESTS},
     "Story Matches": {data.name for data in STORY_MATCHES},
     "Chapter Completions": {chapter_name(chapter) for chapter in range(1, LAST_CHAPTER)},
+    "Story Gifts": {data.name for data in STORY_GIFTS},
     "Shops": set(SHOP_GOODS),
 }
 
@@ -89,13 +93,22 @@ def included_matches(goal: int) -> list[MatchData]:
     return [data for data in STORY_MATCHES if data.chapter <= goal]
 
 
+def included_gifts(goal: int) -> list[GiftData]:
+    return [data for data in STORY_GIFTS if data.chapter <= goal]
+
+
 def included_chapter_ends(goal: int) -> list[int]:
     """The chapters whose completion is a location; the goal chapter's completion is the goal itself."""
     return list(range(1, goal))
 
 
+ITEM_NAMES_BY_NUMBER = {number: name for name, (number, _) in ITEMS.items()}
+
+
 def original_contents(goal: int) -> list[str]:
-    return [data.contents[0] for data in included_chests(goal)]
+    """What the original game gives at the included chests and shuffled story gifts."""
+    return ([data.contents[0] for data in included_chests(goal)]
+            + [ITEM_NAMES_BY_NUMBER[number] for gift in included_gifts(goal) if gift.shuffled for number in gift.items])
 
 
 def create_all_locations(world: InazumaEleven3World) -> None:
@@ -110,6 +123,8 @@ def create_all_locations(world: InazumaEleven3World) -> None:
     for data in included_chests(goal):
         add(data.name, data.chapter, LOCATION_NAME_TO_ID[data.name])
     for data in included_matches(goal):
+        add(data.name, data.chapter, LOCATION_NAME_TO_ID[data.name])
+    for data in included_gifts(goal):
         add(data.name, data.chapter, LOCATION_NAME_TO_ID[data.name])
     for name, good in included_shop_goods(goal, world.options.shop_checks.value).items():
         add(name, good.chapter, LOCATION_NAME_TO_ID[name])

@@ -20,6 +20,19 @@ class ChestData(NamedTuple):
     """Region maps that open the chest's region on the Japan map (any of them); empty if the story opens it."""
 
 
+class GiftData(NamedTuple):
+    name: str
+    number: int
+    """Item number of the gift, plus 1000 for a later gift of the same item."""
+    items: tuple[int, ...]
+    """The item the scene gives, or the items the player chooses one of."""
+    chapter: int
+    story_step: int
+    """The location is done once the story step reaches this value (read in the game scripts)."""
+    shuffled: bool
+    """The item goes to the item pool and the client takes the gift back; a quest item stays with the player."""
+
+
 class ShopData(NamedTuple):
     number: int
     """Line of the shop in shop.dat."""
@@ -97,7 +110,9 @@ ITEMS: dict[str, tuple[int, str]] = {
     'Emperor Penguin No. 3': (198, 'manual'),
     'Memento gloves': (216, 'gloves'),
     'Prestige gloves': (221, 'gloves'),
+    'Big Bang': (222, 'manual'),
     'Pegasus Shot': (232, 'manual'),
+    'Jet Stream': (234, 'manual'),
     'Health bracelet': (241, 'bracelet'),
     'Muscle bracelet': (244, 'bracelet'),
     'Emperor Penguin X': (245, 'manual'),
@@ -126,6 +141,7 @@ ITEMS: dict[str, tuple[int, str]] = {
     'Naniwa boots': (590, 'boots'),
     'Bikers boots': (598, 'boots'),
     'Martial boots': (600, 'boots'),
+    'White boots': (602, 'boots'),
     'Wrath boots': (604, 'boots'),
     'Chequered boots': (605, 'boots'),
     'Fresh boots': (606, 'boots'),
@@ -138,6 +154,9 @@ ITEMS: dict[str, tuple[int, str]] = {
     'Peach bracelet': (664, 'bracelet'),
     'Stylish bracelet': (665, 'bracelet'),
     'Exotic bracelet': (667, 'bracelet'),
+    'Faithful pendant': (676, 'pendant'),
+    'Pure pendant': (677, 'pendant'),
+    'Noble pendant': (678, 'pendant'),
     'Bronze power pendant': (680, 'pendant'),
     'Silver power pendant': (681, 'pendant'),
     'Bronze shield pendant': (683, 'pendant'),
@@ -484,6 +503,20 @@ CHESTS: tuple[ChestData, ...] = (
     ChestData('Sweet Shop Area - Ticket from the Future', 712, 'mr19b03', 2, ('Ticket from the Future', 1), ('Sweet shop key',), ()),
     ChestData('Storage Room - Emperor Penguin X', 716, 'mr19i07', 2, ('Emperor Penguin X', 1), ('Club room key',), ()),
     ChestData('Storage Room - Crescent Moon', 717, 'mr19i07', 2, ('Crescent Moon', 1), ('Club room key',), ()),
+)
+
+STORY_GIFTS: tuple[GiftData, ...] = (
+    GiftData('White boots Gift', 602, (602,), 1, 10300, True),
+    GiftData('Inazuma National kit Gift', 951, (951,), 1, 11000, False),
+    GiftData('Quagmire’s move manuals Gift', 89, (89,), 4, 40600, False),
+    GiftData('Old pin badge Gift', 96, (96,), 5, 51500, False),
+    GiftData('Final Notebook Vol. 10 Gift', 61, (61,), 8, 90000, False),
+    GiftData('Incriminating evidence Gift', 88, (88,), 9, 90600, False),
+    GiftData('Incriminating evidence Gift (2)', 1088, (88,), 9, 91100, False),
+    GiftData('Additional proof Gift', 87, (87,), 9, 91550, False),
+    GiftData('Big Bang Gift', 222, (222,), 10, 101200, True),
+    GiftData('Jet Stream Gift', 234, (234,), 10, 101200, True),
+    GiftData('Pendant Gift', 676, (676, 677, 678), 10, 101400, True),
 )
 
 SHOPS: tuple[ShopData, ...] = (
