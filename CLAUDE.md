@@ -99,8 +99,8 @@ Premier regard sur les ROM : [research/etude_rom.md](research/etude_rom.md). Dé
   - **Histoire jouée au pilote** (`play.py`, `triggers.py`, C52–C54) : chapitres 1 et 2 finis, chapitre 3 jusqu'à
     « recruter Direm » (étape 30700, état `ogre_ch03_05_30700_direm`, C55). Une scène sautée en écrivant l'étape (20550 → 20600, gardien non
     résolu, C53).
-  - **Dons de l'histoire** (#46, C56) : 11 lieux, reprise des objets mélangés par le client ; tests et 60 seeds
-    verts, **essai réel pas encore fait** (PR ouverte, non fusionnée).
+  - **Dons de l'histoire** (#46, C56) : 11 lieux, reprise des objets mélangés par le client ; White boots essayées en
+    réel (C57), les autres dons pas vus.
   - **À faire ensuite** : reste de #16 (une issue par option, #45 à #51, état dans
     [research/options.md](research/options.md)), fin de #10 (score adverse, défis), #14 (histoire entière), puis
     M6–M8.
