@@ -7,7 +7,7 @@ chacune ; les détails de chaque option sont **à valider** au moment de son iss
 |---|---|---|
 | `goal_chapter` | fait | — |
 | `exp_multiplier` | fait, essayé (C37), vu sur un vrai match (C45) | — |
-| `shop_checks` | fait, essayé dans une boutique (C44) | renommer les articles (une écriture ne suffit pas, C47 : il faut intervenir dans le code) ; boutiques dans le pack |
+| `shop_checks` | fait, essayé dans une boutique (C44) | renommer les articles (une écriture ne suffit pas, C47 : il faut intervenir dans le code) (boutiques dans le pack : faites) |
 | `progressive_chapters` | à faire (prévu activé par défaut, D19) | un point d'attente sûr par chapitre : demande de jouer chaque début de chapitre |
 | Dons de l'histoire (lieux) | à faire (prévus dans la v1, D17) | 22 dons (`story_flow.md`) ; reprendre l'objet d'origine sans toucher aux objets de quête ; voir un don en jeu |
 | `death_link` + `death_link_penalty` | à faire | chrono, notre score et fin de match trouvés (C46) ; reste le score adverse (voir un but encaissé) et des scores serrés |
