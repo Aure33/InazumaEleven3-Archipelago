@@ -52,8 +52,8 @@ assert set(KEYS) == PROGRESSION_ITEMS, "every progression item of the world need
 MAPS = tuple(name for name in KEYS if name.startswith("Map of"))
 
 # One tab per area, chosen by the start of the map code (the same prefixes open the tab when following the player).
-BOARDS = (("Inazuma Town", ("mr01", "mr02")), ("Raimon and Schools", ("mr03", "mr07", "mr08")),
-          ("Japan", ("mr09", "mr13", "mr14", "mr15")), ("Training Camp", ("mr19", "mr20")),
+BOARDS = (("Inazuma Town", ("mr01", "mr02")), ("Raimon and Schools", ("mr03", "mr07", "mr08", "mr19")),
+          ("Japan", ("mr09", "mr13", "mr14", "mr15")), ("Tokyo", ("mr20",)),
           ("Liocott", ("mr21", "mr22", "mr23", "mr24", "mr25", "mr26", "mr27", "mr28")),
           ("Stadium Ports", ("mr29", "mr30", "mr31", "mr32", "mr33")), ("Other", ("mr88",)))
 COLUMNS, CARD_W, TITLE_H, GAP, PIN, PINS_PER_ROW, ROW_H = 3, 360, 30, 14, 20, 12, 28
