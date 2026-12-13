@@ -38,9 +38,9 @@ IE1 C81)**, score et chrono, compteurs de Défis, points (motivation / amitié o
 | Carte en cours — copie | FCRAM | 0x72DF3B8 | 8 | ✅ | 6 cartes différentes relues dans 6 états (`mr02b05`, `mr02b08`, `mr02i01`, `mr07b03`, `mr19b01`), vide à l'écran titre, titres de carte concordants (C13, C50) | 2026-12-13 |
 | Instruction « copie du gain d'expérience » (`mov r4, r2` = `02 40 A0 E1`), remplacée par `exp_multiplier` | FCRAM | 0x6FD9F2C | 4 | ✅ | module `ina_main3ogre.cro` + 0xBF2C (C36) ; x2 écrit à la main puis par le client, gain doublé ; agit seulement avant la 1re exécution ou après un chargement d'état (C37) | 2026-12-13 |
 | **Match : temps écoulé** (copie à +4) | FCRAM | **0x72E7A60** | u32, 1/30 s | ✅ | 3 moments au chrono connu du match 36, rejoué 2 fois (C46) | 2026-12-13 |
-| **Match : notre score** | FCRAM | **0x72E7AE8** | u16 ou u32 | 🟡 | 0 → 1 au but ; écrire 1 avant le coup d'envoi → « You won! » (C46) | 2026-12-13 |
-| Match : phase (0 avant le coup d'envoi, 1 en match, 2 fini) | FCRAM | 0x72E7AE0 | u8 | 🟡 | photos et lectures du match 36 ; reste à 2 après le match ; pas vu sur une défaite (C46) | 2026-12-13 |
-| Match : score adverse | FCRAM | ? | | 🔍 | pas trouvé (C46) | 2026-12-13 |
+| **Match : notre score** | FCRAM | **0x72E7AE8** | u8 | ✅ | 0 → 1 au but ; écrire 1 avant le coup d'envoi → « You won! » (C46) ; tableau à 1-0 en 2e mi-temps sur 2 matchs complets (C53) | 2026-12-13 |
+| Match : score adverse | FCRAM | 0x72E7AE9 | u8 | 🟡 | lu à 1 quand le tableau affichait 1 pour l'adversaire (Big Waves), 0 avant ; donc notre score = u8 à 0x72E7AE8 (C53) | 2026-12-13 |
+| Match : phase (0 avant le match, 1 1re mi-temps, 2 mi-temps ou match au but terminé, 3 avant la 2e, 4 2e mi-temps, 5 match complet fini) | FCRAM | 0x72E7AE0 | u8 | 🟡 | photos et lectures du match 36 et de 2 matchs complets ; reste à 0 après « Run away » ; pas vu sur une défaite d'un match complet (C46, C53) | 2026-12-13 |
 
 ## Langues et versions (#11, C27)
 
