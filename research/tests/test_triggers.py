@@ -27,7 +27,7 @@ CODE = [
     instruction(12, 0x7011, 0, 68),
     instruction(13, 0x7006, 10500, 65541),
     instruction(14, 0x7005, 65541, 10900),
-    instruction(15, 0x2010, 32019110),
+    instruction(15, 0x2018, 32019110),
 ]
 TEXTS = {2: [(0, b"mr02b08")], 6: [(0, b"mr02b08")], 12: [(0, b"mr07b03")]}
 

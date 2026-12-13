@@ -6,6 +6,7 @@ faire défiler la scène. Les cibles viennent de `triggers.py` (scripts de chapi
     research/.venv/bin/python research/scripts/play.py talk <x> <z>     # aller parler à un personnage
     research/.venv/bin/python research/scripts/play.py scene [n]        # A jusqu'à la fin de la scène (capture « play »)
     research/.venv/bin/python research/scripts/play.py win              # match : gagner sur l'écran d'avant-match
+    research/.venv/bin/python research/scripts/play.py winfull          # match complet (deux mi-temps)
     research/.venv/bin/python research/scripts/play.py travel <carte>   # rejoindre une carte par les sorties et portes
     research/.venv/bin/python research/scripts/play.py auto [secondes]  # parler aux personnages attendus, étape après
                                                                         # étape ; s'arrête quand il faut décider
@@ -199,10 +200,55 @@ def win() -> None:
         call("wait 200", "press A 8")
 
 
+HALF = "E8 D2 00 00"
+"""Fin d'une mi-temps d'un match complet : 30 minutes = 54 000 trentièmes de seconde."""
+
+
+def phase() -> int:
+    return walk.read_bytes(call(f"read {PHASE} 1"), PHASE)[0]
+
+
+def win_full(tries: int = 60) -> bool:
+    """Match complet (deux mi-temps), depuis « Sortez votre stylet ! » ou l'écran « Start » : passe les écrans, marque
+    par écriture, met le chrono à la fin de chaque mi-temps. Vrai quand le match est fini (phase 5)."""
+    for _ in range(tries):
+        now = phase()
+        if now == 5:
+            return True
+        if now in (1, 4):  # en jeu : finir la mi-temps, puis répondre à un duel éventuel
+            # à gauche : « Continue » après un but, ou un choix de duel (à droite, ce serait « Menu »)
+            call(f"write {OUR_SCORE} 05", f"write 72E7A60 {HALF}", f"write 72E7A64 {HALF}", "wait 200",
+                 "touch 90 220 10", "wait 300")
+        else:  # avant le match ou à la mi-temps : écran du stylet, équipes (« Next »), Start, coup d'envoi
+            call("press B 8", "wait 100", "touch 160 120 10", "wait 100", "press A 8", "wait 150", "touch 290 220 10", "wait 200",
+                 "touch 90 220 20", "wait 300", "touch 160 60 8", "wait 200")
+    return False
+
+
 MAIN_MAP_LINK = 10
 """0x4021 (10, n°, …) : le passage d'une carte vers la carte générale (« Go to the main map? »)."""
-SPOTS = {"mr07b03": (148, 110), "mr02b08": (208, 135), "mr02b05": (65, 108), "mr02b04": (32, 224)}
-"""Lieux de la carte générale d'Inazuma (stylet) : Raimon, Shopping Area, Mark's Street, River Bank."""
+SPOTS = {"mr07b03": (148, 110), "mr02b08": (208, 135), "mr02b05": (65, 108), "mr02b04": (32, 224),
+         "mr02b15": (36, 32), "mr20b05": (248, 62), "mr20b01": (240, 197),
+         "mr20b04": (93, 108)}
+"""Lieux des cartes générales (stylet). Inazuma : Raimon, Shopping Area, Mark’s Street, River Bank, Hidden Hill
+(visible à partir de l'étape 20800) ; Tokyo : Fédération de football, aéroport, stade FF (étape 21850)."""
+
+
+def page(map_code: str) -> str:
+    """Carte générale d'une carte : « tokyo » (mr20…) ou « inazuma »."""
+    return "tokyo" if map_code.startswith("mr20") else "inazuma"
+
+
+def turn_page(to: str) -> None:
+    """D'une carte générale à l'autre par la carte du Japon. Le stylet seul ne choisit pas toujours : Circle Pad
+    puis A."""
+    if to == "tokyo":
+        call("touch 265 224 10", "wait 100", "press A 10", "wait 400",
+             "analog Circle_Pad_X=-100,Circle_Pad_Y=-60 20", "wait 30",
+             "press A 10", "wait 400")
+    else:
+        call("analog Circle_Pad_Y=-127 10", "wait 40", "press A 10", "wait 400",
+             "analog Circle_Pad_Y=127 10", "wait 40", "press A 10", "wait 400")
 
 
 @cache
@@ -233,22 +279,33 @@ def by_main_map(goal: str) -> bool:
         return False
     if now["map"] != leaving:
         travel(leaving)
-    x, z = exits[leaving]
-    for _ in range(3):
+    if not ask_main_map(exits[leaving]):
+        return False
+    call("touch 258 115 10", "wait 400")
+    target = next(place for place, point in SPOTS.items() if point == spot)
+    if page(target) != page(leaving):
+        turn_page(page(target))
+    call(f"touch {spot[0]} {spot[1]} 10", "wait 100", "press A 10", "wait 400", "shot play")
+    return True
+
+
+def ask_main_map(exit_spot: tuple[float, float]) -> bool:
+    """Marche sur le passage jusqu'à la question « Go to the main map? ». Fuit les matchs de rue en route."""
+    x, z = exit_spot
+    for _ in range(6):
         now = go(x, z, reach=0.3, moves=60)
-        if now["busy"]:
-            break
         for dx, dz in ((0, 3), (0, -3), (3, 0), (-3, 0)):
-            now = push(now, dx, dz, 15)
             if now["busy"]:
                 break
-        if now["busy"]:
-            break
-    if not now["busy"]:
-        return False
-    call("wait 60", "touch 258 115 10", "wait 300", f"touch {spot[0]} {spot[1]} 10", "wait 100", "press A 10",
-         "wait 300", "shot play")
-    return True
+            now = push(now, dx, dz, 15)
+        if not now["busy"]:
+            continue
+        call("wait 400")  # un match de rue commence par un écran noir
+        if before_match():
+            flee()
+            continue
+        return True
+    return False
 
 
 @cache
@@ -272,6 +329,39 @@ def links() -> dict[str, list[tuple[str, str, float, float]]]:
             elif target and ins.opcode == data.OP_LINK and len(ins.args) == data.DOOR_ARGS and box:
                 out.setdefault(code_name, []).append((target, "porte", box[0], box[1]))
     return out
+
+
+ZONE_LINK = 1
+"""0x4021 (1, n°, …) : la zone n° d'une carte ; sa position est dans la boîte 0x4020 qui précède."""
+
+
+@cache
+def zones() -> dict[tuple[str, int], tuple[float, float]]:
+    import extract_rom_data as data
+    from rom3ds import Game
+    rom = data.Rom(Game())
+    out: dict[tuple[str, int], tuple[float, float]] = {}
+    for code_name, script in rom.map_scripts.items():
+        box = None
+        for ins in script[0]:
+            if ins.opcode == walk.OP_BOX:
+                box = (ins.args[1] / 4096, ins.args[3] / 4096)
+            elif ins.opcode == data.OP_LINK and len(ins.args) == 4 and ins.args[0] == ZONE_LINK and box is not None:
+                out.setdefault((code_name, ins.args[1]), box)
+    return out
+
+
+CROSSING = ((0, 0), (0, 2.5), (0, -3), (0, 2.5), (-3, 0), (3, 0))
+"""Autour du centre d'une zone : elle se déclenche quand on la traverse, pas toujours quand on s'y arrête."""
+
+
+def cross(x: float, z: float) -> dict:
+    now = state()
+    for dx, dz in CROSSING:
+        now = go(x + dx, z + dz, reach=0.5, moves=40)
+        if now["busy"]:
+            break
+    return now
 
 
 def route(start: str, goal: str) -> list[tuple[str, str, float, float]] | None:
@@ -302,15 +392,23 @@ def travel(goal: str) -> dict:
         now = go(x, z, reach=0.4 if kind == "sortie" else 2.0)
         if kind == "porte" and now["map"] == before and not now["busy"]:
             talk(x, z)
-        for offset in ((0, 0), (0, -2), (0, 2), (-2, 0), (2, 0)):
+        for offset in ((0, 0), (0, -5), (0, 5), (-5, 0), (5, 0)):
             now = state()
             if now["map"] != before or now["busy"]:
                 break
             now = push(now, x + offset[0] - now["pos"][0], z + offset[1] - now["pos"][1], 20)
         now = state("wait 120")
         if now["map"] == before:
-            break
+            if not before_match() or not flee():  # un match de rue fui : on reprend le même passage
+                break
+            now = state()
     return now
+
+
+def side(event: int) -> bool:
+    """Scène annexe : bavardages (32018…, 32019…), conversations et matchs libres (32028…), zones interdites
+    (32029…)."""
+    return 32_018_000 <= event < 32_020_000 or 32_028_000 <= event < 32_030_000
 
 
 def auto(seconds: float = 480) -> str:
@@ -335,16 +433,27 @@ def auto(seconds: float = 480) -> str:
         if step // 10_000 != chapter:
             chapter = step // 10_000
             found = triggers.chapter_functions(chapter or 1)
-        # les scènes annexes (32018…, 32019…) ne font pas avancer l'histoire ; les autres se font dans l'ordre
+        # les scènes annexes ne font pas avancer l’histoire ; les autres se font dans l’ordre
         wanted = [t for t in triggers.targets(found, step)
-                  if any(not 32_018_000 <= event < 32_020_000 for event in t.events)
-                  and (t.kind == triggers.SPAWN or (t.kind == triggers.TALK and t.position))
+                  if any(not side(event) for event in t.events)
+                  and (t.kind == triggers.SPAWN or (t.kind == triggers.TALK and t.position)
+                       or (t.kind == triggers.ZONE and (t.map, t.person) in zones()))
                   and tried.get((step, t.person, t.map), 0) < 3]
         if not wanted:
             return f"plus de scène connue à l'étape {step}"
         first = min(min(t.events) for t in wanted)
         wanted = [t for t in wanted if min(t.events) == first]
         here = [t for t in wanted if t.map == now["map"] and t.kind == triggers.TALK]
+        zone = next((t for t in wanted if t.map == now["map"] and t.kind == triggers.ZONE), None)
+        if zone and not here:
+            now = cross(*zones()[(zone.map, zone.person)])
+            if before_match():
+                continue
+            now = scene(150)
+            key = (step, zone.person, zone.map)
+            tried[key] = tried.get(key, 0) + (3 if now["step"] != step else 1)
+            print(f"{step} {zone.map} zone {zone.person} → {zone.events} ; étape {now['step']}", flush=True)
+            continue
         if not here:
             goal = wanted[0].map
             if travel(goal)["map"] != goal:
@@ -388,6 +497,9 @@ def main(argv: list[str]) -> None:
         show(scene(int(args[0]) if args else 40))
     elif command == "win":
         win()
+    elif command == "winfull":
+        print("match fini" if win_full() else "match pas fini : voir la capture « play »")
+        call("shot play")
     elif command == "travel":
         show(travel(args[0]))
     elif command == "auto":
