@@ -2,7 +2,8 @@ from collections import Counter
 
 from ..items import ITEM_NAME_TO_ID, PROGRESSION_ITEMS
 from ..location_data import CHESTS, ITEMS, POINTS, STORY_MATCHES
-from ..locations import LOCATION_NAME_TO_ID, included_chapter_ends, included_chests, included_matches
+from ..locations import (LOCATION_NAME_TO_ID, included_chapter_ends, included_chests, included_matches,
+                         included_shop_goods)
 from . import InazumaEleven3TestBase
 
 
@@ -14,6 +15,7 @@ class WorldContents:
         names = {location.name for location in self.multiworld.get_locations(self.player) if location.address}
         expected = ({data.name for data in included_chests(goal)} | {data.name for data in included_matches(goal)}
                     | {f"Chapter {chapter} Complete" for chapter in included_chapter_ends(goal)})
+        expected |= set(included_shop_goods(goal, self.world.options.shop_checks.value))
         self.assertEqual(expected, names)
         pool = Counter(item.name for item in self.multiworld.itempool if item.player == self.player)
         self.assertEqual(len(names), sum(pool.values()))
@@ -55,3 +57,16 @@ class TestData(InazumaEleven3TestBase):
         self.assertTrue(all(name in ITEM_NAME_TO_ID for name in POINTS))
         self.assertTrue(all(1 <= data.chapter <= 10 for data in STORY_MATCHES))
         self.assertTrue(all(kind for _, kind in ITEMS.values()))
+
+
+class TestShopChecks(WorldContents, InazumaEleven3TestBase):
+    options = {"shop_checks": 8}
+
+    def test_contents(self) -> None:
+        self.check_locations_and_pool()
+
+    def test_shop_locations(self) -> None:
+        names = {location.name for location in self.multiworld.get_locations(self.player)}
+        self.assertIn("G-Mart - Inazuma - Buy Milk", names)
+        for name in included_shop_goods(10, 8):
+            self.assertFalse(self.world.get_location(name).item_rule(self.world.create_item("Map of Nara")))

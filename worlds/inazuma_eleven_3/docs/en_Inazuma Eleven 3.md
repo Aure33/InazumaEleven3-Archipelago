@@ -23,6 +23,8 @@ locations yet.
 - **Experience Multiplier**: the experience your players gain is multiplied (x1.25 to x5). Connect the client
   before playing: if experience was already gained since the game started, it applies after a restart.
 
+- **Shop Checks**: the first purchase of the cheapest goods of each shop sends a check (the client must be running).
+
 ## What is the goal?
 
 The end of the chapter set by **Goal Chapter** (10, the default, is the whole story: beat Little Gigantes).

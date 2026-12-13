@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING
 
 from rule_builder.rules import Has, HasAll, HasAny
 
-from .locations import VICTORY, included_chests
+from .locations import VICTORY, included_chests, included_shop_goods
 
 if TYPE_CHECKING:
     from . import InazumaEleven3World
@@ -22,4 +22,10 @@ def set_all_rules(world: InazumaEleven3World) -> None:
         if rules:
             rule = rules[0] if len(rules) == 1 else rules[0] & rules[1]
             world.set_rule(world.get_location(data.name), rule)
+    for name, good in included_shop_goods(world.options.goal_chapter.value, world.options.shop_checks.value).items():
+        location = world.get_location(name)
+        # Nothing needed to go on is placed in a shop: when each good goes on sale is not verified.
+        location.item_rule = lambda item: not item.advancement
+        if good.region_maps:
+            world.set_rule(location, HasAny(*good.region_maps))
     world.set_completion_rule(Has(VICTORY))

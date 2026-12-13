@@ -20,7 +20,8 @@ from . import ram
 from .experience import exp_word, needs_patch
 from .items import GAME_NAME, ITEM_NAME_TO_ID
 from .location_data import CHESTS, ITEMS, POINTS, STORY_MATCHES
-from .locations import CHAPTER_ID_BASE, CHEST_ID_BASE, LAST_CHAPTER, LOCATION_NAME_TO_ID, chapter_end_step
+from .locations import (CHAPTER_ID_BASE, CHEST_ID_BASE, LAST_CHAPTER, LOCATION_NAME_TO_ID, SHOP_GOODS,
+                        chapter_end_step)
 from .rom import PATCH_FILE_ENDING
 
 if TYPE_CHECKING:
@@ -134,6 +135,15 @@ def key_quantities(inventory: bytes, received_ids: list[int]) -> dict[int, int]:
     return {key: received_ids.count(key) for key in sorted(DOOR_KEY_IDS) if inventory[key] != received_ids.count(key)}
 
 
+SHOP_LOCATIONS = {LOCATION_NAME_TO_ID[name]: good for name, good in SHOP_GOODS.items()}
+"""Shop location -> the good to buy (option shop_checks)."""
+
+
+def bought(price: int, spent: int, added: int) -> bool:
+    """Whether a good was bought between two readings, from the points spent and the quantity added."""
+    return 0 < price <= spent and added > 0
+
+
 def points_addresses() -> dict[str, int]:
     return {"Prestige Points": ram.PRESTIGE_POINTS, "Friendship Points": ram.FRIENDSHIP_POINTS}
 
@@ -196,6 +206,7 @@ class InazumaEleven3Client(BizHawkClient):
             await self.set_exp_multiplier(ctx)
             await self.send_to_tracker(ctx, snapshot)
             snapshot = await self.take_back_original_items(ctx, snapshot)
+            snapshot = await self.check_shops(ctx, snapshot)
             goal_step = (ctx.slot_data or {}).get("goal_story_step", 0)
             if not ctx.finished_game and goal_step and snapshot.story_step >= goal_step:
                 await ctx.send_msgs([{"cmd": "StatusUpdate", "status": ClientStatus.CLIENT_GOAL}])
@@ -265,6 +276,34 @@ class InazumaEleven3Client(BizHawkClient):
             return snapshot
         self.pending = [number for number in self.pending if number not in taken]
         return snapshot._replace(inventory=bytes(inventory), points=points)
+
+    async def check_shops(self, ctx: BizHawkClientContext, snapshot: Snapshot) -> Snapshot:
+        """Send the check of a good bought since the last pass in this room, and take one copy back. A purchase is the
+        good added to the bag while Prestige Points are spent; one made with the client closed does not count."""
+        before = self.previous
+        if before is None or before.map_code != snapshot.map_code:
+            return snapshot
+        spent = before.points["Prestige Points"] - snapshot.points["Prestige Points"]
+        room = snapshot.map_code.rstrip(b"\0").decode("ascii", "replace")
+        done = ctx.checked_locations | ctx.locations_checked
+        inventory = bytearray(snapshot.inventory)
+        for location_id in sorted(ctx.server_locations - done):
+            good = SHOP_LOCATIONS.get(location_id)
+            if good is None or good.map != room:
+                continue
+            item = good.item
+            if not bought(good.price, spent, inventory[item] - before.inventory[item]):
+                continue
+            slot = ram.INVENTORY + item
+            if not await bizhawk.guarded_write(ctx.bizhawk_ctx, [(slot, [inventory[item] - 1], ram.FCRAM)],
+                                               [(slot, [inventory[item]], ram.FCRAM),
+                                                (ram.CURRENT_MAP, snapshot.map_code, ram.FCRAM)]):
+                continue
+            inventory[item] -= 1
+            spent -= good.price  # one purchase pays for one check
+            ctx.locations_checked.add(location_id)
+            await ctx.check_locations({location_id})
+        return snapshot._replace(inventory=bytes(inventory))
 
     async def give_items(self, ctx: BizHawkClientContext, snapshot: Snapshot) -> Snapshot:
         """Add every item received since the last time and store how many were given in the save."""
