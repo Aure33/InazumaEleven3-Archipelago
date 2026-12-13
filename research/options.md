@@ -10,7 +10,7 @@ chacune ; les détails de chaque option sont **à valider** au moment de son iss
 | `shop_checks` | fait, essayé dans une boutique (C44) | renommer les articles (une écriture ne suffit pas, C47 : il faut intervenir dans le code) (boutiques dans le pack : faites) |
 | `progressive_chapters` | à faire (prévu activé par défaut, D19) | un point d'attente sûr par chapitre : demande de jouer chaque début de chapitre |
 | Dons de l'histoire (lieux) | à faire (prévus dans la v1, D17) | 22 dons (`story_flow.md`) ; reprendre l'objet d'origine sans toucher aux objets de quête ; voir un don en jeu |
-| `death_link` + `death_link_penalty` | à faire | chrono, notre score et fin de match trouvés (C46) ; reste le score adverse (voir un but encaissé) et des scores serrés |
+| `death_link` + `death_link_penalty` | à faire | chrono, notre score et fin de match trouvés (C46) ; écrire le chrono à 15:00 fait perdre (C49, piste pour infliger le DeathLink) ; reste à reconnaître une défaite, le score adverse et des scores serrés |
 | `friendly_matches` + `friendly_match_grades` | à faire | parcours de compétition : où le jeu range victoires et notes |
 | `challenge_wins` | à faire | compteur de Défis gagnés dans la sauvegarde |
 | `recruits` + `special_recruits` | à faire | liste des amis en sauvegarde (fiches de 0x6C octets, C35) et lieux de recrutement |
