@@ -88,8 +88,10 @@ Premier regard sur les ROM : [research/etude_rom.md](research/etude_rom.md). Dé
     traduit : toute modification de code doit précéder la 1re exécution (C37).
   - **Vrai coffre, coffre hors ligne, français et *Bomb Blast* vus en réel** (C39–C41, `walk.py`) : les quatre
     points du jalon M4 sont vérifiés.
-  - **À faire ensuite** : reste de #16 (autres options), fin de #10 (matchs, défis), #14 (histoire entière), puis
-    M6–M8.
+  - **Fait aussi** (2026-12-13, travail seul) : `.apie3` réparé et essayé, les trois cartouches essayées avec le
+    client (C42, C43, #13 fini) ; option `shop_checks` faite et essayée (C44, D33, sans renommage des articles).
+  - **À faire ensuite** : reste de #16 (voir les issues par option), fin de #10 (matchs, défis), #14 (histoire
+    entière), puis M6–M8.
 
 ## Gestion de projet
 - Kanban : <https://github.com/users/Aure33/projects/5>.
