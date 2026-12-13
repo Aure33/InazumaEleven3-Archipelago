@@ -18,6 +18,11 @@ locations yet.
 - The **door keys** (Club room key, Gym key, Sweet shop key, Laboratory key): the game checks them in the bag at a
   locked door.
 
+## Other options
+
+- **Experience Multiplier**: the experience your players gain is multiplied (x1.25 to x5). Connect the client
+  before playing: if experience was already gained since the game started, it applies after a restart.
+
 ## What is the goal?
 
 The end of the chapter set by **Goal Chapter** (10, the default, is the whole story: beat Little Gigantes).
