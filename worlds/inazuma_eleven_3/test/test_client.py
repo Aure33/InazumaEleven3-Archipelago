@@ -1,5 +1,7 @@
 from unittest import TestCase
 
+from worlds.LauncherComponents import components
+
 from .. import ram
 from ..client import (CHEST_CONTENTS, DOOR_KEY_IDS, STORY_STEPS, Snapshot, chest_opened, done_locations, in_game,
                       key_quantities, newly_opened, received_writes, release_of, tracker_keys,
@@ -40,6 +42,10 @@ class TestClient(TestCase):
         self.assertTrue(needs_patch(exp_word(200), 100))  # a seed without the option after one with it
         self.assertFalse(needs_patch(exp_word(200), 200))
         self.assertFalse(needs_patch(bytes(4), 200))  # unknown code is left alone
+
+    def test_launcher_opens_the_patch(self) -> None:
+        client = next(component for component in components if component.display_name == "BizHawk Client")
+        self.assertIn(".apie3", client.file_identifier.suffixes)
 
     def test_in_game(self) -> None:
         self.assertTrue(in_game(b"mr88b41\0"))
