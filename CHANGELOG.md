@@ -6,7 +6,7 @@ This file lists the notable changes to the world. Versions follow `world_version
 ## Unreleased
 
 - Option **Shop Checks** (0 to 8 goods per shop): the first purchase of a good sends a check (tried in one shop). The
-  shop does not show what it sends yet, and the PopTracker pack does not list shops.
+  shop does not show what it sends yet. The PopTracker pack has a **Shops** tab.
 - Fixed: the Launcher did not recognise the `.apie3` file.
 - Option **Experience Multiplier** (x1.25 to x5): the client multiplies the experience your players gain. Connect the client
   before playing: a change made after experience was already gained waits until the game is restarted.
