@@ -1,6 +1,7 @@
 """Check that the built PopTracker pack has the same locations, ids and logic as the world (issue #15).
 
-For each goal chapter, the locations the pack shows are compared with the world's. Then, for each of the 512 sets of
+For each goal chapter (with every shop check, then with none and three), the locations the pack shows are compared with
+the world's. Then, for each of the 512 sets of
 keys and region maps, the locations the world can reach are compared with the ones the pack shows as available, with
 the story chapter set to the goal (PopTracker rules: any rule of the list, each rule a comma-separated list of codes that
 are all needed). Also checked: the location ids of scripts/mapping.lua and the item codes.
@@ -28,6 +29,7 @@ from test.general import setup_multiworld
 from worlds.inazuma_eleven_3 import InazumaEleven3World
 from worlds.inazuma_eleven_3.items import ITEM_NAME_TO_ID, PROGRESSION_ITEMS
 from worlds.inazuma_eleven_3.locations import LOCATION_NAME_TO_ID
+from worlds.inazuma_eleven_3.options import ShopChecks
 
 Counts = dict[str, int]
 
@@ -82,13 +84,15 @@ def main() -> int:
 
     checked = 0
     for goal in range(1, 11):
-        multiworld = setup_multiworld(InazumaEleven3World, options={"goal_chapter": goal})
-        world_names = {location.name for location in multiworld.get_locations(1) if location.address is not None}
-        base = {"goalch": goal, "chapter": goal}
-        shown = {name for name, entry in locations.items() if rules_met(entry.get("visibility_rules", []), base)}
-        if shown != world_names:
-            errors.append(f"goal {goal}: shown, not in the world: {sorted(shown - world_names)}; "
-                          f"in the world, hidden: {sorted(world_names - shown)}")
+        for shop_checks in (0, 3, ShopChecks.range_end):  # the last one is kept for the logic below
+            multiworld = setup_multiworld(InazumaEleven3World,
+                                          options={"goal_chapter": goal, "shop_checks": shop_checks})
+            world_names = {location.name for location in multiworld.get_locations(1) if location.address is not None}
+            base = {"goalch": goal, "chapter": goal, "shopn": shop_checks}
+            shown = {name for name, entry in locations.items() if rules_met(entry.get("visibility_rules", []), base)}
+            if shown != world_names:
+                errors.append(f"goal {goal}, shop_checks {shop_checks}: shown, not in the world: "
+                              f"{sorted(shown - world_names)}; in the world, hidden: {sorted(world_names - shown)}")
         for size in range(len(PROGRESSION_ITEMS) + 1):
             for keys in itertools.combinations(sorted(PROGRESSION_ITEMS), size):
                 state = CollectionState(multiworld)

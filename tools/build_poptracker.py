@@ -1,14 +1,15 @@
 """Build the PopTracker pack of the world from its own data, so the two never diverge (issue #15).
 
 The pack has one tab per area with a card per room (its chests are pins), a Story tab with the story matches and the end
-of each chapter, and the progression items (door keys and region maps). Chest positions on the room maps are not known
+of each chapter, a Shops tab with a card per shop (option shop_checks: one pin per good that is a location), and the
+progression items (door keys and region maps). Chest positions on the room maps are not known
 yet (research/decisions.md, C17: the map object records hold no position), so the pins of a card stand in a row, in the
 order of the chest numbers: hover a pin to read its name.
 
 Logic: the same as rules.py, location by location (door keys, region maps), plus the story chapter the player has
 reached (the client stores it in the server's data storage, client.tracker_keys). Autotracking uses the Archipelago
 connection of PopTracker: received items and checked locations come from the server, slot_data gives the goal chapter
-(later locations are hidden).
+(later locations are hidden) and shop_checks (the goods that are not locations are hidden).
 
 Run with the Python of the Archipelago clone (it imports the world):
     ~/Coding/ArchipelagoRom/Archipelago/.venv/bin/python tools/build_poptracker.py [--deploy <PopTracker packs folder>]
@@ -22,6 +23,7 @@ import shutil
 import sys
 from collections import defaultdict
 from pathlib import Path
+from typing import NamedTuple
 
 REPO = Path(__file__).resolve().parent.parent
 ARCHIPELAGO = Path(os.environ.get("ARCHIPELAGO", Path.home() / "Coding/ArchipelagoRom/Archipelago"))
@@ -31,8 +33,9 @@ from PIL import Image, ImageDraw, ImageFont
 
 from worlds.inazuma_eleven_3.client import tracker_keys
 from worlds.inazuma_eleven_3.items import GAME_NAME, ITEM_NAME_TO_ID, PROGRESSION_ITEMS
-from worlds.inazuma_eleven_3.location_data import CHESTS, STORY_MATCHES, ChestData
-from worlds.inazuma_eleven_3.locations import LAST_CHAPTER, LOCATION_NAME_TO_ID, chapter_name
+from worlds.inazuma_eleven_3.location_data import CHESTS, SHOPS, STORY_MATCHES, ChestData
+from worlds.inazuma_eleven_3.locations import LAST_CHAPTER, LOCATION_NAME_TO_ID, SHOP_GOODS, chapter_name
+from worlds.inazuma_eleven_3.options import ShopChecks
 
 OUT = REPO / "build/poptracker/inazuma_eleven_3"
 VERSION = json.loads((REPO / "worlds/inazuma_eleven_3/archipelago.json").read_text())["world_version"]
@@ -55,6 +58,7 @@ BOARDS = (("Inazuma Town", ("mr01", "mr02")), ("Raimon and Schools", ("mr03", "m
           ("Stadium Ports", ("mr29", "mr30", "mr31", "mr32", "mr33")), ("Other", ("mr88",)))
 COLUMNS, CARD_W, TITLE_H, GAP, PIN, PINS_PER_ROW, ROW_H = 3, 360, 30, 14, 20, 12, 28
 STORY_COLUMNS, STORY_W, STORY_H = 2, 420, 170
+SHOP_COLUMNS = 4
 
 
 def font(size: int) -> ImageFont.FreeTypeFont | ImageFont.ImageFont:
@@ -80,13 +84,21 @@ def pin_spot(x: int, y: int, index: int) -> tuple[int, int]:
     return x + 14 + (index % PINS_PER_ROW) * (PIN + 8), y + TITLE_H + 6 + PIN // 2 + (index // PINS_PER_ROW) * ROW_H
 
 
-def build_board(rooms: dict[str, list[ChestData]]) -> tuple[Image.Image, dict[str, tuple[int, int]]]:
-    """A card per room in columns (each card goes to the shortest column), and the pin spot of every chest."""
+class Pin(NamedTuple):
+    """One location on a card: a chest of a room, or a good of a shop."""
+    name: str
+    chapter: int
+    order: int
+
+
+def build_board(rooms: dict[str, list[Pin]], titles: dict[str, str],
+                max_columns: int = COLUMNS) -> tuple[Image.Image, dict[str, tuple[int, int]]]:
+    """A card per room in columns (each card goes to the shortest column), and the pin spot of every location."""
     cards = []
-    for map_code, chests in sorted(rooms.items(), key=lambda item: (min(d.chapter for d in item[1]), item[0])):
-        rows = -(-len(chests) // PINS_PER_ROW)
-        cards.append((map_code, sorted(chests, key=lambda d: d.number), TITLE_H + rows * ROW_H + 14))
-    columns = min(COLUMNS, len(cards))
+    for key, pins in sorted(rooms.items(), key=lambda item: (min(d.chapter for d in item[1]), item[0])):
+        rows = -(-len(pins) // PINS_PER_ROW)
+        cards.append((key, sorted(pins, key=lambda d: d.order), TITLE_H + rows * ROW_H + 14))
+    columns = min(max_columns, len(cards))
     heights = [GAP] * columns
     placed = []
     for card in cards:
@@ -96,12 +108,12 @@ def build_board(rooms: dict[str, list[ChestData]]) -> tuple[Image.Image, dict[st
     canvas = Image.new("RGB", (GAP + columns * (CARD_W + GAP), max(heights)), BACKGROUND)
     draw = ImageDraw.Draw(canvas)
     spots: dict[str, tuple[int, int]] = {}
-    for (map_code, chests, height), x, y in placed:
+    for (key, pins, height), x, y in placed:
         draw.rounded_rectangle((x, y, x + CARD_W, y + height), radius=8, outline=(90, 90, 110), width=2)
-        draw.text((x + 10, y + 7), place_of(chests[0]), font=font(15), fill=GOLD)
-        draw.text((x + CARD_W - 10, y + 8), f"Ch. {min(d.chapter for d in chests)}", font=font(13), fill=WHITE,
+        draw.text((x + 10, y + 7), titles[key], font=font(15), fill=GOLD)
+        draw.text((x + CARD_W - 10, y + 8), f"Ch. {min(d.chapter for d in pins)}", font=font(13), fill=WHITE,
                   anchor="ra")
-        for index, data in enumerate(chests):
+        for index, data in enumerate(pins):
             spots[data.name] = pin_spot(x, y, index)
     return canvas, spots
 
@@ -134,11 +146,11 @@ def item_icon(colour: tuple[int, int, int], label: str, size: int = 26) -> Image
 
 
 def location(name: str, chapter: int, rules: list[list[str]], map_name: str, spot: tuple[int, int],
-             goal: int | None = None) -> dict:
+             goal: int | None = None, shown: tuple[str, ...] = ()) -> dict:
     """`rules`: alternatives (any one opens it), each a list of item codes that are all needed; `goal`: the first goal
-    chapter that includes the location (its chapter by default)."""
+    chapter that includes the location (its chapter by default); `shown`: other codes needed to show it."""
     access = [",".join([f"chapter:{chapter}", *codes]) for codes in rules or [[]]]
-    return {"name": name, "access_rules": access, "visibility_rules": [f"goalch:{goal or chapter}"],
+    return {"name": name, "access_rules": access, "visibility_rules": [",".join([f"goalch:{goal or chapter}", *shown])],
             "sections": [{"name": "Item", "item_count": 1}],
             "map_locations": [{"map": map_name, "x": spot[0], "y": spot[1]}]}
 
@@ -162,7 +174,10 @@ def build() -> None:
         rooms_by_board[board_of(data.map)][data.map].append(data)
     maps, locations, mapping = [], [], {}
     for title, _ in BOARDS:
-        canvas, spots = build_board(rooms_by_board[title])
+        rooms = rooms_by_board[title]
+        canvas, spots = build_board(
+            {code: [Pin(d.name, d.chapter, d.number) for d in chests] for code, chests in rooms.items()},
+            {code: place_of(chests[0]) for code, chests in rooms.items()})
         canvas.save(OUT / f"images/maps/{map_id(title)}.png")
         maps.append({"name": map_id(title), "location_size": PIN, "location_border_thickness": 3,
                      "img": f"images/maps/{map_id(title)}.png"})
@@ -181,16 +196,30 @@ def build() -> None:
     for chapter in range(1, LAST_CHAPTER):  # a chapter's end is a location only when the goal comes after it
         locations.append(location(chapter_name(chapter), chapter, [[]], "story", story_spot(chapter, 1, 0),
                                   goal=chapter + 1))
+    shops = {shop.number: shop for shop in SHOPS}
+    goods: dict[str, list[Pin]] = defaultdict(list)
+    for name, good in SHOP_GOODS.items():
+        goods[f"{good.shop:03d}"].append(Pin(name, good.chapter, good.rank))
+    canvas, spots = build_board(goods, {f"{number:03d}": shop.name for number, shop in shops.items() if shop.goods},
+                                SHOP_COLUMNS)
+    canvas.save(OUT / "images/maps/shops.png")
+    maps.append({"name": "shops", "location_size": PIN, "location_border_thickness": 3, "img": "images/maps/shops.png"})
+    for name, good in SHOP_GOODS.items():
+        rules = [[KEYS[region_map][0]] for region_map in good.region_maps]
+        locations.append(location(name, good.chapter, rules, "shops", spots[name],
+                                  shown=(f"shopn:{good.rank + 1}",)))
     for entry in locations:
         mapping[LOCATION_NAME_TO_ID[entry["name"]]] = f"@{entry['name']}/Item"
     expected = {LOCATION_NAME_TO_ID[data.name] for data in CHESTS}
     expected |= {LOCATION_NAME_TO_ID[m.name] for m in STORY_MATCHES}
     expected |= {LOCATION_NAME_TO_ID[chapter_name(c)] for c in range(1, LAST_CHAPTER)}
+    expected |= {LOCATION_NAME_TO_ID[name] for name in SHOP_GOODS}
     assert set(mapping) == expected, "every location of the world must be in the pack"
 
     for name, (code, colour, label) in KEYS.items():
         item_icon(colour, label).save(OUT / f"images/items/{code}.png")
     item_icon((200, 160, 60), "Ch", 24).save(OUT / "images/items/chapter.png")
+    item_icon((60, 130, 90), "Sh", 24).save(OUT / "images/items/shopchecks.png")
     item_icon((90, 90, 100), "Map", 20).save(OUT / "images/items/followmap.png")
     Image.new("RGBA", (8, 8), (0, 0, 0, 0)).save(OUT / "images/items/switch.png")
     # A one-stage progressive item that loops: a left click turns the key on and off (a toggle only turns off with a
@@ -203,13 +232,16 @@ def build() -> None:
          "min_quantity": 1, "max_quantity": LAST_CHAPTER, "initial_quantity": 1},
         {"name": "Goal chapter", "type": "consumable", "codes": "goalch", "img": "images/items/switch.png",
          "max_quantity": LAST_CHAPTER, "initial_quantity": LAST_CHAPTER},
+        {"name": "Shop checks per shop (option shop_checks)", "type": "consumable", "codes": "shopn",
+         "img": "images/items/shopchecks.png", "max_quantity": ShopChecks.range_end, "initial_quantity": 0},
         {"name": "Map (open the tab of the area you are in)", "type": "toggle", "codes": "followmap",
          "img": "images/items/followmap.png", "initial_active_state": True},
     ]
 
     tabs = [{"title": "Story", "content": {"type": "map", "maps": ["story"]}}]
     tabs += [{"title": title, "content": {"type": "map", "maps": [map_id(title)]}} for title, _ in BOARDS]
-    grid = [["chapter", *(code for code, _, _ in KEYS.values()), "followmap"]]
+    tabs.append({"title": "Shops", "content": {"type": "map", "maps": ["shops"]}})
+    grid = [["chapter", *(code for code, _, _ in KEYS.values()), "shopn", "followmap"]]
     files = {
         "manifest.json": {
             "name": "Inazuma Eleven 3 Archipelago", "game_name": GAME_NAME, "package_uid": "ap_inazuma_eleven_3",
@@ -267,6 +299,7 @@ function onClear(slot_data)
         if section then section.AvailableChestCount = section.ChestCount end
     end
     if slot_data["goal_chapter"] ~= nil then set_count("goalch", slot_data["goal_chapter"]) end
+    set_count("shopn", slot_data["shop_checks"] or 0)
     set_count("chapter", 1)
     -- Current map and chapter, stored by the client.
     local suffix = Archipelago.TeamNumber .. "_" .. Archipelago.PlayerNumber
