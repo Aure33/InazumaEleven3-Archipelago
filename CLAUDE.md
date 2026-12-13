@@ -83,10 +83,10 @@ Premier regard sur les ROM : [research/etude_rom.md](research/etude_rom.md). Dé
   - **#13 en partie** : client minimal essayé en réel (C28, D29) ; `.apie3` fait (D31, patch vide qui copie la ROM de 2 Gio, choix de l'utilisateur).
   - **#14 en partie** : 200 seeds sur 200, essai réel jusqu'à l'objectif du chapitre 10 en écrivant l'étape de l'histoire (C29) ; l'histoire n'est pas encore jouée pour de vrai.
   - **Mark débloqué** (C34) : histoire jouée pour de vrai jusqu'à l'étape 10500, match 36 gagné (`minimap.py`).
-  - **#16 en cours** : expérience trouvée (FCRAM 0x12BFF80 + 0x6C × joueur, niveau à +0x4A, C35) ; routine du
-    gain trouvée et option `exp_multiplier` écrite (C36, D32), **pas essayée en jeu** (PR non fusionnée).
-  - **À faire ensuite** : #16, fin de #10 (un vrai coffre ouvert, matchs, défis), fin de #13 (rechargement sans
-    doublon), #14 (histoire entière), puis M6–M8.
+  - **#16 en cours** : expérience trouvée (FCRAM 0x12BFF80 + 0x6C × joueur, niveau à +0x4A, C35) ; option
+    `exp_multiplier` faite et essayée (C36, C37, D32 ; pas vue sur un vrai match). Le cœur Encore garde le code
+    traduit : toute modification de code doit précéder la 1re exécution (C37).
+  - **À faire ensuite** : reste de #16 (autres options), fin de #10 (un vrai coffre ouvert, matchs, défis), #13 (rechargement sans doublon vu, C38), #14 (histoire entière), puis M6–M8.
 
 ## Gestion de projet
 - Kanban : <https://github.com/users/Aure33/projects/5>.

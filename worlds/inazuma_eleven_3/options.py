@@ -19,6 +19,7 @@ class ExpMultiplier(Choice):
     """
     Multiplies the experience your players gain: x1 (the game as it is), x1_25, x1_5, x2, x3, x4 or x5. Parts of a
     point are lost (x1_25 on 9 points gives 11). The screen that announces the gain may still show the normal amount.
+    Connect the client before playing: otherwise it only applies once the game is restarted.
     """
 
     display_name = "Experience Multiplier"

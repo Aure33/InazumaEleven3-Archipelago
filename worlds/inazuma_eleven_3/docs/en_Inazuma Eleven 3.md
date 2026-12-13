@@ -20,7 +20,8 @@ locations yet.
 
 ## Other options
 
-- **Experience Multiplier**: the experience your players gain is multiplied (x1.25 to x5).
+- **Experience Multiplier**: the experience your players gain is multiplied (x1.25 to x5). Connect the client
+  before playing: if experience was already gained since the game started, it applies after a restart.
 
 ## What is the goal?
 
