@@ -11,10 +11,12 @@ par une scène annexe n'est pas un lieu (D22, D24) ; un coffre d'une région ouv
 """
 from __future__ import annotations
 
+import struct
 import sys
 from collections import Counter
 
 from extract_rom_data import AFTER_ENDING, CATEGORIES, REPO, Rom
+from level5 import unscramble
 from rom3ds import Game
 from story_steps import STORY_MATCHES, Story
 
@@ -28,6 +30,55 @@ DOOR_KEYS = (77, 78, 79, 80)
 TOKENS = (97, 98, 99)
 POINT_ITEMS = {512: "Friendship Points", 513: "Prestige Points"}
 LAST_CHAPTER = 10
+ITEM_SIZE = 44
+"""item.dat : 44 octets par objet, brouillés (C8) ; prix u16 à +32."""
+SHOP_LINK_BASE = 400
+"""0x4021 (8, 400 + n°) dans le script d'une carte : le comptoir de la boutique n° de shop.dat."""
+SHOP_GOODS = 8
+"""Articles retenus par boutique, les moins chers d'abord (option shop_checks)."""
+
+
+def region_maps_needed(rom: Rom, code: str, region_maps: dict[str, int]) -> tuple[str, ...] | None:
+    """Cartes de région qui ouvrent la région de `code` ; None si elle s'ouvre par une scène annexe (D24)."""
+    requirement = rom.region_requirements.get(code, "")
+    if not requirement:
+        return ()
+    needed = tuple(sorted(requirement.split(", ")))
+    return needed if all(part in region_maps for part in needed) else None
+
+
+def shop_rows(rom: Rom, region_maps: dict[str, int]) -> list[tuple]:
+    """Les boutiques à comptoir d'un lieu de l'histoire : (n°, pièce, nom, chapitre, cartes de région, articles).
+    Les cartes de région et les clés vendues ne sont pas des articles à chercher (progression, D23)."""
+    data = rom.get("logic/item.dat", "en")
+
+    def price(number: int) -> int:
+        return struct.unpack_from("<H", unscramble(data[number * ITEM_SIZE:(number + 1) * ITEM_SIZE]), 32)[0]
+
+    rooms = {}
+    for code, (instructions, _) in sorted(rom.map_scripts.items()):
+        for instruction in instructions:
+            if instruction.opcode == 0x4021 and instruction.args[:1] and instruction.args[0] == 8:
+                rooms[instruction.args[1] - SHOP_LINK_BASE] = code
+    names = rom.shop_names["en"]
+    named: Counter[str] = Counter()
+    rows = []
+    for number, room in sorted(rooms.items()):
+        maps_needed = region_maps_needed(rom, room, region_maps)
+        if maps_needed is None:
+            continue
+        chapter = rom.map_chapters.get(room, (None, ""))[0]
+        if maps_needed:
+            chapter = chapter if chapter is not None and chapter < AFTER_ENDING else 1
+        elif chapter is None or not 1 <= chapter <= LAST_CHAPTER:
+            continue
+        goods = sorted({item for item in rom.shops.get(number, []) if item not in REGION_MAPS + DOOR_KEYS},
+                       key=lambda item: (price(item), item))[:SHOP_GOODS]
+        named[names[number]] += 1
+        title = names[number] + (f" {named[names[number]]}" if named[names[number]] > 1 else "")
+        rows.append((number, room, title, chapter, maps_needed,
+                     tuple((item, price(item), rom.items["en"][item].name) for item in goods)))
+    return rows
 
 
 def kind_of(number: int, category: int) -> str:
@@ -131,6 +182,18 @@ def build(rom: Rom, story: Story) -> str:
         '    """Region maps that open the chest\'s region on the Japan map (any of them); empty if the story opens it."""',
         "",
         "",
+        "class ShopData(NamedTuple):",
+        "    number: int",
+        '    """Line of the shop in shop.dat."""',
+        "    map: str",
+        '    """The room of its counter."""',
+        "    name: str",
+        "    chapter: int",
+        "    region_maps: tuple[str, ...]",
+        "    goods: tuple[tuple[int, int, str], ...]",
+        '    """(item number, price in Prestige Points, name), cheapest first."""',
+        "",
+        "",
         "class MatchData(NamedTuple):",
         "    name: str",
         "    number: int",
@@ -153,6 +216,12 @@ def build(rom: Rom, story: Story) -> str:
         "CHESTS: tuple[ChestData, ...] = (",
         *[f"    ChestData({name!r}, {number}, {code!r}, {chapter}, {contents!r}, {keys!r}, {maps!r}),"
           for name, number, code, chapter, contents, keys, maps in chest_rows],
+        ")",
+        "",
+        "SHOPS: tuple[ShopData, ...] = (",
+        *[line for number, room, title, chapter, maps, goods in shop_rows(rom, region_maps)
+          for line in (f"    ShopData({number}, {room!r}, {title!r}, {chapter}, {maps!r}, (",
+                       *[f"        ({item}, {price}, {name!r})," for item, price, name in goods], "    )),")],
         ")",
         "",
         "STORY_MATCHES: tuple[MatchData, ...] = (",
