@@ -240,18 +240,18 @@ SPOTS = {"mr07b03": (148, 110), "mr02b08": (208, 135), "mr02b05": (65, 108), "mr
          "mr02b15": (36, 32), "mr20b05": (248, 62), "mr20b01": (240, 197),
          "mr20b04": (93, 108), "mr20b06": (43, 193), "mr02b02": (285, 189),
          "mr01b07": (125, 92), "mr21b04": (215, 180), "mr21b02": (100, 123), "mr21b03": (273, 76), "mr22b02": (241, 152),
-         "mr23b01": (165, 176)}
+         "mr23b01": (165, 176), "mr25b01": (223, 195), "mr24b04": (159, 55)}
 """Lieux des cartes générales (stylet). Inazuma : Raimon, Shopping Area, Mark’s Street, River Bank, Hidden Hill
 (visible à partir de l'étape 20800), la tour (vue à 40700), l’hôpital (41100) ; Tokyo : Fédération de football, aéroport, stade FF (étape 21850)."""
 
 
-ISLAND = {"central": (147, 122), "camp japonais": (160, 183), "camp anglais": (228, 143)}
+ISLAND = {"central": (147, 122), "camp japonais": (160, 183), "camp anglais": (228, 143), "camp argentin": (215, 100), "camp italien": (80, 150)}
 """Liocott : points des quartiers sur la carte de l'île (stylet)."""
 
 
 def page(map_code: str) -> str:
-    """Carte générale d'une carte : « tokyo » (mr20…), un quartier de Liocott (mr21… à mr23…) ou « inazuma »."""
-    areas = {"mr20": "tokyo", "mr21": "central", "mr22": "camp japonais", "mr23": "camp anglais"}
+    """Carte générale d'une carte : « tokyo » (mr20…), un quartier de Liocott (mr21… à mr25…) ou « inazuma »."""
+    areas = {"mr20": "tokyo", "mr21": "central", "mr22": "camp japonais", "mr23": "camp anglais", "mr24": "camp italien", "mr25": "camp argentin"}
     return areas.get(map_code[:4], "inazuma")
 
 
@@ -350,6 +350,12 @@ EXTRA_LINKS = [("mr22b02", ("mr22i03", "porte", 21.6, -14.5))]
 """Portes que la lecture des scripts ne donne pas, vues en jeu (dortoir japonais de Liocott)."""
 
 
+WAYPOINTS = {("mr22b02", "mr22i03"): [(33.0, -2.5), (25.0, -3.0), (21.6, -7.0)],
+             ("mr22i03", "mr22b02"): [(13.0, -3.0), (9.0, -3.0), (7.0, 2.0), (2.0, 5.0), (1.0, 9.0)]}
+"""Points à passer avant un passage : tout droit, le chemin vers le dortoir japonais sort sur la carte générale, et celui qui en sort bute sur un
+mur."""
+
+
 @cache
 def links() -> dict[str, list[tuple[str, str, float, float]]]:
     """Carte → [(carte d'arrivée, "sortie" ou "porte", x, z)] : sorties 0x4027 (position dans la commande, virgule
@@ -433,6 +439,8 @@ def travel(goal: str) -> dict:
             break
         _target, kind, x, z = hops[0]
         before = now["map"]
+        for point in WAYPOINTS.get((before, _target), []):
+            go(*point, reach=1.0, moves=60)
         now = go(x, z, reach=0.4 if kind == "sortie" else 2.0)
         if kind == "porte" and now["map"] == before and not now["busy"]:
             talk(x, z)
@@ -450,10 +458,8 @@ def travel(goal: str) -> dict:
 
 
 def side(event: int) -> bool:
-    """Scène annexe : bavardages (32018…, 32019…), conversations et matchs libres (32028…), zones interdites
-    (32029…)."""
-    return (32_018_000 <= event < 32_020_000 or 32_028_000 <= event < 32_030_000
-            or 32_038_000 <= event < 32_040_000)
+    """Scène annexe d'un chapitre : bavardages (320x8…, 320x9…), conversations et matchs libres, zones interdites."""
+    return 32_000_000 <= event < 32_100_000 and event // 1000 % 10 >= 8
 
 
 def auto(seconds: float = 480) -> str:
