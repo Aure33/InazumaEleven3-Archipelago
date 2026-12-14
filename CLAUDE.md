@@ -108,6 +108,8 @@ Premier regard sur les ROM : [research/etude_rom.md](research/etude_rom.md). Dé
     `ogre_ch06_04_suite`, `mr22b02`) ; parcours d'entraînement de Liocott sauté (52200 écrite).
   - **Histoire, nuit du 13 au 14** (#14, C60, C61) : chapitre 3 fini, chapitre 4 joué jusqu'à l'étape 40800 (état
     `ogre_ch04_07_suite`, `mr02b05`).
+  - **Histoire, 2026-12-14, suite** (#14, C66) : chapitre 6 jusqu'à l'étape 61800, devant le match contre l'Argentine
+    (`ogre_ch06_18_stade`) ; il ne se gagne pas en écrivant le score (défaite scénarisée) : il faut un vrai but.
   - **À faire ensuite** : reste de #16 (une issue par option, #45 à #51, état dans
     [research/options.md](research/options.md)), fin de #10 (score adverse, défis), #14 (histoire entière), puis
     M6–M8.
