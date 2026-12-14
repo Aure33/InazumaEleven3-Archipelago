@@ -9,7 +9,7 @@ known yet whether the player can go back to Japan).
 """
 from __future__ import annotations
 
-QUIET_STEPS = {2: 20150, 3: 30200}
+QUIET_STEPS = {2: 20150, 3: 30200, 4: 40200}
 """Chapter -> story step at which it waits."""
 
 

@@ -143,11 +143,13 @@ local function run_order(words)
         client.speedmode(tonumber(words[2]))
         note("speed " .. words[2] .. " ok")
     elseif order == "save" then
+        saving_by_order = true -- pas de photo de la mémoire (128 Mio) pour un état demandé par un ordre
         if tonumber(words[2]) then
             savestate.saveslot(tonumber(words[2]))
         else
             savestate.save(STATE_DIR .. words[2] .. ".State")
         end
+        saving_by_order = false
         note("save " .. words[2] .. " ok")
     elseif order == "load" then
         if tonumber(words[2]) then
@@ -252,6 +254,7 @@ end
 
 local photo_number = 0
 event.onsavestate(function()
+    if saving_by_order then return end
     photo_number = photo_number + 1
     dump(string.format("manuel_%02d", photo_number))
 end, "photo_memoire")

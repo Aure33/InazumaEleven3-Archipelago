@@ -100,6 +100,10 @@ def path(start: tuple[int, int], goal: tuple[int, int], closed: set, reach: floa
     return []
 
 
+NUDGES = ("Right", "Down", "Left", "Up")
+"""Croix directionnelle, pour se décoincer : contre un poteau ou un passant, le Circle Pad peut ne plus rien faire."""
+
+
 def go(x: float, z: float, reach: float = 1.0, moves: int = 90, verbose: bool = False) -> dict:
     """Marche jusqu'à moins de `reach` unités de (x, z). S'arrête si une scène commence ou si la carte change."""
     now = state()
@@ -109,6 +113,7 @@ def go(x: float, z: float, reach: float = 1.0, moves: int = 90, verbose: bool = 
         return round((point[0] - origin[0]) / CELL), round((point[1] - origin[1]) / CELL)
 
     closed: set = set()
+    stuck, nudges = 0, 0
     for number in range(moves):
         position = now["pos"]
         if now["busy"] or now["map"] != start_map or math.hypot(x - position[0], z - position[1]) <= reach:
@@ -136,6 +141,10 @@ def go(x: float, z: float, reach: float = 1.0, moves: int = 90, verbose: bool = 
                 return new
         elif moved < 0.25 and len(route) >= 2:
             closed.add((here, route[1]))
+        stuck = stuck + 1 if moved < 0.25 else 0
+        if stuck >= 4 and not new["busy"]:
+            new = state(f"press {NUDGES[nudges % len(NUDGES)]} 40", "wait 10")
+            stuck, nudges = 0, nudges + 1
         now = new
     return now
 
@@ -229,9 +238,9 @@ MAIN_MAP_LINK = 10
 """0x4021 (10, n°, …) : le passage d'une carte vers la carte générale (« Go to the main map? »)."""
 SPOTS = {"mr07b03": (148, 110), "mr02b08": (208, 135), "mr02b05": (65, 108), "mr02b04": (32, 224),
          "mr02b15": (36, 32), "mr20b05": (248, 62), "mr20b01": (240, 197),
-         "mr20b04": (93, 108), "mr20b06": (43, 193)}
+         "mr20b04": (93, 108), "mr20b06": (43, 193), "mr02b02": (285, 189)}
 """Lieux des cartes générales (stylet). Inazuma : Raimon, Shopping Area, Mark’s Street, River Bank, Hidden Hill
-(visible à partir de l'étape 20800) ; Tokyo : Fédération de football, aéroport, stade FF (étape 21850)."""
+(visible à partir de l'étape 20800), la tour (vue à 40700) ; Tokyo : Fédération de football, aéroport, stade FF (étape 21850)."""
 
 
 def page(map_code: str) -> str:
