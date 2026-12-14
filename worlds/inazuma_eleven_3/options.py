@@ -18,7 +18,7 @@ class GoalChapter(Range):
 class ProgressiveChapters(Toggle):
     """
     A new chapter waits for one more Progressive Chapter item. The chapter starts, then its story stops: you can walk
-    and travel as usual, but the next scene does not come until the item is received. For now only chapters 2 to 5
+    and travel as usual, but the next scene does not come until the item is received. For now only chapters 2 to 6
     wait. Play with the client connected: it is the client that holds and releases the story.
     """
 

@@ -239,19 +239,30 @@ MAIN_MAP_LINK = 10
 SPOTS = {"mr07b03": (148, 110), "mr02b08": (208, 135), "mr02b05": (65, 108), "mr02b04": (32, 224),
          "mr02b15": (36, 32), "mr20b05": (248, 62), "mr20b01": (240, 197),
          "mr20b04": (93, 108), "mr20b06": (43, 193), "mr02b02": (285, 189),
-         "mr01b07": (125, 92)}
+         "mr01b07": (125, 92), "mr21b04": (215, 180), "mr21b02": (100, 123), "mr21b03": (273, 76), "mr22b02": (241, 152),
+         "mr23b01": (165, 176)}
 """Lieux des cartes générales (stylet). Inazuma : Raimon, Shopping Area, Mark’s Street, River Bank, Hidden Hill
 (visible à partir de l'étape 20800), la tour (vue à 40700), l’hôpital (41100) ; Tokyo : Fédération de football, aéroport, stade FF (étape 21850)."""
 
 
+ISLAND = {"central": (147, 122), "camp japonais": (160, 183), "camp anglais": (228, 143)}
+"""Liocott : points des quartiers sur la carte de l'île (stylet)."""
+
+
 def page(map_code: str) -> str:
-    """Carte générale d'une carte : « tokyo » (mr20…) ou « inazuma »."""
-    return "tokyo" if map_code.startswith("mr20") else "inazuma"
+    """Carte générale d'une carte : « tokyo » (mr20…), un quartier de Liocott (mr21… à mr23…) ou « inazuma »."""
+    areas = {"mr20": "tokyo", "mr21": "central", "mr22": "camp japonais", "mr23": "camp anglais"}
+    return areas.get(map_code[:4], "inazuma")
 
 
 def turn_page(to: str) -> None:
     """D'une carte générale à l'autre : icône du Japon (stylet puis A), puis le curseur au Circle Pad (le stylet seul
     ne choisit pas toujours) et A."""
+    if to in ISLAND:  # d'un quartier de Liocott à l'autre : icône de l'île, puis le quartier
+        x, y = ISLAND[to]
+        call("touch 265 224 10", "wait 100", "press A 10", "wait 400", f"touch {x} {y} 10", "wait 100", "press A 10",
+             "wait 600")
+        return
     pad = "Circle_Pad_X=-100,Circle_Pad_Y=-60 20" if to == "tokyo" else "Circle_Pad_Y=127 10"
     call("touch 265 224 10", "wait 100", "press A 10", "wait 400", f"analog {pad}", "wait 40", "press A 10",
          "wait 400")
@@ -278,7 +289,7 @@ BUS_STEP = 30_000
 """À partir de cette étape, le passage vers la carte générale propose aussi le bus de l'équipe (vu à 30200)."""
 
 
-DEAD_EXITS = {("mr01b07", (23.5, 5.0))}
+DEAD_EXITS = {("mr01b07", (23.5, 5.0)), ("mr22b02", (8.840087890625, -17.080078125)), ("mr22b02", (35.5, -17.080078125))}
 """Passages vers la carte générale que le pilote ne sait pas atteindre (la grille latérale de l'hôpital)."""
 
 
@@ -335,6 +346,10 @@ def ask_main_map(exit_spot: tuple[float, float]) -> bool:
     return False
 
 
+EXTRA_LINKS = [("mr22b02", ("mr22i03", "porte", 21.6, -14.5))]
+"""Portes que la lecture des scripts ne donne pas, vues en jeu (dortoir japonais de Liocott)."""
+
+
 @cache
 def links() -> dict[str, list[tuple[str, str, float, float]]]:
     """Carte → [(carte d'arrivée, "sortie" ou "porte", x, z)] : sorties 0x4027 (position dans la commande, virgule
@@ -355,6 +370,8 @@ def links() -> dict[str, list[tuple[str, str, float, float]]]:
                 out.setdefault(code_name, []).append((target, "sortie", ins.args[0] / 4096, ins.args[2] / 4096))
             elif target and ins.opcode == data.OP_LINK and len(ins.args) == data.DOOR_ARGS and box:
                 out.setdefault(code_name, []).append((target, "porte", box[0], box[1]))
+    for code_name, link in EXTRA_LINKS:
+        out.setdefault(code_name, []).append(link)
     return out
 
 
