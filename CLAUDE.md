@@ -101,8 +101,10 @@ Premier regard sur les ROM : [research/etude_rom.md](research/etude_rom.md). Dé
     résolu, C53).
   - **Dons de l'histoire** (#46, C56) : 11 lieux, reprise des objets mélangés par le client ; White boots essayées en
     réel (C57), les autres dons pas vus.
-  - **`progressive_chapters`** (#45, C58) : codé et testé pour les ch. 2 et 3, désactivé par défaut, les deux
-    attentes essayées en réel (C59) ; ch. 4 à 10 à faire (l'histoire doit être jouée).
+  - **`progressive_chapters`** (#45, C58) : codé et testé pour les ch. 2 à 4, désactivé par défaut ; attentes des
+    ch. 2 et 3 essayées en réel (C59), ch. 4 (étape 40200, C61) vue à la télécommande seulement ; ch. 5 à 10 à faire.
+  - **Histoire, nuit du 13 au 14** (#14, C60, C61) : chapitre 3 fini, chapitre 4 joué jusqu'à l'étape 40800 (état
+    `ogre_ch04_07_suite`, `mr02b05`).
   - **À faire ensuite** : reste de #16 (une issue par option, #45 à #51, état dans
     [research/options.md](research/options.md)), fin de #10 (score adverse, défis), #14 (histoire entière), puis
     M6–M8.
