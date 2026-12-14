@@ -76,7 +76,7 @@ class TestProgressiveChapters(WorldContents, InazumaEleven3TestBase):
 
     def test_contents(self) -> None:
         self.check_locations_and_pool()
-        self.assertEqual(3, sum(item.name == PROGRESSIVE_CHAPTER for item in self.multiworld.itempool))
+        self.assertEqual(4, sum(item.name == PROGRESSIVE_CHAPTER for item in self.multiworld.itempool))
 
     def test_chapters_wait_for_the_item(self) -> None:
         second, third = self.world.get_location("Chapter 2 Complete"), self.world.get_location("Chapter 3 Complete")
@@ -91,6 +91,10 @@ class TestProgressiveChapters(WorldContents, InazumaEleven3TestBase):
         self.assertFalse(fourth.can_reach(self.multiworld.state))
         self.collect(items[2])
         self.assertTrue(fourth.can_reach(self.multiworld.state))
+        fifth = self.world.get_location("Chapter 5 Complete")
+        self.assertFalse(fifth.can_reach(self.multiworld.state))
+        self.collect(items[3])
+        self.assertTrue(fifth.can_reach(self.multiworld.state))
 
 
 class TestProgressiveChaptersChapterOne(WorldContents, InazumaEleven3TestBase):

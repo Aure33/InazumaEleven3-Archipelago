@@ -238,9 +238,10 @@ MAIN_MAP_LINK = 10
 """0x4021 (10, n°, …) : le passage d'une carte vers la carte générale (« Go to the main map? »)."""
 SPOTS = {"mr07b03": (148, 110), "mr02b08": (208, 135), "mr02b05": (65, 108), "mr02b04": (32, 224),
          "mr02b15": (36, 32), "mr20b05": (248, 62), "mr20b01": (240, 197),
-         "mr20b04": (93, 108), "mr20b06": (43, 193), "mr02b02": (285, 189)}
+         "mr20b04": (93, 108), "mr20b06": (43, 193), "mr02b02": (285, 189),
+         "mr01b07": (125, 92)}
 """Lieux des cartes générales (stylet). Inazuma : Raimon, Shopping Area, Mark’s Street, River Bank, Hidden Hill
-(visible à partir de l'étape 20800), la tour (vue à 40700) ; Tokyo : Fédération de football, aéroport, stade FF (étape 21850)."""
+(visible à partir de l'étape 20800), la tour (vue à 40700), l’hôpital (41100) ; Tokyo : Fédération de football, aéroport, stade FF (étape 21850)."""
 
 
 def page(map_code: str) -> str:
@@ -277,6 +278,10 @@ BUS_STEP = 30_000
 """À partir de cette étape, le passage vers la carte générale propose aussi le bus de l'équipe (vu à 30200)."""
 
 
+DEAD_EXITS = {("mr01b07", (23.5, 5.0))}
+"""Passages vers la carte générale que le pilote ne sait pas atteindre (la grille latérale de l'hôpital)."""
+
+
 def by_main_map(goal: str) -> bool:
     """Rejoint la carte générale puis le lieu d'où `goal` se rejoint à pied."""
     spot = next((point for place, point in SPOTS.items() if route(place, goal) is not None), None)
@@ -289,7 +294,8 @@ def by_main_map(goal: str) -> bool:
     if now["map"] != leaving:
         travel(leaving)
     here = state()["pos"]
-    nearest = sorted(exits[leaving], key=lambda spot_: math.dist(spot_, here))
+    usable = [e for e in exits[leaving] if (leaving, e) not in DEAD_EXITS]
+    nearest = sorted(usable, key=lambda spot_: math.dist(spot_, here))
     if not any(ask_main_map(exit_spot) for exit_spot in nearest):
         return False
     # « Go to the main map? » (Yes) ; à partir du chapitre 3, « Map / Bus / Back » : Map est plus haut
@@ -301,10 +307,17 @@ def by_main_map(goal: str) -> bool:
     return True
 
 
+APPROACHES = {"mr07b03": (0.0, 19.0), "mr01b07": (0.0, 19.0)}
+"""Point à rejoindre avant un passage vers la carte générale : en biais, le poteau du portail de Raimon bloque."""
+
+
 def ask_main_map(exit_spot: tuple[float, float]) -> bool:
     """Marche sur le passage jusqu'à la question « Go to the main map? ». Fuit les matchs de rue en route."""
     x, z = exit_spot
     for _ in range(6):
+        approach = APPROACHES.get(state()["map"])
+        if approach:
+            go(*approach, reach=0.5, moves=60)
         now = go(x, z, reach=0.3, moves=60)
         for offset in (None, (0, 3), (0, -3), (3, 0), (-3, 0)):
             if now["busy"]:
