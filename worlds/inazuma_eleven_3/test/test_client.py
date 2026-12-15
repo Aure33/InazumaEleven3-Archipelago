@@ -45,7 +45,7 @@ class TestClient(TestCase):
         self.assertFalse(needs_patch(bytes(4), 200))  # unknown code is left alone
 
     def test_chapter_held_and_released(self) -> None:
-        self.assertEqual([0, 1, 2, 3, 4, 5, 6, 6], [items_needed(chapter) for chapter in (1, 2, 3, 4, 5, 6, 7, 10)])
+        self.assertEqual([0, 1, 2, 3, 4, 5, 6, 7, 7], [items_needed(chapter) for chapter in (1, 2, 3, 4, 5, 6, 7, 8, 10)])
         self.assertEqual((20149, 2, True), step_to_write(20150, 0, 10))
         self.assertIsNone(step_to_write(20150, 1, 10))
         self.assertIsNone(step_to_write(20149, 0, 10))  # held already
@@ -60,6 +60,8 @@ class TestClient(TestCase):
         self.assertEqual((60200, 6, False), step_to_write(60199, 5, 10))
         self.assertEqual((70199, 7, True), step_to_write(70200, 5, 10))
         self.assertEqual((70200, 7, False), step_to_write(70199, 6, 10))
+        self.assertEqual((80199, 8, True), step_to_write(80200, 6, 10))
+        self.assertEqual((80200, 8, False), step_to_write(80199, 7, 10))
         self.assertIsNone(step_to_write(30200, 0, 2))  # past the goal chapter: nothing is locked
         self.assertIsNone(step_to_write(20200, 0, 10))  # the scene has been played: too late to hold
 
@@ -71,6 +73,8 @@ class TestClient(TestCase):
         self.assertEqual(5, reachable_chapter(7, 4))
         self.assertEqual(6, reachable_chapter(7, 5))
         self.assertEqual(7, reachable_chapter(7, 6))
+        self.assertEqual(7, reachable_chapter(8, 6))
+        self.assertEqual(8, reachable_chapter(8, 7))
         for chapter, step in QUIET_STEPS.items():
             self.assertEqual(chapter, step // 10_000)
 
