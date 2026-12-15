@@ -114,7 +114,7 @@ Premier regard sur les ROM : [research/etude_rom.md](research/etude_rom.md). Dé
     chapitre 6 fini, chapitre 7 commencé (étape 70200, état `ogre_ch07_01_70200`, équipe renforcée). Claude joue les
     matchs lui-même (`freeze on`, lignes au stylet, C67) : ne pas le demander à l’utilisateur.
   - **Histoire, 2026-12-15, suite** (#14, #45, C68, C69) : attente du chapitre 7 (étape 70200) ajoutée et vérifiée ;
-    chapitre 7 joué jusqu'à 71050, sur la route du stade de l'île Peacock (état `ogre_ch07_13_b12`, `mr31b12`).
+    chapitre 7 joué jusqu'à 71100, à l'entrée du stade de l'île Peacock (état `ogre_ch07_18_stade`, `mr31b05`).
   - **À faire ensuite** : reste de #16 (une issue par option, #45 à #51, état dans
     [research/options.md](research/options.md)), fin de #10 (score adverse, défis), #14 (histoire entière), puis
     M6–M8.
