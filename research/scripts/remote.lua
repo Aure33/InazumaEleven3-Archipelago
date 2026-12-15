@@ -27,6 +27,8 @@
 --                              en même temps que les ordres suivants (ex. « watch … 300 » « press Right 60 » « wait 240 ») :
 --                              remplace le traçage, le cœur Encore n'ayant pas de rappels mémoire (#18)
 --   frame                      numéro de l'image en cours
+--   freeze <on|off>            figer le jeu entre deux envois d'ordres (match joué coup par coup : sans cela
+--                              l'adversaire joue pendant que les scripts réfléchissent)
 --   saveram                    écrire la sauvegarde du jeu (SaveRAM) sur le disque tout de suite
 --   reboot                     redémarrer le jeu (comme une remise à zéro : la sauvegarde est relue)
 -- Il n'écrit dans la mémoire du jeu que sur un ordre « write », réservé aux expériences de recherche dans les
@@ -58,6 +60,7 @@ local current_id = nil
 local hold = nil -- { buttons = {...}, frames = n, release = n }
 local waiting = 0
 local watching = nil -- { address, size, frames, last }
+local freeze = false -- jeu en pause tant qu'aucun ordre n'est en cours (ordre « freeze »)
 
 local function note(text)
     log[#log + 1] = text
@@ -197,6 +200,9 @@ local function run_order(words)
     elseif order == "system" then
         note("system " .. tostring(emu.getsystemid()) .. " ; hash " .. tostring(gameinfo.getromhash()) .. " ; jeu "
              .. tostring(gameinfo.getromname()))
+    elseif order == "freeze" then
+        freeze = words[2] == "on"
+        note("freeze " .. words[2] .. " ok")
     elseif order == "frame" then
         note("frame " .. emu.framecount())
     elseif order ~= nil then
@@ -315,5 +321,14 @@ while true do
         end
     end
     run_queue()
+    if freeze and current_id == nil and hold == nil and waiting == 0 then
+        client.pause()
+        while current_id == nil do
+            emu.yield() -- la fenêtre vit, aucune image n'est émulée
+            poll()
+        end
+        client.unpause()
+        run_queue()
+    end
     emu.frameadvance()
 end
