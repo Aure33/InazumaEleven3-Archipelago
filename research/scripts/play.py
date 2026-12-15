@@ -491,6 +491,7 @@ def auto(seconds: float = 480) -> str:
         # les scènes annexes ne font pas avancer l’histoire ; les autres se font dans l’ordre
         wanted = [t for t in triggers.targets(found, step)
                   if any(not side(event) for event in t.events)
+                  and not (t.kind == triggers.SPAWN and max(t.events) - 32_000_000 < step)  # scène d'arrivée d'un pas déjà passé
                   and (t.kind == triggers.SPAWN or (t.kind == triggers.TALK and t.position)
                        or (t.kind == triggers.ZONE and (t.map, t.person) in zones()))
                   and tried.get((step, t.person, t.map), 0) < 3]
