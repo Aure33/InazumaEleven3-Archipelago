@@ -195,8 +195,12 @@ def before_match() -> bool:
 
 def flee() -> bool:
     """Match de rue : « Run away » (à gauche, absent d'un match de l'histoire). Vrai si on y a échappé."""
-    call("touch 20 218 10", "wait 100", "press A 8", "wait 300", "press A 8", "wait 100")
-    return not before_match()
+    for _ in range(3):  # l'appui est parfois ignoré pendant l'animation d'entrée du match
+        call("touch 20 218 10", "wait 100", "press A 8", "wait 300", "press A 8", "wait 100")
+        if not before_match():
+            return True
+        call("wait 300")
+    return False
 
 
 def win() -> None:
@@ -239,19 +243,19 @@ MAIN_MAP_LINK = 10
 SPOTS = {"mr07b03": (148, 110), "mr02b08": (208, 135), "mr02b05": (65, 108), "mr02b04": (32, 224),
          "mr02b15": (36, 32), "mr20b05": (248, 62), "mr20b01": (240, 197),
          "mr20b04": (93, 108), "mr20b06": (43, 193), "mr02b02": (285, 189),
-         "mr01b07": (125, 92), "mr21b04": (215, 180), "mr21b02": (100, 123), "mr21b03": (273, 76), "mr22b02": (241, 152),
+         "mr01b07": (125, 92), "mr21b04": (215, 180), "mr21b02": (100, 123), "mr21b03": (273, 76), "mr21b05": (43, 55), "mr21b01": (73, 224), "mr26b01": (93, 203), "mr31b06": (130, 195), "mr22b02": (241, 152),
          "mr23b01": (165, 176), "mr25b01": (223, 195), "mr24b04": (159, 55)}
 """Lieux des cartes générales (stylet). Inazuma : Raimon, Shopping Area, Mark’s Street, River Bank, Hidden Hill
 (visible à partir de l'étape 20800), la tour (vue à 40700), l’hôpital (41100) ; Tokyo : Fédération de football, aéroport, stade FF (étape 21850)."""
 
 
-ISLAND = {"central": (147, 122), "camp japonais": (160, 183), "camp anglais": (228, 143), "camp argentin": (215, 100), "camp italien": (80, 150)}
+ISLAND = {"central": (147, 122), "camp japonais": (160, 183), "camp anglais": (228, 143), "camp argentin": (215, 100), "camp italien": (80, 150), "camp américain": (92, 93), "île Peacock": (37, 43)}
 """Liocott : points des quartiers sur la carte de l'île (stylet)."""
 
 
 def page(map_code: str) -> str:
     """Carte générale d'une carte : « tokyo » (mr20…), un quartier de Liocott (mr21… à mr25…) ou « inazuma »."""
-    areas = {"mr20": "tokyo", "mr21": "central", "mr22": "camp japonais", "mr23": "camp anglais", "mr24": "camp italien", "mr25": "camp argentin"}
+    areas = {"mr20": "tokyo", "mr21": "central", "mr22": "camp japonais", "mr23": "camp anglais", "mr24": "camp italien", "mr25": "camp argentin", "mr26": "camp américain", "mr31": "île Peacock"}
     return areas.get(map_code[:4], "inazuma")
 
 
