@@ -9,7 +9,7 @@ Liocott Island, the player can still go back to Japan and return (C63).
 """
 from __future__ import annotations
 
-QUIET_STEPS = {2: 20150, 3: 30200, 4: 40200, 5: 50200, 6: 60200, 7: 70200}
+QUIET_STEPS = {2: 20150, 3: 30200, 4: 40200, 5: 50200, 6: 60200, 7: 70200, 8: 80200}
 """Chapter -> story step at which it waits."""
 
 
