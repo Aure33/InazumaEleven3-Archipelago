@@ -126,6 +126,14 @@ class TestProgressiveChaptersChapterOne(WorldContents, InazumaEleven3TestBase):
         self.assertFalse(self.get_items_by_name(PROGRESSIVE_CHAPTER))
 
 
+class TestWithoutProgressiveChapters(WorldContents, InazumaEleven3TestBase):
+    options = {"progressive_chapters": False}
+
+    def test_contents(self) -> None:
+        self.check_locations_and_pool()
+        self.assertFalse(self.get_items_by_name(PROGRESSIVE_CHAPTER))
+
+
 class TestShopChecks(WorldContents, InazumaEleven3TestBase):
     options = {"shop_checks": 8}
 
