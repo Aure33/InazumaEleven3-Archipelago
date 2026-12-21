@@ -17,6 +17,9 @@ class TestWalk(unittest.TestCase):
                 instruction(0x4021, 16, 470, 0, 3)]
         self.assertEqual({1: (12.0, -16.0)}, chest_boxes(code))
 
+    def test_ground_point_with_a_level_camera(self) -> None:
+        self.assertEqual((2.0, 19.0), ground_point((2.0, 17.0, 19.0), (0.0, 0.0, 1.0)))
+
     def test_ground_point(self) -> None:
         x, z = ground_point((2.0, 17.73, 19.16), (0.0, 0.616, 0.787))
         self.assertAlmostEqual(2.0, x)

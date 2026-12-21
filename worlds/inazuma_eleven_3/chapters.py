@@ -4,12 +4,13 @@ Each chapter starts with a scene or two, then hands control back until the playe
 client writes story step - 1, a value no script reads: the next scene does not start until the client writes the step
 back. The player can still walk and travel, and go and look for the item.
 
-Only the chapters whose start was seen are held: the others start as in the game. Held at the start of chapter 5, on
+Every chapter from 2 to 10 is held; each waiting point was seen in the game. Held at the start of chapter 5, on
 Liocott Island, the player can still go back to Japan and return (C63).
 """
 from __future__ import annotations
 
-QUIET_STEPS = {2: 20150, 3: 30200, 4: 40200, 5: 50200, 6: 60200, 7: 70200, 8: 80200, 9: 90200}
+QUIET_STEPS = {2: 20150, 3: 30200, 4: 40200, 5: 50200, 6: 60200, 7: 70200, 8: 80200, 9: 90200,
+               10: 100200}
 """Chapter -> story step at which it waits."""
 
 
