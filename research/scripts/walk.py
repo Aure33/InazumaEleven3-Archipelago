@@ -51,6 +51,8 @@ def read_bytes(lines: list[str], address: str) -> bytes:
 
 def ground_point(eye: tuple[float, float, float], back: tuple[float, float, float]) -> tuple[float, float]:
     """(x, z) où la caméra touche le sol. `back` = 3e ligne de la matrice de vue (du point visé vers l'œil)."""
+    if not back[1]:  # caméra à l'horizontale (certaines scènes) : pas de point au sol
+        return eye[0], eye[2]
     distance = (eye[1] - GROUND) / back[1]
     return eye[0] - back[0] * distance, eye[2] - back[2] * distance
 

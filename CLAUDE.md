@@ -116,8 +116,9 @@ Premier regard sur les ROM : [research/etude_rom.md](research/etude_rom.md). Dé
   - **Histoire, 2026-12-15, suite** (#14, #45, C68, C69) : attente du chapitre 7 (étape 70200) ajoutée et vérifiée ;
     chapitre 7 fini (match 13 contre Unicorn et match 38 passés en écrivant le score, C70, C71), chapitre 8 commencé : attente du ch. 8 à l'étape 80200 (entrée du stade de l'île Hydra, le monsieur n'apparaît qu'au rechargement de la carte, C72) ; chapitre 8 joué jusqu'à l'étape 81000, à l'entrée du stade Condor (état `ogre_ch08_17_condor_entree`, C73 ; match 27 contre Team Ogre passé en écrivant le score).
   - **Histoire, 2026-12-21** (#14, #45, C74) : tour du stade Condor montée, match 14 contre Orpheus gagné (score écrit), chapitre 8
-    fini ; **attente du chapitre 9 à l'étape 90200** (dortoir japonais, vérifiée à la télécommande). État `ogre_ch09_03_90300`. Reste
-    le point d'attente du ch. 10.
+    fini ; **attente du chapitre 9 à l'étape 90200** (dortoir japonais, vérifiée à la télécommande). Puis
+    chapitre 9 fini (match 16 contre The Kingdom, score écrit ; étape 90700 sautée) et **attente du chapitre 10 à l'étape 100200**
+    (C75) : les neuf attentes sont codées. État `ogre_ch10_02_100300`. Reste à les essayer avec le client, ch. 4 à 10.
   - **À faire ensuite** : reste de #16 (une issue par option, #45 à #51, état dans
     [research/options.md](research/options.md)), fin de #10 (score adverse, défis), #14 (histoire entière), puis
     M6–M8.

@@ -244,18 +244,21 @@ SPOTS = {"mr07b03": (148, 110), "mr02b08": (208, 135), "mr02b05": (65, 108), "mr
          "mr02b15": (36, 32), "mr20b05": (248, 62), "mr20b01": (240, 197),
          "mr20b04": (93, 108), "mr20b06": (43, 193), "mr02b02": (285, 189),
          "mr01b07": (125, 92), "mr21b04": (215, 180), "mr21b02": (100, 123), "mr21b03": (273, 76), "mr21b05": (43, 55), "mr21b01": (73, 224), "mr26b01": (93, 203), "mr31b06": (130, 195), "mr22b02": (241, 152),
-         "mr23b01": (165, 176), "mr25b01": (223, 195), "mr24b04": (159, 55)}
+         "mr23b01": (165, 176), "mr25b01": (223, 195), "mr24b04": (159, 55),
+         "mr27b02": (68, 182), "mr28b01": (80, 172), "mr33b08": (195, 170)}
 """Lieux des cartes générales (stylet). Inazuma : Raimon, Shopping Area, Mark’s Street, River Bank, Hidden Hill
 (visible à partir de l'étape 20800), la tour (vue à 40700), l’hôpital (41100) ; Tokyo : Fédération de football, aéroport, stade FF (étape 21850)."""
 
 
-ISLAND = {"central": (147, 122), "camp japonais": (160, 183), "camp anglais": (228, 143), "camp argentin": (215, 100), "camp italien": (80, 150), "camp américain": (92, 93), "île Peacock": (37, 43)}
+ISLAND = {"central": (147, 122), "camp japonais": (160, 183), "camp anglais": (228, 143), "camp argentin": (215, 100), "camp italien": (80, 150), "camp américain": (92, 93), "île Peacock": (37, 43),
+          "camp brésilien": (180, 55), "Côte-Victoire": (152, 15), "île de la Tortue": (270, 45)}
 """Liocott : points des quartiers sur la carte de l'île (stylet)."""
 
 
 def page(map_code: str) -> str:
     """Carte générale d'une carte : « tokyo » (mr20…), un quartier de Liocott (mr21… à mr25…) ou « inazuma »."""
-    areas = {"mr20": "tokyo", "mr21": "central", "mr22": "camp japonais", "mr23": "camp anglais", "mr24": "camp italien", "mr25": "camp argentin", "mr26": "camp américain", "mr31": "île Peacock"}
+    areas = {"mr20": "tokyo", "mr21": "central", "mr22": "camp japonais", "mr23": "camp anglais", "mr24": "camp italien", "mr25": "camp argentin", "mr26": "camp américain", "mr31": "île Peacock",
+             "mr27": "camp brésilien", "mr28": "Côte-Victoire", "mr33": "île de la Tortue"}
     return areas.get(map_code[:4], "inazuma")
 
 
@@ -322,8 +325,9 @@ def by_main_map(goal: str) -> bool:
     return True
 
 
-APPROACHES = {"mr07b03": (0.0, 19.0), "mr01b07": (0.0, 19.0)}
-"""Point à rejoindre avant un passage vers la carte générale : en biais, le poteau du portail de Raimon bloque."""
+APPROACHES = {"mr07b03": (0.0, 19.0), "mr01b07": (0.0, 19.0), "mr22b02": (26.4, -2.3)}
+"""Point à rejoindre avant un passage vers la carte générale : en biais, le poteau du portail de Raimon bloque ; au
+camp japonais, le chemin direct depuis la sortie du dortoir repasse par sa porte est (C74)."""
 
 
 def ask_main_map(exit_spot: tuple[float, float]) -> bool:
