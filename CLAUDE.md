@@ -114,7 +114,10 @@ Premier regard sur les ROM : [research/etude_rom.md](research/etude_rom.md). Dé
     chapitre 6 fini, chapitre 7 commencé (étape 70200, état `ogre_ch07_01_70200`, équipe renforcée). Claude joue les
     matchs lui-même (`freeze on`, lignes au stylet, C67) : ne pas le demander à l’utilisateur.
   - **Histoire, 2026-12-15, suite** (#14, #45, C68, C69) : attente du chapitre 7 (étape 70200) ajoutée et vérifiée ;
-    chapitre 7 fini (match 13 contre Unicorn et match 38 passés en écrivant le score, C70, C71), chapitre 8 commencé : attente du ch. 8 à l'étape 80200 (entrée du stade de l'île Hydra, le monsieur n'apparaît qu'au rechargement de la carte, C72) ; chapitre 8 joué jusqu'à l'étape 81000, à l'entrée du stade Condor (état `ogre_ch08_17_condor_entree`, C73 ; match 27 contre Team Ogre passé en écrivant le score). Il reste le match 14 (Orpheus), puis les points d'attente des ch. 9 et 10.
+    chapitre 7 fini (match 13 contre Unicorn et match 38 passés en écrivant le score, C70, C71), chapitre 8 commencé : attente du ch. 8 à l'étape 80200 (entrée du stade de l'île Hydra, le monsieur n'apparaît qu'au rechargement de la carte, C72) ; chapitre 8 joué jusqu'à l'étape 81000, à l'entrée du stade Condor (état `ogre_ch08_17_condor_entree`, C73 ; match 27 contre Team Ogre passé en écrivant le score).
+  - **Histoire, 2026-12-21** (#14, #45, C74) : tour du stade Condor montée, match 14 contre Orpheus gagné (score écrit), chapitre 8
+    fini ; **attente du chapitre 9 à l'étape 90200** (dortoir japonais, vérifiée à la télécommande). État `ogre_ch09_03_90300`. Reste
+    le point d'attente du ch. 10.
   - **À faire ensuite** : reste de #16 (une issue par option, #45 à #51, état dans
     [research/options.md](research/options.md)), fin de #10 (score adverse, défis), #14 (histoire entière), puis
     M6–M8.
