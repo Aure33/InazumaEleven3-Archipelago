@@ -4,7 +4,8 @@ For each goal chapter (with every shop check, then with none and three), the loc
 the world's. Then, for each of the 512 sets of
 keys and region maps, the locations the world can reach are compared with the ones the pack shows as available, with
 the story chapter set to the goal (PopTracker rules: any rule of the list, each rule a comma-separated list of codes that
-are all needed). Also checked: the location ids of scripts/mapping.lua and the item codes.
+are all needed). The same with every key and each number of Progressive Chapter items: the pack is given the chapter the
+client sends for it (chapters.reachable_chapter). Also checked: the location ids of scripts/mapping.lua and the item codes.
 Run after tools/build_poptracker.py, with the Python of the Archipelago clone:
     ~/Coding/ArchipelagoRom/Archipelago/.venv/bin/python tools/check_poptracker.py
 """
@@ -27,7 +28,8 @@ from BaseClasses import CollectionState
 from test.general import setup_multiworld
 
 from worlds.inazuma_eleven_3 import InazumaEleven3World
-from worlds.inazuma_eleven_3.items import ITEM_NAME_TO_ID, PROGRESSION_ITEMS
+from worlds.inazuma_eleven_3.chapters import items_needed, reachable_chapter
+from worlds.inazuma_eleven_3.items import ITEM_NAME_TO_ID, PROGRESSION_ITEMS, PROGRESSIVE_CHAPTER
 from worlds.inazuma_eleven_3.locations import LOCATION_NAME_TO_ID
 from worlds.inazuma_eleven_3.options import ShopChecks
 
@@ -93,22 +95,25 @@ def main() -> int:
             if shown != world_names:
                 errors.append(f"goal {goal}, shop_checks {shop_checks}: shown, not in the world: "
                               f"{sorted(shown - world_names)}; in the world, hidden: {sorted(world_names - shown)}")
-        for size in range(len(PROGRESSION_ITEMS) + 1):
-            for keys in itertools.combinations(sorted(PROGRESSION_ITEMS), size):
-                state = CollectionState(multiworld)
-                for name in keys:
-                    state.collect(multiworld.worlds[1].create_item(name), prevent_sweep=True)
-                reached = {location.name for location in multiworld.get_reachable_locations(state, 1)
-                           if location.address is not None}
-                counts = base | {code_of[name]: 1 for name in keys}
-                available = {name for name in shown if rules_met(locations[name].get("access_rules", []), counts)}
-                if reached != available:
-                    errors.append(f"goal {goal}, keys {keys}: world only {sorted(reached - available)}; "
-                                  f"pack only {sorted(available - reached)}")
-                checked += 1
+        every_chapter = items_needed(goal)
+        cases = [(keys, every_chapter) for size in range(len(PROGRESSION_ITEMS) + 1)
+                 for keys in itertools.combinations(sorted(PROGRESSION_ITEMS), size)]
+        cases += [(tuple(sorted(PROGRESSION_ITEMS)), received) for received in range(every_chapter)]
+        for keys, received in cases:
+            state = CollectionState(multiworld)
+            for name in (*keys, *[PROGRESSIVE_CHAPTER] * received):
+                state.collect(multiworld.worlds[1].create_item(name), prevent_sweep=True)
+            reached = {location.name for location in multiworld.get_reachable_locations(state, 1)
+                       if location.address is not None}
+            counts = base | {"chapter": reachable_chapter(goal, received)} | {code_of[name]: 1 for name in keys}
+            available = {name for name in shown if rules_met(locations[name].get("access_rules", []), counts)}
+            if reached != available:
+                errors.append(f"goal {goal}, keys {keys}, {received} chapter items: world only {sorted(reached - available)}; "
+                              f"pack only {sorted(available - reached)}")
+            checked += 1
     for error in errors[:20]:
         print(error)
-    print(f"{len(locations)} pack locations, {checked} key sets x goals compared, {len(errors)} difference(s)")
+    print(f"{len(locations)} pack locations, {checked} item sets x goals compared, {len(errors)} difference(s)")
     return 1 if errors else 0
 
 
