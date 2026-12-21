@@ -154,7 +154,8 @@ Premier regard sur les ROM : [research/etude_rom.md](research/etude_rom.md). Dé
   - `research/.venv/bin/python -m pytest -q research/tests` ;
   - tests du world : `cd ~/Coding/ArchipelagoRom/Archipelago && AP_TEST_WORLDS=inazuma_eleven_3 .venv/bin/python -m pytest -q
     worlds/inazuma_eleven_3/test test/general` ;
-  - `research/.venv/bin/python research/scripts/build_world_data.py --check` et `python3 tools/mass_seeds.py --count 60`.
+  - `research/.venv/bin/python research/scripts/build_world_data.py --check` et `python3 tools/mass_seeds.py --count 60` ;
+  - pack PopTracker, avec le Python du clone d'Archipelago : `tools/build_poptracker.py` puis `tools/check_poptracker.py`.
 - Le dépôt GitHub est **privé**. S'il devient public un jour : aucun chemin personnel, adresse de room, nom de joueur
   ou adresse mail dans les issues et commits.
 
