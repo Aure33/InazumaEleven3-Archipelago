@@ -1,6 +1,6 @@
 from dataclasses import dataclass
 
-from Options import Choice, PerGameCommonOptions, Range, Toggle
+from Options import Choice, DefaultOnToggle, PerGameCommonOptions, Range
 
 
 class GoalChapter(Range):
@@ -15,10 +15,11 @@ class GoalChapter(Range):
     default = 10
 
 
-class ProgressiveChapters(Toggle):
+class ProgressiveChapters(DefaultOnToggle):
     """
     A new chapter waits for one more Progressive Chapter item. The chapter starts, then its story stops: you can walk
-    and travel as usual, but the next scene does not come until the item is received. Play with the client connected: it is the client that holds and releases the story.
+    and travel as usual, but the next scene does not come until the item is received. Play with the client connected:
+    it is the client that holds and releases the story.
     """
 
     display_name = "Progressive Chapters"

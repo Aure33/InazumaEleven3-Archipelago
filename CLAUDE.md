@@ -118,7 +118,8 @@ Premier regard sur les ROM : [research/etude_rom.md](research/etude_rom.md). Dé
   - **Histoire, 2026-12-21** (#14, #45, C74) : tour du stade Condor montée, match 14 contre Orpheus gagné (score écrit), chapitre 8
     fini ; **attente du chapitre 9 à l'étape 90200** (dortoir japonais, vérifiée à la télécommande). Puis
     chapitre 9 fini (match 16 contre The Kingdom, score écrit ; étape 90700 sautée) et **attente du chapitre 10 à l'étape 100200**
-    (C75) : les neuf attentes sont codées. État `ogre_ch10_02_100300`. Reste à les essayer avec le client, ch. 4 à 10.
+    (C75) : les neuf attentes sont codées. État `ogre_ch10_02_100300`. Toutes essayées avec le
+    client (C76), option **activée par défaut** (D19).
   - **À faire ensuite** : reste de #16 (une issue par option, #45 à #51, état dans
     [research/options.md](research/options.md)), fin de #10 (score adverse, défis), #14 (histoire entière), puis
     M6–M8.
@@ -153,7 +154,8 @@ Premier regard sur les ROM : [research/etude_rom.md](research/etude_rom.md). Dé
   - `research/.venv/bin/python -m pytest -q research/tests` ;
   - tests du world : `cd ~/Coding/ArchipelagoRom/Archipelago && AP_TEST_WORLDS=inazuma_eleven_3 .venv/bin/python -m pytest -q
     worlds/inazuma_eleven_3/test test/general` ;
-  - `research/.venv/bin/python research/scripts/build_world_data.py --check` et `python3 tools/mass_seeds.py --count 60`.
+  - `research/.venv/bin/python research/scripts/build_world_data.py --check` et `python3 tools/mass_seeds.py --count 60` ;
+  - pack PopTracker, avec le Python du clone d'Archipelago : `tools/build_poptracker.py` puis `tools/check_poptracker.py`.
 - Le dépôt GitHub est **privé**. S'il devient public un jour : aucun chemin personnel, adresse de room, nom de joueur
   ou adresse mail dans les issues et commits.
 
