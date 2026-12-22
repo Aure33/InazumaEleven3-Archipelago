@@ -140,8 +140,10 @@ Premier regard sur les ROM : [research/etude_rom.md](research/etude_rom.md). Dé
   - **#89 codé** (C90, D43) : option `goal: team_ogre` (quête d'après la fin, *Team Ogre Attacks!* seulement) ; jouée jusqu'à l'objectif (C94).
   - **#91 codé** (C91, D44) : *Bomb Blast* et *Lightning Bolt* ont d'autres coffres, boutiques et capitaines ; le client suit la cartouche (`releases.py`) ; essayé avec *Bomb Blast* (C94).
   - **#47 codé** (C92, D45) : DeathLink (`death.py`, options `death_link` et `death_link_penalty`, `tools/friend.py`) ; **essayé dans les deux sens** avec un faux 2e joueur (C93, C94 : la fuite d'un Défi n'envoie plus rien).
-  - **À faire ensuite** : fin de #10, #17 (utilisateur), puis M6–M8 ; options faites
+  - **Tout est fusionné, #16 fermée** (2026-12-22, D47) : liste d'options validée par l'utilisateur
     ([research/options.md](research/options.md)).
+  - **À faire ensuite** : #17 (première partie multijoueur, avec l'utilisateur, puis v1.0.0 avec son accord) ; #10 :
+    il ne reste que des adresses que le client n'utilise pas.
 
 ## Gestion de projet
 - Kanban : <https://github.com/users/Aure33/projects/5>.
