@@ -122,10 +122,10 @@ Premier regard sur les ROM : [research/etude_rom.md](research/etude_rom.md). Dé
     client (C76), option **activée par défaut** (D19).
   - **Histoire finie, 2026-12-22** (#14, C77) : chapitre 10 joué jusqu'au générique (matchs 40, 41, 42, 15, 17 et 25), partie
     reprise à l'étape 110200 (état `ogre_ch11_01_110200`) ; dons du ch. 10 lus en mémoire. Vraie fin essayée avec le
-    client, objectif envoyé (C79) : #14 fini.
+    client, objectif envoyé (C79) : #14 fini. Cinq matchs ajoutés aux lieux, Team Zoolan envoyé
+    par le client (#77, C80).
   - **À faire ensuite** : reste de #16 (une issue par option, #45 à #51, état dans
-    [research/options.md](research/options.md)), fin de #10 (défis), les cinq matchs de l'histoire qui ne sont pas des lieux (C79), puis
-    M6–M8.
+    [research/options.md](research/options.md)), fin de #10 (défis), puis M6–M8.
 
 ## Gestion de projet
 - Kanban : <https://github.com/users/Aure33/projects/5>.
