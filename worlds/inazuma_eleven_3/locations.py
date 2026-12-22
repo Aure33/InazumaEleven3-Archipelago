@@ -132,9 +132,11 @@ def included_challenges(goal: int, tiers: int) -> dict[str, int]:
 STORY_ROSTER = frozenset({1, 2, 3, 5, 9, 10, 11, 22, 23, 133, 1017, 1170, 1182, 1204, 1223, 1274, 1719, 1720, 1721,
                           1722, 1723, 1724, 2129})
 """Player records the story itself brings to the team: the 22 of chapter 1 and Direm Ederi (chapter 3) (C85)."""
-RECRUIT_TIERS = {1: 4, 2: 4, 3: 4, 5: 4, 8: 4, 10: 4, 15: 5, 20: 6, 25: 6, 30: 6}
+RECRUIT_TIERS = {1: 4, 2: 4, 3: 4, 5: 4, 8: 4, 10: 4, 15: 7, 20: 8, 25: 10, 30: 10}
 """Players recruited -> chapter. The Connection System opens in chapter 3 with Direm; the chapters come from the players
-its map holds by then without any team level (D37)."""
+its map holds by then without any team level, and whose meeting place is open (D37, D40)."""
+RECRUITS_FOR_SURE = 20
+"""More players than this take capsules or beaten teams, not read as exactly: nothing needed is placed there."""
 RECRUITS: dict[str, int] = {f"Recruit {players} Player{'s' if players > 1 else ''}": players for players in RECRUIT_TIERS}
 
 

@@ -6,7 +6,7 @@ from rule_builder.rules import Has, HasAll, HasAny
 
 from .chapters import QUIET_STEPS, items_needed
 from .items import PROGRESSIVE_CHAPTER
-from .locations import (VICTORY, friendly_holds_nothing_needed, included_chests, included_friendlies,
+from .locations import (RECRUITS, RECRUITS_FOR_SURE, VICTORY, friendly_holds_nothing_needed, included_chests, included_friendlies, included_recruits,
                         included_shop_goods)
 from .regions import chapter_region
 
@@ -35,6 +35,9 @@ def set_all_rules(world: InazumaEleven3World) -> None:
     for name, check in included_friendlies(world.options.goal_chapter.value, bool(world.options.friendly_matches),
                                            world.options.friendly_match_grades.value).items():
         if friendly_holds_nothing_needed(check):
+            world.get_location(name).item_rule = lambda item: not item.advancement
+    for name in included_recruits(world.options.goal_chapter.value, world.options.recruits.value):
+        if RECRUITS[name] > RECRUITS_FOR_SURE:
             world.get_location(name).item_rule = lambda item: not item.advancement
     if world.options.progressive_chapters:
         for chapter in QUIET_STEPS:

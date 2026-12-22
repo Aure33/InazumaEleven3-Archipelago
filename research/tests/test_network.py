@@ -32,3 +32,4 @@ def test_open_players() -> None:
     nodes, links = read_network(network())
     assert open_players(nodes, links, 3, (0,)) == [65]
     assert open_players(nodes, links, 4, (0,)) == [65, 110]
+    assert open_players(nodes, links, 4, (0,), frozenset({20})) == []
