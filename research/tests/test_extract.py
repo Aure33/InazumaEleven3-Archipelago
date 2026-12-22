@@ -124,6 +124,32 @@ def test_map_links_and_chest_links() -> None:
     assert [link.args[1] for link in chest_links(code)] == [2]
 
 
+def test_closed_entrances() -> None:
+    from extract_rom_data import NOT_RIGHT_NOW, STORY_STEP, closed_exits, closed_zones, reach_chapters
+    from ssd import Instruction
+
+    chapter = [Instruction(1, 0x3001, (0, 0), (136, 4118)), Instruction(2, 0x7005, (0, 0), (STORY_STEP, 41200)),
+               Instruction(3, 0x7003, (0, 0), (4, 267)), Instruction(4, 0x401D, (), ()),
+               Instruction(5, 0x2018, (0,), (NOT_RIGHT_NOW,)),
+               Instruction(6, 0x3001, (0, 0), (137, 4118)), Instruction(7, 0x7003, (0, 0), (8, 300)),
+               Instruction(8, 0x401D, (), ()), Instruction(9, 0x2018, (0,), (32_010_100,))]
+    zones = closed_zones(chapter)
+    assert zones == {267: 41200}
+
+    def box(number: int, x: int) -> Instruction:
+        return Instruction(number, 0x4020, (), (7, x, 0, 0, 10, 10, 10, 0, 0))
+
+    room = [box(1, 100), Instruction(2, 0x4021, (), (1, 267, 0, 1)), box(3, 105), Instruction(4, 0x4021, (), (0,) * 24),
+            box(5, 500), Instruction(6, 0x4021, (), (0,) * 24)]
+    texts = {4: [(0, b"mr19b02")], 6: [(0, b"mr19b01")]}
+    assert closed_exits(room, texts, zones) == {"mr19b02": 41200}
+    assert closed_exits(room, {4: [(0, b"mr19b02")], 6: [(0, b"mr19b02")]}, zones) == {}  # l'autre porte est ouverte
+
+    links = {"mr07b03": [("mr19b02", 0), ("mr19b01", 0)], "mr19b02": [("mr19b03", 0), ("mr01i19", 78)]}
+    assert reach_chapters("mr07b03", 1, links, {("mr07b03", "mr19b02"): 4}) == {
+        "mr07b03": 1, "mr19b01": 1, "mr19b02": 4, "mr19b03": 4}
+
+
 def test_map_objects() -> None:
     from extract_rom_data import read_map_objects
 

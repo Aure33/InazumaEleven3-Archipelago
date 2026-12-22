@@ -142,6 +142,8 @@ Premier regard sur les ROM : [research/etude_rom.md](research/etude_rom.md). Dé
   - **#47 codé** (C92, D45) : DeathLink (`death.py`, options `death_link` et `death_link_penalty`, `tools/friend.py`) ; **essayé dans les deux sens** avec un faux 2e joueur (C93, C94 : la fuite d'un Défi n'envoie plus rien).
   - **Tout est fusionné, #16 fermée** (2026-12-22, D47) : liste d'options validée par l'utilisateur
     ([research/options.md](research/options.md)).
+  - **#17 commencé** (2026-12-22) : partie jouée par Claude avec *Inazuma Eleven Strikers* comme 2e jeu. Première erreur
+    trouvée et corrigée : bâtiment principal et gymnase de Raimon comptés trop tôt (#95, C95, D48).
   - **À faire ensuite** : #17 (première partie multijoueur, avec l'utilisateur, puis v1.0.0 avec son accord) ; #10 :
     il ne reste que des adresses que le client n'utilise pas.
 

@@ -872,7 +872,7 @@ Source : `treasurebox.dat` (contenu), `mrobj` (fiches de type 3) reliées à un 
 
 **Chapitre = hypothèse** (C19, C23) : chapitre où la carte devient accessible. Source : « graphe : région r » (atteinte depuis la carte générale), « cité » (1re scène de l'histoire qui cite la carte, pas avant son groupe mrXX), « région » (chapitre où son groupe est le plus cité), « voisin » (le plus tard des cartes qui y mènent), « après la fin » (`SCRIPTINFOMAP.TXT`), « vu en jeu », « inconnu » (« ? » : aucune source, souvent les anciennes régions d'IE2, #7). À vérifier en jeu.
 
-Par chapitre : 1 : 46, 2 : 18, 3 : 5, 4 : 12, 5 : 49, 6 : 18, 7 : 23, 8 : 27, 9 : 31, 10 : 5, après la fin : 44, ? : 78.
+Par chapitre : 1 : 38, 2 : 14, 3 : 5, 4 : 18, 5 : 49, 6 : 18, 7 : 23, 8 : 27, 9 : 31, 10 : 5, après la fin : 50, ? : 78.
 
 | Coffre | Carte | Lieu | Chapitre | Source | Exige | Objet | Autres paires |
 |---|---|---|---|---|---|---|---|
@@ -883,12 +883,12 @@ Par chapitre : 1 : 46, 2 : 18, 3 : 5, 4 : 12, 5 : 49, 6 : 18, 7 : 23, 8 : 27, 9 
 | 6 | mr19b01 | Raimon Club Room | 1 | graphe : point 22 |  | Practice gloves |  |
 | 7 | mr19b01 | Raimon Club Room | 1 | graphe : point 22 |  | Prestige Points × 90 |  |
 | 8 | mr19b01 | Raimon Club Room | 1 | graphe : point 22 |  | Three-Legged Rush |  |
-| 11 | mr19i01 | Main Building GF | 1 | graphe : point 22 |  | Prestige Points × 2800 |  |
-| 12 | mr19i01 | Main Building GF | 1 | graphe : point 22 |  | Special bar |  |
-| 16 | mr19i02 | Main Building 1F | 1 | graphe : point 22 |  | Inazuma Ticket |  |
-| 17 | mr19i02 | Main Building 1F | 1 | graphe : point 22 |  | Inazuma boots |  |
-| 21 | mr19i04 | Main Building 2F | 1 | graphe : point 22 |  | Ghost Lock |  |
-| 22 | mr19i04 | Main Building 2F | 1 | graphe : point 22 |  | Final Notebook Vol. 9 |  |
+| 11 | mr19i01 | Main Building GF | après la fin | graphe : point 22, passage fermé avant |  | Prestige Points × 2800 |  |
+| 12 | mr19i01 | Main Building GF | après la fin | graphe : point 22, passage fermé avant |  | Special bar |  |
+| 16 | mr19i02 | Main Building 1F | après la fin | graphe : point 22, passage fermé avant |  | Inazuma Ticket |  |
+| 17 | mr19i02 | Main Building 1F | après la fin | graphe : point 22, passage fermé avant |  | Inazuma boots |  |
+| 21 | mr19i04 | Main Building 2F | après la fin | graphe : point 22, passage fermé avant |  | Ghost Lock |  |
+| 22 | mr19i04 | Main Building 2F | après la fin | graphe : point 22, passage fermé avant |  | Final Notebook Vol. 9 |  |
 | 36 | mr02b03 | River Bank Pitch | 1 | graphe : point 24 |  | Cookie bar |  |
 | 37 | mr02b03 | River Bank Pitch | 1 | graphe : point 24 |  | Warp Drive |  |
 | 38 | mr02b03 | River Bank Pitch | 1 | graphe : point 24 |  | Sports drink |  |
@@ -948,8 +948,8 @@ Par chapitre : 1 : 46, 2 : 18, 3 : 5, 4 : 12, 5 : 49, 6 : 18, 7 : 23, 8 : 27, 9 
 | 197 | mr07i03 | Hospital 1F | 4 | graphe : point 30 |  | Super water |  |
 | 201 | mr01i27 | Hospital 2F | 4 | graphe : point 30 |  | Stylish bracelet |  |
 | 206 | mr01i29 | Hospital Reception | 4 | graphe : point 30 |  | Blue token × 5 |  |
-| 211 | mr19b02 | Raimon Gym | 1 | graphe : point 22 |  | Yellow token × 5 |  |
-| 212 | mr19b02 | Raimon Gym | 1 | graphe : point 22 |  | Dragon Cannon |  |
+| 211 | mr19b02 | Raimon Gym | 4 | graphe : point 22, passage fermé avant |  | Yellow token × 5 |  |
+| 212 | mr19b02 | Raimon Gym | 4 | graphe : point 22, passage fermé avant |  | Dragon Cannon |  |
 | 216 | mr19i03 | Dormitory GF | 1 | graphe : point 22 |  | Prestige Points × 150 |  |
 | 217 | mr19i03 | Dormitory GF | 1 | graphe : point 22 |  | Mineral water |  |
 | 218 | mr19i03 | Dormitory GF | 1 | graphe : point 22 |  | Fresh boots |  |
@@ -1156,10 +1156,10 @@ Par chapitre : 1 : 46, 2 : 18, 3 : 5, 4 : 12, 5 : 49, 6 : 18, 7 : 23, 8 : 27, 9 
 | 696 | mr88b01 | Zoolan’s Mansion | 9 | graphe : point 337 |  | Yellow token × 20 |  |
 | 697 | mr88b01 | Zoolan’s Mansion | 9 | graphe : point 337 |  | Friendship Points × 160 |  |
 | 701 | mr88i01 | Mansion Hallway | 9 | graphe : point 337 |  | Eagle Buster |  |
-| 706 | mr01i19 | Gym | 2 | région |  | Slow-Mo |  |
-| 707 | mr01i19 | Gym | 2 | région |  | Fervour bracelet |  |
-| 711 | mr19b03 | Sweet Shop Area | 2 | région |  | Emperor Penguin No. 3 |  |
-| 712 | mr19b03 | Sweet Shop Area | 2 | région |  | Ticket from the Future |  |
+| 706 | mr01i19 | Gym | 4 | porte à clé |  | Slow-Mo |  |
+| 707 | mr01i19 | Gym | 4 | porte à clé |  | Fervour bracelet |  |
+| 711 | mr19b03 | Sweet Shop Area | 4 | porte à clé |  | Emperor Penguin No. 3 |  |
+| 712 | mr19b03 | Sweet Shop Area | 4 | porte à clé |  | Ticket from the Future |  |
 | 716 | mr19i07 | Storage Room | 2 | région |  | Emperor Penguin X |  |
 | 717 | mr19i07 | Storage Room | 2 | région |  | Crescent Moon |  |
 | 721 | mr15b04 | Lighthouse Top | ? | inconnu |  | Marine boots |  |
@@ -1264,10 +1264,10 @@ Sources : portes `0x4021` des scripts de carte (clé = argument 22) ; scripts la
 | Epsilon Ticket (42) | eve35500012 | parcours de compétition, équipe(s) 8 | étape ≥ 50000 | Something has changed on the\nExtra Competition Route underneath\nRaimon Junior High! | coffre 644 (mr13b02, ch. ?) |
 | Advanced Epsilon Ticket (43) | eve35500013 | parcours de compétition, équipe(s) 9 | étape ≥ 50000 | Something has changed on the\nExtra Competition Route underneath\nRaimon Junior High! | ? |
 | Genesis Ticket (44) | eve35500014 | parcours de compétition, équipe(s) 10 | étape ≥ 50000 | Something has changed on the\nExtra Competition Route underneath\nRaimon Junior High! | boutique 4 (Merchant - FF Stadium) |
-| Ticket from the Future (45) | eve35500015 | parcours de compétition, équipe(s) 11 | étape ≥ 110200 | Something has changed on the\nExtra Competition Route underneath\nRaimon Junior High! | coffre 712 (mr19b03, ch. 2) |
+| Ticket from the Future (45) | eve35500015 | parcours de compétition, équipe(s) 11 | étape ≥ 110200 | Something has changed on the\nExtra Competition Route underneath\nRaimon Junior High! | coffre 712 (mr19b03, ch. 4) |
 | Ticket of Darkness (47) | eve35500017 |  |  | Something has changed on one of\nthe Competition Routes! | boutique 3 (Kool Kit - Inazuma) |
 | Concert Ticket (48) | eve35500018 |  |  | What an incredible noise!\nIt sounds like a concert’s just started... | coffre 477 (mr32b17, ch. 8) |
-| Inazuma Ticket (49) | eve35500019 |  |  | Where’s that cheering coming from?\nSomething has changed on one of\nthe Competition Route | coffre 16 (mr19i02, ch. 1) |
+| Inazuma Ticket (49) | eve35500019 |  |  | Where’s that cheering coming from?\nSomething has changed on one of\nthe Competition Route | coffre 16 (mr19i02, ch. après la fin) |
 | Allstars Ticket (50) | eve35500020 |  |  | Where’s that cheering coming from?\nSomething has changed on one of\nthe Competition Route | boutique 3 (Kool Kit - Inazuma) |
 | Card Ticket (51) | eve35500021 |  |  | Huh?\nSomething has changed on one of\nthe Competition Routes! | ? |
 
@@ -1283,7 +1283,7 @@ Sources : portes `0x4021` des scripts de carte (clé = argument 22) ; scripts la
 | Final Notebook Vol. 6 (57) | objet de l'histoire | aucun script | coffre 782 (mr34i01, ch. après la fin) |
 | Final Notebook Vol. 7 (58) | objet de l'histoire | aucun script | ? |
 | Final Notebook Vol. 8 (59) | objet de l'histoire | aucun script | coffre 553 (mr28b02, ch. 10) |
-| Final Notebook Vol. 9 (60) | objet de l'histoire | aucun script | coffre 22 (mr19i04, ch. 1) |
+| Final Notebook Vol. 9 (60) | objet de l'histoire | aucun script | coffre 22 (mr19i04, ch. après la fin) |
 | Final Notebook Vol. 10 (61) | objet de l'histoire | donne : 32081300 | eve32081300 (ch. 8) |
 | Final Notebook Vol. 11 (62) | objet de l'histoire | aucun script | ? |
 | Canon’s communicator (63) | objet de l'histoire | donne : 32112000 | eve32112000 |
@@ -1302,7 +1302,7 @@ Sources : portes `0x4021` des scripts de carte (clé = argument 22) ; scripts la
 | Old pin badge (96) | objet clé | donne : 32051300; compte : 35130484 | coffre 266 (mr23b01, ch. 5); coffre 413 (mr31b12, ch. 7); coffre 466 (mr32b15, ch. 8); coffre 856 (mr16b17, ch. après la fin); coffre 986 (mr16i30, ch. ?); eve32051300 (ch. 5) |
 | Red token (97) | objet clé | aucun script | coffre 1 (mr07b03, ch. 1); coffre 62 (mr02b07, ch. 1); coffre 76 (mr02b10, ch. 1); coffre 176 (mr20b06, ch. 3); coffre 236 (mr21b03, ch. 5); coffre 281 (mr29b11, ch. 5) |
 | Blue token (98) | objet clé | aucun script | coffre 43 (mr02b04, ch. 1); coffre 146 (mr20b04, ch. 2); coffre 206 (mr01i29, ch. 4); coffre 222 (mr19i05, ch. 1); coffre 301 (mr29b15, ch. 5); coffre 316 (mr24b02, ch. 8) |
-| Yellow token (99) | objet clé | aucun script | coffre 4 (mr07b03, ch. 1); coffre 86 (mr02b12, ch. 1); coffre 141 (mr20i01, ch. 1); coffre 151 (mr20b05, ch. 2); coffre 192 (mr01b07, ch. 4); coffre 211 (mr19b02, ch. 1) |
+| Yellow token (99) | objet clé | aucun script | coffre 4 (mr07b03, ch. 1); coffre 86 (mr02b12, ch. 1); coffre 141 (mr20i01, ch. 1); coffre 151 (mr20b05, ch. 2); coffre 192 (mr01b07, ch. 4); coffre 211 (mr19b02, ch. 4) |
 
 ## Carte générale
 
@@ -1388,7 +1388,7 @@ Source : paquet `mr` (`mrXXyYY.mbld`, C17) ; nom du lieu = texte du repère de m
 | Carte | Lieu | Chapitre | Source | Exige | Mène à |
 |---|---|---|---|---|---|
 | mr01b07 | Inazuma Hospital | 4 | graphe : point 30 |  | mr01i29 |
-| mr01i19 | Gym | 2 | région |  | mr19b02 |
+| mr01i19 | Gym | 4 | porte à clé |  | mr19b02 |
 | mr01i27 | Hospital 2F | 4 | graphe : point 30 |  | mr07i03 |
 | mr01i29 | Hospital Reception | 4 | graphe : point 30 |  | mr01b07, mr07i03 |
 | mr02b02 | Tower | 4 | graphe : point 23 |  | mr01i02, mr02b13, mr02i11 |
@@ -1557,14 +1557,14 @@ Source : paquet `mr` (`mrXXyYY.mbld`, C17) ; nom du lieu = texte du repère de m
 | mr17d93 | New Training Facility | ? | inconnu |  |  |
 | mr17d94 | New Training Facility | ? | inconnu |  |  |
 | mr19b01 | Raimon Club Room | 1 | graphe : point 22 |  | mr07b03, mr19i03, mr19i08 |
-| mr19b02 | Raimon Gym | 1 | graphe : point 22 |  | mr01i19 (clé 78), mr07b03, mr19b03 (clé 79) |
-| mr19b03 | Sweet Shop Area | 2 | région |  | mr19b02, mr19i06 |
-| mr19i01 | Main Building GF | 1 | graphe : point 22 |  | mr07b03, mr19i02 |
-| mr19i02 | Main Building 1F | 1 | graphe : point 22 |  | mr19i01, mr19i04 |
+| mr19b02 | Raimon Gym | 4 | graphe : point 22, passage fermé avant |  | mr01i19 (clé 78), mr07b03, mr19b03 (clé 79) |
+| mr19b03 | Sweet Shop Area | 4 | porte à clé |  | mr19b02, mr19i06 |
+| mr19i01 | Main Building GF | après la fin | graphe : point 22, passage fermé avant |  | mr07b03, mr19i02 |
+| mr19i02 | Main Building 1F | après la fin | graphe : point 22, passage fermé avant |  | mr19i01, mr19i04 |
 | mr19i03 | Dormitory GF | 1 | graphe : point 22 |  | mr07b03, mr19b01, mr19i05 |
-| mr19i04 | Main Building 2F | 1 | graphe : point 22 |  | mr19i02 |
+| mr19i04 | Main Building 2F | après la fin | graphe : point 22, passage fermé avant |  | mr19i02 |
 | mr19i05 | Dormitory 1F | 1 | graphe : point 22 |  | mr19i03 |
-| mr19i06 | Sweet Shop | 2 | région |  | mr19b03 |
+| mr19i06 | Sweet Shop | 4 | porte à clé |  | mr19b03 |
 | mr19i07 | Storage Room | 2 | région |  | mr19i08 |
 | mr19i08 | Club Room | 1 | graphe : point 22 |  | mr19b01, mr19i07 (clé 77) |
 | mr20b01 | Tokyo International Airport | 1 | graphe : point 192 |  | mr20i01 |

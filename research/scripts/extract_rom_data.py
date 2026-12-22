@@ -56,10 +56,16 @@ OP_FUNCTION = 0x3001  # (n°, étiquette, paramètres…) : début de fonction ;
 OP_BOX = 0x4020
 OP_LINK = 0x4021  # coffre : (4, n° dans la carte, 0, 1) ; porte : 24 arguments, carte d'arrivée en texte
 CHEST_LINK = 4
+ZONE_LINK = 1  # 0x4021 (1, n°, …) : zone n°, dans la boîte 0x4020 qui précède
 OP_EXIT = 0x4027  # sortie de carte : carte d'arrivée = texte de l'instruction
 DOOR_ARGS = 24
 DOOR_KEY = 22  # argument de la clé exigée par une porte (IE2, à revérifier : #6)
 OP_MINIMAP = 0x4037  # (…, texte « mrXXyYY_mn », texte du nom du lieu, …) dans les scripts d'initialisation
+NOT_RIGHT_NOW = 35_140_267
+"""Script où Mark dit « Not right now… » et recule : l'entrée est fermée (C95)."""
+OP_HERE = 0x401D  # n° de la zone où est Mark
+STORY_STEP = 65541
+OP_EQUAL, OP_LESS = 0x7003, 0x7005  # (a, b) : a == b, a < b
 CHAPTERS = 10  # « You completed chapter 10! » est le dernier jalon ; le chapitre 11 n'a qu'une scène
 PROLOGUE = 0
 AFTER_ENDING = 11
@@ -335,6 +341,66 @@ def reachable(start: str, links: dict[str, list[tuple[str, int]]], avoid: Iterab
                 seen.add(target)
                 todo.append(target)
     return seen
+
+
+def closed_zones(code: list[Instruction]) -> dict[int, int]:
+    """Zone → étape de l'histoire où elle s'ouvre : fonctions d'un script de chapitre qui lancent NOT_RIGHT_NOW tant que
+    l'étape est plus petite (C95)."""
+    out: dict[int, int] = {}
+    function: list[Instruction] = []
+    for ins in [*code, Instruction(-1, OP_FUNCTION, (), ())]:
+        if ins.opcode != OP_FUNCTION:
+            function.append(ins)
+            continue
+        if any(NOT_RIGHT_NOW in i.args for i in function):
+            here = {i.number for i in function if i.opcode == OP_HERE}
+            until = [i.args[1] for i in function if i.opcode == OP_LESS and i.args[0] == STORY_STEP]
+            for i in function:
+                if i.opcode == OP_EQUAL and i.args[0] in here and until:
+                    out[i.args[1]] = max(until)
+        function = []
+    return out
+
+
+def closed_exits(code: list[Instruction], texts: dict[int, list[tuple[int, bytes]]], zones: dict[int, int],
+                 ) -> dict[str, int]:
+    """Carte d'arrivée → étape où s'ouvre le premier de ses passages, si tous sont dans une zone fermée."""
+    found: list[tuple[str, float, float]] = []
+    boxes: list[tuple[int, tuple[int, ...]]] = []
+    box: tuple[int, ...] = ()
+    for ins in code:
+        if ins.opcode == OP_BOX:
+            box = ins.args
+        target = next((t for t in (raw.decode("latin-1") for _, raw in texts.get(ins.number, [])) if MAP_CODE.fullmatch(t)),
+                      None)
+        if ins.opcode == OP_EXIT and target:
+            found.append((target, ins.args[0], ins.args[2]))
+        elif ins.opcode == OP_LINK and box:
+            if target and len(ins.args) == DOOR_ARGS:
+                found.append((target, box[1], box[3]))
+            elif ins.args[0] == ZONE_LINK and ins.args[1] in zones:
+                boxes.append((zones[ins.args[1]], box))
+    steps: dict[str, list[int]] = {}
+    for target, x, z in found:
+        steps.setdefault(target, []).append(max(
+            (step for step, b in boxes if abs(x - b[1]) <= b[4] and abs(z - b[3]) <= b[6]), default=0))
+    return {target: min(values) for target, values in steps.items() if min(values)}
+
+
+def reach_chapters(start: str, chapter: int, links: dict[str, list[tuple[str, int]]],
+                   closed: dict[tuple[str, str], int]) -> dict[str, int]:
+    """Carte → chapitre où on l'atteint depuis start (ouvert au chapitre donné), par les passages sans clé ; un passage
+    fermé attend son chapitre."""
+    out = {start: chapter}
+    todo = [start]
+    while todo:
+        place = todo.pop()
+        for target, key in links.get(place, ()):
+            when = max(out[place], closed.get((place, target), 0))
+            if not key and when < out.get(target, AFTER_ENDING + 1):
+                out[target] = when
+                todo.append(target)
+    return out
 
 
 def after_ending_maps(script_info_map: str) -> set[str]:
@@ -617,7 +683,13 @@ class Rom:
         for code, graph in self.graph_chapters.items():
             if dated.get(code, (None, ""))[1] not in ("vu en jeu", "après la fin"):
                 dated[code] = graph
-        return spread_dates(dated, self.links)
+        dated = spread_dates(dated, self.links)
+        # derrière une porte à clé : pas avant la carte où est la porte
+        for place, target in [(place, target) for place, links in sorted(self.links.items()) for target, key in links if key]:
+            for code in reachable(target, self.links, avoid=[place]) - set(self.graph_chapters) if place in dated else ():
+                if code in dated and dated[code][0] < dated[place][0]:
+                    dated[code] = (dated[place][0], "porte à clé")
+        return dated
 
     @cached_property
     def exchanges(self) -> dict[int, Exchange]:
@@ -712,6 +784,16 @@ class Rom:
         return chapter, ", ".join(others)
 
     @cached_property
+    def closed_links(self) -> dict[tuple[str, str], int]:
+        """(carte, carte d'arrivée) → chapitre où s'ouvre un passage que l'histoire ferme d'abord (C95)."""
+        zones: dict[int, int] = {}
+        for number in sorted(self.eve):
+            if chapter_start(number) is not None:
+                zones |= closed_zones(self.script_texts(number)[0])
+        return {(code, target): min(step // 10_000, AFTER_ENDING) for code, script in self.map_scripts.items()
+                for target, step in closed_exits(*script, zones).items()}
+
+    @cached_property
     def graph_chapters(self) -> dict[str, tuple[int, str]]:
         """Carte → (chapitre, « graphe : point p ») pour les cartes atteintes sans clé depuis un point de la carte générale
         ouvert par l'histoire ; le plus tôt des points qui l'atteignent (C87)."""
@@ -722,9 +804,10 @@ class Rom:
                 if chapter is None:
                     continue
                 for arrival in arrivals:
-                    for code in reachable(arrival, self.links):
-                        if code not in out or chapter < out[code][0]:
-                            out[code] = (chapter, f"graphe : point {spot}")
+                    for code, when in reach_chapters(arrival, chapter, self.links, self.closed_links).items():
+                        if code not in out or when < out[code][0]:
+                            late = ", passage fermé avant" if when > chapter else ""
+                            out[code] = (when, f"graphe : point {spot}{late}")
         return out
 
     @cached_property

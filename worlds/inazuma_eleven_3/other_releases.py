@@ -2,7 +2,7 @@
 research/scripts/build_other_releases.py from the ROMs: do not edit by hand. Both releases change the same things.
 """
 
-MISSING_CHESTS: tuple[int, ...] = (12, 56, 91, 92, 93, 176, 177, 178)
+MISSING_CHESTS: tuple[int, ...] = (56, 91, 92, 93, 176, 177, 178)
 """Chests of the world these releases do not have."""
 
 CHEST_CONTENTS: dict[int, tuple[tuple[int, int], ...]] = {
@@ -11,7 +11,6 @@ CHEST_CONTENTS: dict[int, tuple[tuple[int, int], ...]] = {
     4: ((799, 1),),
     7: ((513, 45),),
     8: ((778, 1),),
-    17: ((596, 1),),
     36: ((98, 1),),
     46: ((513, 100),),
     61: ((455, 1),),
@@ -77,9 +76,6 @@ CHEST_POSITIONS: dict[int, tuple[float, float]] = {
     6: (17.5, -9.0),
     7: (-20.9, 6.6),
     8: (-3.6, 22.3),
-    11: (-4.4, -8.0),
-    16: (18.5, 4.3),
-    22: (-18.6, 5.0),
     38: (-15.5, 13.5),
     41: (13.4, -0.5),
     42: (8.7, 21.5),
