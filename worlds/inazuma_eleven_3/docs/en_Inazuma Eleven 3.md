@@ -38,6 +38,11 @@ locations yet.
 - **Challenge Wins**: winning challenges (the mini-matches met at random while walking around) sends checks at 1, 3, 5,
   10, 15, 20, 25, 30, 40 and 50 wins; the option sets how many of these tiers are in your game. The game keeps the count
   in your save, so wins made while the client was closed count too. The story's challenges are left out.
+- **Recruits**: recruiting players sends checks at 1, 2, 3, 5, 8, 10, 15, 20, 25 and 30 players; the option sets how many
+  of these tiers are in your game. Use the Connection System (the terminal of the dormitory or of the team bus, from the
+  middle of chapter 3 on): choose a player, pay in Friendship Points, then find the player on the map. The players the
+  story gives you do not count. **Special Recruits** adds a check for each of three captains: Dolph Hensen, Bilal Kalil
+  and Changsu Choi, recruited from their team with the machine of the dormitory.
 
 ## What is the goal?
 

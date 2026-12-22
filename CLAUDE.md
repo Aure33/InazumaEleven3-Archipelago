@@ -129,6 +129,8 @@ Premier regard sur les ROM : [research/etude_rom.md](research/etude_rom.md). Dé
     essayées avec le vrai client (C83). `state_ram.py` lit la mémoire d'un état sauvegardé sans BizHawk.
   - **#49 commencé** (C84, D36) : compteurs de Défis trouvés dans les états sauvegardés, option `challenge_wins` codée (paliers
     d'IE1 / IE2) ; reste à gagner un Défi au hasard en jeu avec le vrai client.
+  - **#50 commencé** (C85, D37) : table des joueurs recrutés trouvée dans les états sauvegardés, carte des connexions lue
+    (`network.py`), options `recruits` et `special_recruits` codées ; reste à recruter un joueur avec le vrai client.
   - **À faire ensuite** : reste de #16 (une issue par option, #49 à #51, état dans
     [research/options.md](research/options.md)), fin de #10 (défis), puis M6–M8.
 

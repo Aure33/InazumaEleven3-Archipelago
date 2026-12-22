@@ -96,6 +96,31 @@ class ChallengeWins(Range):
     default = 0
 
 
+class Recruits(Range):
+    """
+    Recruiting players sends checks at 1, 2, 3, 5, 8, 10, 15, 20, 25 and 30 players recruited. Use the Connection System
+    (the terminal of the dormitory or of the team bus, from the middle of chapter 3 on): choose a player, pay in
+    Friendship Points, then find the player on the map. This sets how many of these tiers are locations: 0 for none, 10
+    for all of them (up to 30 players). Only players beyond the story team count. No tier with the goal before chapter 4;
+    15 players waits for chapter 7, 20 for chapter 8, and 25 or more for chapter 10.
+    """
+
+    display_name = "Recruits"
+    range_start = 0
+    range_end = 10
+    default = 0
+
+
+class SpecialRecruits(Toggle):
+    """
+    Three captains are locations of their own: Dolph Hensen (Big Waves; he wants Hurley Kane in your party), Bilal Kalil
+    (Desert Lions) and Changsu Choi (Fire Dragon). Recruit them from their team with the recruiting machine of the
+    dormitory, find them on the map and beat them. Only with the goal at chapter 6 or later.
+    """
+
+    display_name = "Special Recruits"
+
+
 @dataclass
 class InazumaEleven3Options(PerGameCommonOptions):
     goal_chapter: GoalChapter
@@ -105,3 +130,5 @@ class InazumaEleven3Options(PerGameCommonOptions):
     friendly_matches: FriendlyMatches
     friendly_match_grades: FriendlyMatchGrades
     challenge_wins: ChallengeWins
+    recruits: Recruits
+    special_recruits: SpecialRecruits
