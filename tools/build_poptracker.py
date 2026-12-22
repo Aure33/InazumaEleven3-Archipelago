@@ -1,10 +1,11 @@
 """Build the PopTracker pack of the world from its own data, so the two never diverge (issue #15).
 
-The pack has one tab per area with a card per room (its chests are pins), a Story tab with the story matches and the end
-of each chapter, a Shops tab with a card per shop (option shop_checks: one pin per good that is a location), and the
-progression items (door keys and region maps). Chest positions on the room maps are not known
-yet (research/decisions.md, C17: the map object records hold no position), so the pins of a card stand in a row, in the
-order of the chest numbers: hover a pin to read its name.
+The pack has one tab per area with a card per room: its minimap from the game (top screen) with a pin on each chest,
+where it stands (tools/poptracker_pins.json, made from the ROM by `research/scripts/minimaps.py pins`), a Story tab with
+the story matches and the end of each chapter, a Shops tab with a card per shop, one tab per other option, and the
+progression items (door keys and region maps). The minimaps come from the player's own ROM: extract them first (they
+stay in build/, out of Git), or the cards get a grey box:
+    research/.venv/bin/python research/scripts/minimaps.py render build/tracker_assets/minimaps
 
 Logic: the same as rules.py, location by location (door keys, region maps), plus the story chapter the player has
 reached (the client stores it in the server's data storage, client.tracker_keys). Autotracking uses the Archipelago
@@ -13,11 +14,14 @@ connection of PopTracker: received items and checked locations come from the ser
 
 Run with the Python of the Archipelago clone (it imports the world):
     ~/Coding/ArchipelagoRom/Archipelago/.venv/bin/python tools/build_poptracker.py [--deploy <PopTracker packs folder>]
-Output: build/poptracker/inazuma_eleven_3/ and build/poptracker/inazuma_eleven_3.zip. Nothing of the game goes in it.
+Output: build/poptracker/inazuma_eleven_3/ and build/poptracker/inazuma_eleven_3.zip. Without the minimaps, nothing
+of the game goes in it: that is the pack to publish (the player adds the maps with worlds/.../minimap_tool.py).
 """
 from __future__ import annotations
 
+import itertools
 import json
+import math
 import os
 import shutil
 import sys
@@ -52,6 +56,9 @@ from worlds.inazuma_eleven_3.locations import (
 from worlds.inazuma_eleven_3.options import ShopChecks
 
 OUT = REPO / "build/poptracker/inazuma_eleven_3"
+MINIMAPS = REPO / "build/tracker_assets/minimaps"
+PINS = json.loads((REPO / "tools/poptracker_pins.json").read_text())
+"""Per map: the useful frame of its minimap (pixels); per chest and map: its pixel on that minimap (research C89)."""
 VERSION = json.loads((REPO / "worlds/inazuma_eleven_3/archipelago.json").read_text())["world_version"]
 FONT = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
 BACKGROUND, GOLD, WHITE = (24, 24, 30), (245, 215, 120), (235, 235, 235)
@@ -71,6 +78,7 @@ BOARDS = (("Inazuma Town", ("mr01", "mr02")), ("Raimon and Schools", ("mr03", "m
           ("Liocott", ("mr21", "mr22", "mr23", "mr24", "mr25", "mr26", "mr27", "mr28")),
           ("Stadium Ports", ("mr29", "mr30", "mr31", "mr32", "mr33")), ("Other", ("mr88",)))
 COLUMNS, CARD_W, TITLE_H, GAP, PIN, PINS_PER_ROW, ROW_H = 3, 360, 30, 14, 20, 12, 28
+ROOM_COLUMNS, THUMB_W, THUMB_H = 4, 340, 260
 STORY_COLUMNS, STORY_W, STORY_H = 2, 420, 218
 SHOP_COLUMNS = 4
 
@@ -84,6 +92,48 @@ def font(size: int) -> ImageFont.FreeTypeFont | ImageFont.ImageFont:
 
 def place_of(data: ChestData) -> str:
     return data.name.split(" - ", 1)[0]
+
+
+def thumbnail(map_code: str) -> tuple[Image.Image, tuple[int, int], float]:
+    """The room's minimap cut to its useful frame and scaled to fit the card (a grey box of the same size without the
+    extracted images), with the frame's corner and the scale, to put the pins on it."""
+    left, top, right, bottom = PINS["maps"][map_code]
+    scale = min(THUMB_W / (right - left), THUMB_H / (bottom - top), 2)
+    size = (max(1, round((right - left) * scale)), max(1, round((bottom - top) * scale)))
+    path = MINIMAPS / f"{map_code}.png"
+    if path.exists():
+        image = Image.open(path).convert("RGB").crop((left, top, right, bottom))
+        image = image.resize(size, Image.NEAREST if scale >= 1 else Image.LANCZOS)
+    else:
+        image = Image.new("RGB", size, (60, 60, 70))
+        draw = ImageDraw.Draw(image)
+        for i, line in enumerate(("Map not included", "(game image)")):
+            draw.text((size[0] // 2, size[1] // 2 + (i * 2 - 1) * 9), line, font=font(13), fill=WHITE, anchor="mm")
+    return image, (left, top), scale
+
+
+def spread(points: dict[str, tuple[float, float]], bounds: tuple[int, int, int, int]) -> dict[str, tuple[int, int]]:
+    """Push apart the pins of chests that stand side by side, so each one can be clicked; keep them in the card."""
+    spots = {name: [x, y] for name, (x, y) in points.items()}
+    for _ in range(60):
+        moved = False
+        for a, b in itertools.combinations(sorted(spots), 2):
+            (ax, ay), (bx, by) = spots[a], spots[b]
+            dx, dy = bx - ax, by - ay
+            distance = math.hypot(dx, dy)
+            if distance < PIN + 2:
+                if distance < 0.01:
+                    dx, dy, distance = 1.0, 0.0, 1.0
+                push = (PIN + 2 - distance) / 2
+                spots[a] = [ax - dx / distance * push, ay - dy / distance * push]
+                spots[b] = [bx + dx / distance * push, by + dy / distance * push]
+                moved = True
+        for spot in spots.values():
+            spot[0] = min(max(spot[0], bounds[0] + PIN / 2), bounds[2] - PIN / 2)
+            spot[1] = min(max(spot[1], bounds[1] + PIN / 2), bounds[3] - PIN / 2)
+        if not moved:
+            break
+    return {name: (round(x), round(y)) for name, (x, y) in spots.items()}
 
 
 def board_of(map_code: str) -> str:
@@ -129,6 +179,47 @@ def build_board(rooms: dict[str, list[Pin]], titles: dict[str, str],
                   anchor="ra")
         for index, data in enumerate(pins):
             spots[data.name] = pin_spot(x, y, index)
+    return canvas, spots
+
+
+SLOTS: list[dict] = []
+"""Where each minimap goes on a board (written to images/maps/minimap_slots.json): the tool of the apworld
+(worlds/inazuma_eleven_3/minimap_tool.py) pastes the player's own minimaps there."""
+
+
+def build_room_board(title: str, rooms: dict[str, list[ChestData]]) -> tuple[Image.Image, dict[str, tuple[int, int]]]:
+    """Cards of the rooms in columns (each card goes to the shortest column), and the pin spot of every chest."""
+    cards = []
+    for map_code, chests in sorted(rooms.items(), key=lambda item: (min(d.chapter for d in item[1]), item[0])):
+        thumb, corner, scale = thumbnail(map_code)
+        cards.append((map_code, chests, (thumb, corner, scale), TITLE_H + thumb.height + 10))
+    columns = min(ROOM_COLUMNS, len(cards))
+    heights = [GAP] * columns
+    placed = []
+    for card in cards:
+        column = heights.index(min(heights))
+        placed.append((card, GAP + column * (CARD_W + GAP), heights[column]))
+        heights[column] += card[3] + GAP
+    canvas = Image.new("RGB", (GAP + columns * (CARD_W + GAP), max(heights)), BACKGROUND)
+    draw = ImageDraw.Draw(canvas)
+    spots: dict[str, tuple[int, int]] = {}
+    for (map_code, chests, (thumb, corner, scale), height), x, y in placed:
+        draw.rounded_rectangle((x, y, x + CARD_W, y + height), radius=8, outline=(90, 90, 110), width=2)
+        chapter = min(d.chapter for d in chests)
+        size = 17
+        while size > 11 and draw.textlength(place_of(chests[0]), font=font(size)) > CARD_W - 70:
+            size -= 1
+        draw.text((x + 10, y + 6 + (17 - size) // 2), place_of(chests[0]), font=font(size), fill=GOLD)
+        draw.text((x + CARD_W - 10, y + 7), f"Ch. {chapter}", font=font(14), fill=WHITE, anchor="ra")
+        left, top = x + (CARD_W - thumb.width) // 2, y + TITLE_H
+        canvas.paste(thumb, (left, top))
+        SLOTS.append({"board": map_id(title), "minimap": map_code, "crop": PINS["maps"][map_code],
+                      "size": list(thumb.size), "at": [left, top], "nearest": scale >= 1})
+        points = {}
+        for data in chests:
+            px, py = PINS["chests"][str(data.number)][map_code]
+            points[data.name] = (left + (px - corner[0]) * scale, top + (py - corner[1]) * scale)
+        spots.update(spread(points, (x + 2, top, x + CARD_W - 2, top + thumb.height)))
     return canvas, spots
 
 
@@ -179,20 +270,21 @@ def chest_rules(data: ChestData) -> list[list[str]]:
 
 
 def build() -> None:
+    SLOTS.clear()
     if OUT.exists():
         shutil.rmtree(OUT)
     (OUT / "images/maps").mkdir(parents=True)
     (OUT / "images/items").mkdir(parents=True)
+
+    if not MINIMAPS.is_dir():
+        print(f"{MINIMAPS} is missing: the cards get a grey box (run research/scripts/minimaps.py render first).")
 
     rooms_by_board: dict[str, dict[str, list[ChestData]]] = defaultdict(lambda: defaultdict(list))
     for data in CHESTS:
         rooms_by_board[board_of(data.map)][data.map].append(data)
     maps, locations, mapping = [], [], {}
     for title, _ in BOARDS:
-        rooms = rooms_by_board[title]
-        canvas, spots = build_board(
-            {code: [Pin(d.name, d.chapter, d.number) for d in chests] for code, chests in rooms.items()},
-            {code: place_of(chests[0]) for code, chests in rooms.items()})
+        canvas, spots = build_room_board(title, rooms_by_board[title])
         canvas.save(OUT / f"images/maps/{map_id(title)}.png")
         maps.append({"name": map_id(title), "location_size": PIN, "location_border_thickness": 3,
                      "img": f"images/maps/{map_id(title)}.png"})
@@ -200,6 +292,7 @@ def build() -> None:
             for data in room:
                 locations.append(location(data.name, data.chapter, chest_rules(data), map_id(title), spots[data.name]))
 
+    (OUT / "images/maps/minimap_slots.json").write_text(json.dumps({"version": 1, "slots": SLOTS}), encoding="utf-8")
     story_board().save(OUT / "images/maps/story.png")
     maps.append({"name": "story", "location_size": 28, "location_border_thickness": 3, "img": "images/maps/story.png"})
     matches: dict[int, list[str]] = defaultdict(list)
