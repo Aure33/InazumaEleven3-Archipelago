@@ -266,7 +266,7 @@ def original_contents(goal: int) -> list[str]:
 def region_maps_needed(world: InazumaEleven3World) -> list[tuple[str, ...]]:
     """The region maps asked by the included locations: any one of each tuple opens the location (rules.py)."""
     options = world.options
-    goal = options.goal_chapter.value
+    goal = world.last_chapter
     needed = [data.region_maps for data in included_chests(goal)]
     needed += [good.region_maps for good in included_shop_goods(goal, options.shop_checks.value).values()]
     needed += [(check.team.region_map,) for check in included_friendlies(
