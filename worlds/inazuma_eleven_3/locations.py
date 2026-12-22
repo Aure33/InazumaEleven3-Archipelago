@@ -262,6 +262,18 @@ def original_contents(goal: int) -> list[str]:
             + [ITEM_NAMES_BY_NUMBER[number] for gift in included_gifts(goal) if gift.shuffled for number in gift.items])
 
 
+def region_maps_needed(world: InazumaEleven3World) -> list[tuple[str, ...]]:
+    """The region maps asked by the included locations: any one of each tuple opens the location (rules.py)."""
+    options = world.options
+    goal = options.goal_chapter.value
+    needed = [data.region_maps for data in included_chests(goal)]
+    needed += [good.region_maps for good in included_shop_goods(goal, options.shop_checks.value).values()]
+    needed += [(check.team.region_map,) for check in included_friendlies(
+        goal, bool(options.friendly_matches), options.friendly_match_grades.value,
+        bool(options.friendly_match_extra_teams)).values() if check.team.region_map]
+    return [region_maps for region_maps in dict.fromkeys(needed) if region_maps]
+
+
 def create_all_locations(world: InazumaEleven3World) -> None:
     goal = world.options.goal_chapter.value
 
