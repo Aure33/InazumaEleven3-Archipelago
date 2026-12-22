@@ -9,7 +9,7 @@ chacune ; les détails de chaque option sont **à valider** au moment de son iss
 | `exp_multiplier` | fait, essayé (C37), vu sur un vrai match (C45) | — |
 | `shop_checks` | fait, essayé dans une boutique (C44) | renommer les articles (une écriture ne suffit pas, C47 : il faut intervenir dans le code) (boutiques dans le pack : faites) |
 | `progressive_chapters` | fait pour les ch. 2 à 10, **activé par défaut** (D19) ; les neuf attentes essayées avec le client (C59, C76) | — |
-| Dons de l'histoire (lieux) | fait (11 lieux, C56), un don essayé (C57) | — |
+| Dons de l'histoire (lieux) | fait (11 lieux, C56), un don essayé avec le client (C57), ceux du ch. 10 vus en jeu (C77) | — |
 | `death_link` + `death_link_penalty` | à faire | chrono, notre score et fin de match trouvés (C46) ; écrire le chrono à 15:00 fait perdre (C49, piste pour infliger le DeathLink) ; score adverse trouvé (C75) ; reste à reconnaître une défaite et des scores serrés |
 | `friendly_matches` + `friendly_match_grades` | à faire | parcours de compétition : où le jeu range victoires et notes |
 | `challenge_wins` | à faire | compteur de Défis gagnés dans la sauvegarde |

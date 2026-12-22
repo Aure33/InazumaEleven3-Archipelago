@@ -18,7 +18,8 @@ import ssd
 from rom3ds import Game
 
 STORY_STEP = 65541
-OP_FUNCTION, OP_MAP, OP_SPAWN, OP_ID = 0x3001, 0x7011, 0x305A, 0x7003
+OP_FUNCTION, OP_MAP, OP_ID = 0x3001, 0x7011, 0x7003
+OP_SPAWNS = (0x305A, 0x308C)
 COMPARE = {0x7003: "=", 0x7005: "<", 0x7006: "<="}
 """(a, b) : a == b, a < b (hypothèse : borne haute d'une plage) ou a <= b."""
 LOCAL_OPS = range(0x2000, 0x2100)
@@ -65,7 +66,7 @@ def functions(code: list[ssd.Instruction], texts: dict[int, list[tuple[int, byte
                 current.steps.append(({"<": ">", "<=": ">=", "=": "="}[compare], first))
         elif ins.opcode == OP_ID and len(ins.args) == 2:
             current.people.append(ins.args[1])
-        elif ins.opcode == OP_SPAWN and len(ins.args) >= 5:
+        elif ins.opcode in OP_SPAWNS and len(ins.args) >= 5:
             current.spawns[ins.args[0]] = tuple(round(value / 4096, 2) for value in ins.args[2:5])
         elif ins.opcode in LOCAL_OPS:
             current.events += [value for value in ins.args if value in EVENTS and value not in current.events]
