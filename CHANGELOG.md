@@ -7,6 +7,8 @@ This file lists the notable changes to the world. Versions follow `world_version
 
 - Options **Friendly Matches** and **Friendly Match Grades** (off by default): beating 5 teams of the Extra Competition
   Route sends checks, and grades A and S can send more. The PopTracker pack has a **Friendly** tab.
+- Option **Challenge Wins** (0 to 10 tiers, 0 by default): winning 1, 3, 5… up to 50 random challenges sends checks. The
+  PopTracker pack has a **Challenges** tab.
 - Five more **story matches** are checks: Neo National, Team D, The Empire, Team Ogre (chapter 8) and Team Zoolan.
 - Option **Progressive Chapters** (on by default): a new chapter waits for one more Progressive Chapter item. Chapters
   2 to 10 wait. All nine waiting points tried in game with the client.

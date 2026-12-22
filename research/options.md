@@ -12,7 +12,7 @@ chacune ; les détails de chaque option sont **à valider** au moment de son iss
 | Dons de l'histoire (lieux) | fait (11 lieux, C56), un don essayé avec le client (C57), ceux du ch. 10 vus en jeu (C77) | — |
 | `death_link` + `death_link_penalty` | à faire | chrono, notre score et fin de match trouvés (C46) ; écrire le chrono à 15:00 fait perdre (C49, piste pour infliger le DeathLink) ; score adverse trouvé (C75) ; reste à reconnaître une défaite et des scores serrés |
 | `friendly_matches` + `friendly_match_grades` | fait pour 5 équipes (D35), essayé avec le client (C83) | équipes à objet, capitaines et tickets ([matchs_amicaux.md](matchs_amicaux.md)) |
-| `challenge_wins` | à faire | compteur de Défis gagnés dans la sauvegarde |
+| `challenge_wins` | codé (D36), pas encore essayé avec le client | un Défi au hasard gagné à voir en jeu (C84) |
 | `recruits` + `special_recruits` | à faire | liste des amis en sauvegarde (fiches de 0x6C octets, C35) et lieux de recrutement |
 | Coffres et boutiques qui annoncent l'objet | à faire | texte « You got … » en mémoire ; noms des articles (ci-dessus) |
 | Fins d'après-jeu (`goal`) | à faire | Team Ogre du chapitre 11 (D25) |

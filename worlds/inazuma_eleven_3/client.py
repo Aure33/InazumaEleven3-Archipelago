@@ -21,8 +21,8 @@ from .chapters import reachable_chapter, step_to_write
 from .experience import exp_word, needs_patch
 from .items import GAME_NAME, ITEM_NAME_TO_ID, PROGRESSIVE_CHAPTER
 from .location_data import CHESTS, ITEMS, POINTS, STORY_GIFTS, STORY_MATCHES, GiftData
-from .locations import (CHAPTER_ID_BASE, CHEST_ID_BASE, FRIENDLY_CHECKS, FRIENDLY_IDS, LAST_CHAPTER,
-                        LOCATION_NAME_TO_ID, SHOP_GOODS, FriendlyCheck, chapter_end_step)
+from .locations import (CHALLENGES, CHAPTER_ID_BASE, CHEST_ID_BASE, FRIENDLY_CHECKS, FRIENDLY_IDS, LAST_CHAPTER,
+                        LOCATION_NAME_TO_ID, SHOP_GOODS, FriendlyCheck, chapter_end_step, random_challenges_won)
 from .rom import PATCH_FILE_ENDING
 
 if TYPE_CHECKING:
@@ -72,6 +72,8 @@ class Snapshot(NamedTuple):
     counter: int
     route: bytes = b""
     """Records of the Extra Competition Route (ram.COMPETITION_ROUTE)."""
+    challenge_wins: int = 0
+    """The game's counter of challenges won, story challenges included (ram.CHALLENGE_WINS)."""
 
 
 def release_of(signature: bytes, version: bytes) -> str | None:
@@ -104,6 +106,9 @@ def chest_opened(chests: bytes, number: int) -> bool:
 FRIENDLY_BY_ID = {FRIENDLY_IDS[name]: check for name, check in FRIENDLY_CHECKS.items()}
 
 
+CHALLENGE_WINS_BY_ID = {LOCATION_NAME_TO_ID[name]: wins for name, wins in CHALLENGES.items()}
+
+
 def friendly_done(route: bytes, check: FriendlyCheck) -> bool:
     """At least one win against the team, with the grade the location asks for."""
     record = int.from_bytes(route[2 * check.place:2 * check.place + 2], "little")
@@ -111,10 +116,13 @@ def friendly_done(route: bytes, check: FriendlyCheck) -> bool:
 
 
 def done_locations(snapshot: Snapshot, location_ids: Collection[int]) -> set[int]:
-    """Locations among `location_ids` that the game shows as done: story step reached, friendly match won or chest opened."""
+    """Locations among `location_ids` that the game shows as done: story step reached, friendly match or enough
+    challenges won, or chest opened."""
+    won = random_challenges_won(snapshot.challenge_wins, snapshot.story_step)
     return {location_id for location_id in location_ids
             if (snapshot.story_step >= STORY_STEPS[location_id] if location_id in STORY_STEPS
                 else friendly_done(snapshot.route, FRIENDLY_BY_ID[location_id]) if location_id in FRIENDLY_BY_ID
+                else won >= CHALLENGE_WINS_BY_ID[location_id] if location_id in CHALLENGE_WINS_BY_ID
                 else chest_opened(snapshot.chests, location_id - CHEST_ID_BASE))}
 
 
@@ -223,7 +231,7 @@ class InazumaEleven3Client(BizHawkClient):
         return True
 
     async def read_snapshot(self, ctx: BizHawkClientContext) -> Snapshot:
-        map_code, step, chests, inventory, points, counter, route = await bizhawk.read(ctx.bizhawk_ctx, [
+        map_code, step, chests, inventory, points, counter, route, wins = await bizhawk.read(ctx.bizhawk_ctx, [
             (ram.CURRENT_MAP, 8, ram.FCRAM),
             (ram.STORY_STEP, 4, ram.FCRAM),
             (ram.OPENED_CHESTS, ram.OPENED_CHESTS_SIZE, ram.FCRAM),
@@ -231,11 +239,12 @@ class InazumaEleven3Client(BizHawkClient):
             (ram.PRESTIGE_POINTS, 8, ram.FCRAM),
             (ram.RECEIVED_ITEMS_COUNTER, 2, ram.FCRAM),
             (ram.COMPETITION_ROUTE, ram.COMPETITION_ROUTE_SIZE, ram.FCRAM),
+            (ram.CHALLENGE_WINS, 4, ram.FCRAM),
         ])
         return Snapshot(map_code, int.from_bytes(step, "little"), chests, inventory,
                         {"Prestige Points": int.from_bytes(points[:4], "little"),
                          "Friendship Points": int.from_bytes(points[4:], "little")},
-                        int.from_bytes(counter, "little"), route)
+                        int.from_bytes(counter, "little"), route, int.from_bytes(wins, "little"))
 
     async def game_watcher(self, ctx: BizHawkClientContext) -> None:
         if ctx.server is None or ctx.server.socket.closed or ctx.slot is None:

@@ -22,6 +22,8 @@ GIFT_ID_BASE = 6_000
 FRIENDLY_ID_BASE = 8_000
 """A friendly match win's location ID is FRIENDLY_ID_BASE + the team's place on the Extra Competition Route; its grade
 locations are 100 (grade A) and 200 (grade S) further."""
+CHALLENGE_ID_BASE = 7_000
+"""A challenge wins tier's location ID is CHALLENGE_ID_BASE + the number of wins."""
 SHOP_ID_BASE = 12_000
 """A shop good's location ID is SHOP_ID_BASE + 10 x its shop number + its rank, cheapest first."""
 LAST_CHAPTER = 10
@@ -102,12 +104,34 @@ def friendly_holds_nothing_needed(check: FriendlyCheck) -> bool:
     return check.grade == FRIENDLY_GRADES[-1][1]
 
 
+CHALLENGE_WIN_TIERS = (1, 3, 5, 10, 15, 20, 25, 30, 40, 50)
+"""Same tiers as in the worlds of the first two games."""
+CHALLENGE_CHAPTER = 2
+"""Random challenges start in chapter 1, after the first story matches; the locations wait for chapter 2 (D36)."""
+CHALLENGES: dict[str, int] = {f"Win {wins} Challenge{'s' if wins > 1 else ''}": wins for wins in CHALLENGE_WIN_TIERS}
+STORY_CHALLENGE_STEPS = (10300, 11100, 11200, 30200, 71400, 90600, 100400, 100500, 100600)
+"""Story step at which each challenge of the story starts: matches 36, 35, 1 or 2, 37, 38, 39, 40, 41 and 42 of the
+match table. The game counts them with the random ones (C84)."""
+
+
+def random_challenges_won(wins: int, story_step: int) -> int:
+    """The game's counter less the story's challenges. They are taken off as soon as they can start, so that no tier is
+    ever sent early; a story challenge lost that the story lets pass costs one challenge more (D36)."""
+    return max(0, wins - sum(story_step >= step for step in STORY_CHALLENGE_STEPS))
+
+
+def included_challenges(goal: int, tiers: int) -> dict[str, int]:
+    """The first `tiers` tiers, when the goal comes after chapter 1."""
+    return dict(list(CHALLENGES.items())[:tiers]) if goal >= CHALLENGE_CHAPTER else {}
+
+
 LOCATION_NAME_TO_ID: dict[str, int] = {
     **{data.name: CHEST_ID_BASE + data.number for data in CHESTS},
     **{chapter_name(chapter): CHAPTER_ID_BASE + chapter for chapter in range(1, LAST_CHAPTER)},
     **{data.name: MATCH_ID_BASE + data.number for data in STORY_MATCHES},
     **{data.name: GIFT_ID_BASE + data.number for data in STORY_GIFTS},
     **FRIENDLY_IDS,
+    **{name: CHALLENGE_ID_BASE + wins for name, wins in CHALLENGES.items()},
     **{name: shop_location_id(good) for name, good in SHOP_GOODS.items()},
 }
 
@@ -118,6 +142,7 @@ LOCATION_NAME_GROUPS: dict[str, set[str]] = {
     "Story Gifts": {data.name for data in STORY_GIFTS},
     "Friendly Matches": {name for name, check in FRIENDLY_CHECKS.items() if not check.grade},
     "Friendly Match Grades": {name for name, check in FRIENDLY_CHECKS.items() if check.grade},
+    "Challenges": set(CHALLENGES),
     "Shops": set(SHOP_GOODS),
 }
 
@@ -170,6 +195,8 @@ def create_all_locations(world: InazumaEleven3World) -> None:
     for name, check in included_friendlies(goal, bool(world.options.friendly_matches),
                                            world.options.friendly_match_grades.value).items():
         add(name, check.chapter, LOCATION_NAME_TO_ID[name])
+    for name in included_challenges(goal, world.options.challenge_wins.value):
+        add(name, CHALLENGE_CHAPTER, LOCATION_NAME_TO_ID[name])
     for name, good in included_shop_goods(goal, world.options.shop_checks.value).items():
         add(name, good.chapter, LOCATION_NAME_TO_ID[name])
     for chapter in included_chapter_ends(goal):
