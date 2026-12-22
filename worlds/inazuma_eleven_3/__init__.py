@@ -111,4 +111,6 @@ class InazumaEleven3World(World):
                                                   and bool(self.options.friendly_match_extra_teams)),
                 "challenge_wins": len(locations.included_challenges(goal, self.options.challenge_wins.value)),
                 "recruits": len(locations.included_recruits(goal, self.options.recruits.value)),
-                "special_recruits": self.options.special_recruits.value}
+                "special_recruits": self.options.special_recruits.value,
+                "death_link": self.options.death_link.value,
+                "death_link_penalty": self.options.death_link_penalty.value}

@@ -128,19 +128,20 @@ Premier regard sur les ROM : [research/etude_rom.md](research/etude_rom.md). Dé
     victoires et notes vues en jeu (C82), options `friendly_matches` et `friendly_match_grades` codées pour 5 équipes (D35),
     essayées avec le vrai client (C83). `state_ram.py` lit la mémoire d'un état sauvegardé sans BizHawk.
   - **#49 commencé** (C84, D36) : compteurs de Défis trouvés dans les états sauvegardés, option `challenge_wins` codée (paliers
-    d'IE1 / IE2) ; reste à gagner un Défi au hasard en jeu avec le vrai client.
+    d'IE1 / IE2) ; essayé avec le client (C94).
   - **#50 commencé** (C85, D37) : table des joueurs recrutés trouvée dans les états sauvegardés, carte des connexions lue
-    (`network.py`), options `recruits` et `special_recruits` codées ; reste à recruter un joueur avec le vrai client.
+    (`network.py`), options `recruits` et `special_recruits` codées ; essayé avec le client (C94).
   - **#51 commencé** (C86, D38) : le message d'un coffre annonce l'objet Archipelago (`chest_text.py`), les boutiques
-    dans le journal du client ; essayé hors jeu sur la mémoire d'un état, reste à voir en jeu.
+    dans le journal du client ; vu en jeu (C94).
   - **Accès corrigés** (#85 fusionné, C87, D39, D40) : chaque point de la carte générale s'ouvre à part ; 50 coffres et 6
     boutiques redatés, paliers de recrues aussi.
-  - **#81 codé** (C88, D41) : capitaines et Team D, option `friendly_match_extra_teams` ; essai réel à faire.
-  - **Mini-cartes du pack PopTracker faites** (#15, C89, D42 ; `minimaps.py`, `minimap_tool.py`) ; reste à voir le pack ouvert.
-  - **#89 codé** (C90, D43) : option `goal: team_ogre` (quête d'après la fin, *Team Ogre Attacks!* seulement) ; essai réel à faire.
-  - **#91 codé** (C91, D44) : *Bomb Blast* et *Lightning Bolt* ont d'autres coffres, boutiques et capitaines ; le client suit la cartouche (`releases.py`) ; essai réel à faire.
-  - **À faire ensuite** : reste de #16 (une issue par option, #49 à #51, état dans
-    [research/options.md](research/options.md)), fin de #10 (défis), puis M6–M8.
+  - **#81 codé** (C88, D41) : capitaines et Team D, option `friendly_match_extra_teams` ; essayé (C94).
+  - **Mini-cartes du pack PopTracker faites** (#15, C89, D42 ; `minimaps.py`, `minimap_tool.py`) ; pack essayé sur les trois versions (C94).
+  - **#89 codé** (C90, D43) : option `goal: team_ogre` (quête d'après la fin, *Team Ogre Attacks!* seulement) ; jouée jusqu'à l'objectif (C94).
+  - **#91 codé** (C91, D44) : *Bomb Blast* et *Lightning Bolt* ont d'autres coffres, boutiques et capitaines ; le client suit la cartouche (`releases.py`) ; essayé avec *Bomb Blast* (C94).
+  - **#47 codé** (C92, D45) : DeathLink (`death.py`, options `death_link` et `death_link_penalty`, `tools/friend.py`) ; **essayé dans les deux sens** avec un faux 2e joueur (C93, C94 : la fuite d'un Défi n'envoie plus rien).
+  - **À faire ensuite** : fin de #10, #17 (utilisateur), puis M6–M8 ; options faites
+    ([research/options.md](research/options.md)).
 
 ## Gestion de projet
 - Kanban : <https://github.com/users/Aure33/projects/5>.

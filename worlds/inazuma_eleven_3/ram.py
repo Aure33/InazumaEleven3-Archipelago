@@ -21,6 +21,14 @@ AFTER_STORY_QUEST = 0x72D50D0
 """u32, script variable 65587, kept in the save: the steps done of the quest in the future after the story (C90)."""
 TEAM_OGRE_BEATEN = 16
 """Its bit set once Team Ogre is beaten at the end of that quest, and by nothing else."""
+MATCH_RESULT = 0x72D5028
+"""u32, script variable 65545: 0 until the match ends, then 1 (won) or 3 (not won), written by the game's own match
+scripts and kept for a few seconds. Nothing is written when the defeat ends the game (C92, C93)."""
+RESULT_NOT_WON = 3
+MATCH_KIND = 0x72D502C
+"""u32, script variable 65546: 1 on the map, 3 in a match, 4 in a friendly match (C93)."""
+KIND_CHALLENGE = 2
+"""Its value in a random challenge, and in the scenes shown by the match engine, where nothing is played (C94)."""
 CURRENT_MAP = 0x72DF008
 """8 bytes: the map code ("mr88b41") and a zero; empty on the title screen (C13)."""
 OPENED_CHESTS = 0x72DEA40
@@ -28,6 +36,12 @@ OPENED_CHESTS = 0x72DEA40
 OPENED_CHESTS_SIZE = 128
 RECEIVED_ITEMS_COUNTER = 0x72DEABE
 """u16 kept in the save: the bits of chests 1008-1023, which no map places (C26, D26)."""
+GAME_MODE = 0x72DEA00
+"""u32, what the game shows: 131 the map, 54 a match, 0 on the title screen (C92)."""
+MODE_MATCH = 54
+SCREEN_CHANGE = 0x72DEA04
+"""u32: read by the scene manager at its step 5 (SCENE_CHANGE_STEP); 1 asks for the title screen (C93)."""
+SCENE_CHANGE_STEP = 5
 SCENE_BUSY = 0x72DEA18
 """u32: 1 during a scene or a dialogue, 0 when the player has control (C26)."""
 SCENE_STEP = 0x72DEA30
@@ -41,6 +55,15 @@ FRIENDSHIP_POINTS = 0x72E7F34
 EXP_GAIN_CODE = 0x6FD9F2C
 """The instruction of the "gain experience" routine that copies the gain (module ina_main3ogre.cro, loaded at FCRAM
 0x6FCE000, offset 0xBF2C; C36). Replaced by the option exp_multiplier (experience.py)."""
+MATCH_TIME = 0x72E7A60
+"""u32, 30 per second, then a copy (C46)."""
+MATCH_PHASE = 0x72E7AE0
+"""u8: 0 before the match, 1 first half, 2 its end (or the end of a short match), 3 before the second half, 4 second
+half, 5 its end. It stays after the match (C46)."""
+PHASE_FIRST_HALF, PHASE_BREAK, PHASE_BEFORE_SECOND_HALF, PHASE_SECOND_HALF, PHASE_OVER = 1, 2, 3, 4, 5
+MATCH_GOALS = 0x72E7AE8
+"""2 bytes: our goals, then theirs (C46, C75)."""
+CHALLENGE_LOSSES = 0x72E7FB4
 CHALLENGE_WINS = 0x72E7FB0
 """u32, kept in the save: challenges (mini-matches) won, the story's included. Played, lost and fled are at -4, +4 and
 +8 (C84)."""

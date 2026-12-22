@@ -5,14 +5,18 @@ This file lists the notable changes to the world. Versions follow `world_version
 
 ## Unreleased
 
+- Options **Death Link** and **Death Link Penalty** (off by default): a match or a challenge lost sends a death; a death
+  received makes you lose the match being played, or else costs 20% of your points or a return to the title screen. Tried
+  in game with a second player. Running away from a challenge sends nothing.
 - *Bomb Blast* and *Lightning Bolt*: the client now knows their own chests, shops and captains. Before, the wrong item
-  could be taken back from 61 chests, and 8 chests and some shop goods could never be checked. Not tried in game yet.
+  could be taken back from 61 chests, and 8 chests and some shop goods could never be checked. Tried in
+  game with *Bomb Blast*.
 - Option **Goal**: `team_ogre` asks for the match against Team Ogre after the story, only in *Team Ogre Attacks!*. The
-  default stays the end of a chapter. Not tried in game yet.
+  default stays the end of a chapter. Tried in game to the end.
 - PopTracker pack: each chest is now at its place on the map of its room. The maps are grey boxes in the released pack;
   the new Launcher tool **Inazuma Eleven 3 PopTracker maps** adds them from your own ROM.
 - Option **Friendly Match Extra Teams** (off by default): with Friendly Matches, the 13 captains of the Exhibition Route
-  and Team D are checks too. Not tried in game yet.
+  and Team D are checks too. Tried in game with one captain.
 - Fixed: 50 chests and 6 shops were expected too early or with the wrong region map (Inazuma Hospital, Tower, Hobbes's
   Hut, the Italian area of Liocott, Osaka / Naniwa Land...); some seeds could not be finished. Four chests that need a
   win against a captain (Umbrella Junior High, Royal Academy) are no longer checks.

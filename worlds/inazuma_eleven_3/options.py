@@ -1,6 +1,6 @@
 from dataclasses import dataclass
 
-from Options import Choice, DefaultOnToggle, PerGameCommonOptions, Range, Toggle
+from Options import Choice, DeathLink, DefaultOnToggle, PerGameCommonOptions, Range, Toggle
 
 
 class Goal(Choice):
@@ -38,6 +38,19 @@ class ProgressiveChapters(DefaultOnToggle):
     """
 
     display_name = "Progressive Chapters"
+
+
+class DeathLinkPenalty(Choice):
+    """
+    With Death Link, what a death received outside a match does (during a match or a challenge, it is always lost 0-40).
+    points: you lose 20% of your Prestige and Friendship Points.
+    title_screen: the game goes back to the title screen: you go on from your last save.
+    """
+
+    display_name = "Death Link Penalty"
+    option_points = 0
+    option_title_screen = 1
+    default = 0
 
 
 class ExpMultiplier(Choice):
@@ -160,3 +173,5 @@ class InazumaEleven3Options(PerGameCommonOptions):
     challenge_wins: ChallengeWins
     recruits: Recruits
     special_recruits: SpecialRecruits
+    death_link: DeathLink
+    death_link_penalty: DeathLinkPenalty

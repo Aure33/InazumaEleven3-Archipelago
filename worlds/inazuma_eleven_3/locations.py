@@ -159,9 +159,10 @@ def included_challenges(goal: int, tiers: int) -> dict[str, int]:
     return dict(list(CHALLENGES.items())[:tiers]) if goal >= CHALLENGE_CHAPTER else {}
 
 
-STORY_ROSTER = frozenset({1, 2, 3, 5, 9, 10, 11, 22, 23, 133, 1017, 1170, 1182, 1204, 1223, 1274, 1719, 1720, 1721,
-                          1722, 1723, 1724, 2129})
-"""Player records the story itself brings to the team: the 22 of chapter 1 and Direm Ederi (chapter 3) (C85)."""
+STORY_ROSTER = frozenset({1, 2, 3, 5, 9, 10, 11, 22, 23, 133, 1017, 1170, 1182, 1204, 1223, 1272, 1274, 1719, 1720,
+                          1721, 1722, 1723, 1724, 2129})
+"""Player records the story itself brings to the team: the 22 of chapter 1, Direm Ederi (chapter 3) (C85) and Canon
+Evans, 1272, who joins just before the match against Team Ogre after the story (C94)."""
 RECRUIT_TIERS = {1: 4, 2: 4, 3: 4, 5: 4, 8: 4, 10: 4, 15: 7, 20: 8, 25: 10, 30: 10}
 """Players recruited -> chapter. The Connection System opens in chapter 3 with Direm; the chapters come from the players
 its map holds by then without any team level, and whose meeting place is open (D37, D40)."""
