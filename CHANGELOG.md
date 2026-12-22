@@ -9,7 +9,7 @@ This file lists the notable changes to the world. Versions follow `world_version
   2 to 10 wait. All nine waiting points tried in game with the client.
 - **Story gifts** are checks (11 of them, up to chapter 10). The White boots, Big Bang, Jet Stream and the pendant of
   your choice go to the multiworld and the client takes the story's copy back; quest items and the kit stay with you.
-  Tried in game with the White boots; the other gifts are not seen in game yet.
+  Tried in game with the client for the White boots; those of chapter 10 were seen in the game without it.
 - Option **Shop Checks** (0 to 8 goods per shop): the first purchase of a good sends a check (tried in one shop). The
   shop does not show what it sends yet. The PopTracker pack has a **Shops** tab.
 - Fixed: the Launcher did not recognise the `.apie3` file.
@@ -22,7 +22,8 @@ This file lists the notable changes to the world. Versions follow `world_version
   the story matches and the chapter completions are checks; region maps and door keys are progression; option
   **Goal Chapter** (10 = the whole story, beat Little Gigantes).
 - First BizHawk client for the 3DS game (BizHawk's 3DS core): received items go to the bag or the points, story
-  matches, chapter completions and opened chests are sent, the goal is detected. Tried by the developer only.
+  matches, chapter completions and opened chests are sent, the goal is detected (tried on the real ending). Tried by the
+  developer only.
 - **`.apie3` launch file**: opening it in the Launcher copies your own ROM (about 2 GiB; delete the copy after the
   multiworld), starts BizHawk with the connector script and the BizHawk Client. The ROM is checked by its header (the
   three European cartridges are accepted).
