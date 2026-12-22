@@ -65,13 +65,15 @@ class InazumaEleven3World(World):
     def create_items(self) -> None:
         goal = self.options.goal_chapter.value
         contents = locations.original_contents(goal)
-        # Keys and region maps needed by the included chests but not found in them (bought in shops in the game).
+        # Keys needed by the included chests but not found in them (bought in shops in the game).
         for data in locations.included_chests(goal):
             for key in data.keys:
                 if key not in contents:
                     contents.append(key)
-            if data.region_maps and not set(data.region_maps) & set(contents):
-                contents.append(data.region_maps[0])
+        # Same for the region maps, which open shops and captains too: one of those that open the place is enough.
+        for region_maps in locations.region_maps_needed(self):
+            if not set(region_maps) & set(contents):
+                contents.append(region_maps[0])
         if self.options.progressive_chapters:
             contents += [items.PROGRESSIVE_CHAPTER] * chapters.items_needed(goal)
         items.create_all_items(self, contents)
