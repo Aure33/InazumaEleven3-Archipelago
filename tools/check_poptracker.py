@@ -86,14 +86,17 @@ def main() -> int:
 
     checked = 0
     for goal in range(1, 11):
-        for shop_checks in (0, 3, ShopChecks.range_end):  # the last one is kept for the logic below
+        # (shop checks, friendly matches, grades); the last one is kept for the logic below
+        for shop_checks, friendly, grades in ((0, 0, 2), (3, 1, 0), (0, 1, 1), (ShopChecks.range_end, 1, 2)):
             multiworld = setup_multiworld(InazumaEleven3World,
-                                          options={"goal_chapter": goal, "shop_checks": shop_checks})
+                                          options={"goal_chapter": goal, "shop_checks": shop_checks,
+                                                   "friendly_matches": friendly, "friendly_match_grades": grades})
             world_names = {location.name for location in multiworld.get_locations(1) if location.address is not None}
-            base = {"goalch": goal, "chapter": goal, "shopn": shop_checks}
+            base = {"goalch": goal, "chapter": goal, "shopn": shop_checks,
+                    "friendlyn": 1 + grades if friendly else 0}
             shown = {name for name, entry in locations.items() if rules_met(entry.get("visibility_rules", []), base)}
             if shown != world_names:
-                errors.append(f"goal {goal}, shop_checks {shop_checks}: shown, not in the world: "
+                errors.append(f"goal {goal}, shop_checks {shop_checks}, friendly {friendly}/{grades}: shown, not in the world: "
                               f"{sorted(shown - world_names)}; in the world, hidden: {sorted(world_names - shown)}")
         every_chapter = items_needed(goal)
         cases = [(keys, every_chapter) for size in range(len(PROGRESSION_ITEMS) + 1)

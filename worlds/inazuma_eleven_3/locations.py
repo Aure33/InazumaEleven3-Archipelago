@@ -19,6 +19,9 @@ MATCH_ID_BASE = 5_000
 """A story match's location ID is MATCH_ID_BASE + its number in the game's match table."""
 GIFT_ID_BASE = 6_000
 """A story gift's location ID is GIFT_ID_BASE + its number (location_data.GiftData)."""
+FRIENDLY_ID_BASE = 8_000
+"""A friendly match win's location ID is FRIENDLY_ID_BASE + the team's place on the Extra Competition Route; its grade
+locations are 100 (grade A) and 200 (grade S) further."""
 SHOP_ID_BASE = 12_000
 """A shop good's location ID is SHOP_ID_BASE + 10 x its shop number + its rank, cheapest first."""
 LAST_CHAPTER = 10
@@ -64,11 +67,47 @@ def included_shop_goods(goal: int, checks: int) -> dict[str, ShopGood]:
     return {name: good for name, good in SHOP_GOODS.items() if good.rank < checks and good.chapter <= goal}
 
 
+class FriendlyCheck(NamedTuple):
+    place: int
+    """Place of the team on the Extra Competition Route, whose record is at ram.COMPETITION_ROUTE + 2 x place."""
+    chapter: int
+    """The chapter after the one where the story puts the team on the route."""
+    grade: int
+    """Least grade value the game must keep for this team: 0 for a plain win."""
+
+
+FRIENDLY_TEAMS = {"All-Girls": (1, 3), "Neo National": (2, 5), "Big Waves": (6, 6), "Desert Lions": (7, 6),
+                  "Fire Dragon": (8, 6)}
+"""Team -> (place, chapter). The last two open by beating the one before (research/matchs_amicaux.md, C82)."""
+FRIENDLY_GRADES = (("", 0, 0), (" (Grade A)", 8, 100), (" (Grade S)", 12, 200))
+"""(end of the location name, least grade value, ID offset), in the order of the option's choices."""
+FRIENDLY_CHECKS: dict[str, FriendlyCheck] = {
+    f"Friendly Match - {team}{suffix}": FriendlyCheck(place, chapter, grade)
+    for team, (place, chapter) in FRIENDLY_TEAMS.items() for suffix, grade, _ in FRIENDLY_GRADES
+}
+FRIENDLY_IDS: dict[str, int] = {
+    f"Friendly Match - {team}{suffix}": FRIENDLY_ID_BASE + offset + place
+    for team, (place, _) in FRIENDLY_TEAMS.items() for suffix, _, offset in FRIENDLY_GRADES
+}
+
+
+def included_friendlies(goal: int, matches: bool, grades: int) -> dict[str, FriendlyCheck]:
+    """The friendly match locations; `grades` is the value of the option (0 to 2)."""
+    allowed = {grade for _, grade, _ in FRIENDLY_GRADES[:grades + 1]} if matches else set()
+    return {name: check for name, check in FRIENDLY_CHECKS.items() if check.chapter <= goal and check.grade in allowed}
+
+
+def friendly_holds_nothing_needed(check: FriendlyCheck) -> bool:
+    """Grade S takes a 5-0: nobody should wait for it."""
+    return check.grade == FRIENDLY_GRADES[-1][1]
+
+
 LOCATION_NAME_TO_ID: dict[str, int] = {
     **{data.name: CHEST_ID_BASE + data.number for data in CHESTS},
     **{chapter_name(chapter): CHAPTER_ID_BASE + chapter for chapter in range(1, LAST_CHAPTER)},
     **{data.name: MATCH_ID_BASE + data.number for data in STORY_MATCHES},
     **{data.name: GIFT_ID_BASE + data.number for data in STORY_GIFTS},
+    **FRIENDLY_IDS,
     **{name: shop_location_id(good) for name, good in SHOP_GOODS.items()},
 }
 
@@ -77,6 +116,8 @@ LOCATION_NAME_GROUPS: dict[str, set[str]] = {
     "Story Matches": {data.name for data in STORY_MATCHES},
     "Chapter Completions": {chapter_name(chapter) for chapter in range(1, LAST_CHAPTER)},
     "Story Gifts": {data.name for data in STORY_GIFTS},
+    "Friendly Matches": {name for name, check in FRIENDLY_CHECKS.items() if not check.grade},
+    "Friendly Match Grades": {name for name, check in FRIENDLY_CHECKS.items() if check.grade},
     "Shops": set(SHOP_GOODS),
 }
 
@@ -126,6 +167,9 @@ def create_all_locations(world: InazumaEleven3World) -> None:
         add(data.name, data.chapter, LOCATION_NAME_TO_ID[data.name])
     for data in included_gifts(goal):
         add(data.name, data.chapter, LOCATION_NAME_TO_ID[data.name])
+    for name, check in included_friendlies(goal, bool(world.options.friendly_matches),
+                                           world.options.friendly_match_grades.value).items():
+        add(name, check.chapter, LOCATION_NAME_TO_ID[name])
     for name, good in included_shop_goods(goal, world.options.shop_checks.value).items():
         add(name, good.chapter, LOCATION_NAME_TO_ID[name])
     for chapter in included_chapter_ends(goal):

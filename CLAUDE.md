@@ -125,7 +125,8 @@ Premier regard sur les ROM : [research/etude_rom.md](research/etude_rom.md). Dé
     client, objectif envoyé (C79) : #14 fini. Cinq matchs ajoutés aux lieux, Team Zoolan envoyé
     par le client (#77, C80).
   - **#48 commencé** (C81) : parcours de compétition lus et trouvés en mémoire ([research/matchs_amicaux.md](research/matchs_amicaux.md)) ;
-    reste à jouer un match amical (victoires, notes). `state_ram.py` lit la mémoire d'un état sauvegardé sans BizHawk.
+    victoires et notes vues en jeu (C82), options `friendly_matches` et `friendly_match_grades` codées pour 5 équipes (D35),
+    reste l'essai avec le vrai client. `state_ram.py` lit la mémoire d'un état sauvegardé sans BizHawk.
   - **À faire ensuite** : reste de #16 (une issue par option, #45 à #51, état dans
     [research/options.md](research/options.md)), fin de #10 (défis), puis M6–M8.
 

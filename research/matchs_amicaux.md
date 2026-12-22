@@ -1,7 +1,7 @@
 # Matchs amicaux : les parcours de compétition (#48)
 
-Lu dans la ROM (*Team Ogre Attacks!*, anglais) et dans les états sauvegardés, le 2026-12-22 (C81). **Aucun match amical
-n'a encore été joué** : victoires, notes et cases ouvertes par une victoire restent à voir en jeu.
+Lu dans la ROM (*Team Ogre Attacks!*, anglais) et dans les états sauvegardés (C81), puis essayé en jeu contre All-Girls et
+Big Waves (C82), le 2026-12-22.
 
 ## Tables
 `logic/PracticeGame0F.dat` … `9F` : 34 fiches de 94 octets par parcours : u16 sorte (258 = récompense, 1 / 3 / 257 / 259
@@ -24,7 +24,7 @@ Parcours 0 :
 | 2 | Neo National | ch. 4 (`32040500`) |
 | 3 | Adv. Neo National | objet *Warriors’ Pride* (36) |
 | 6 | Big Waves | ch. 5 (`32050400`) |
-| 7, 8 | Desert Lions, Fire Dragon | en battant la précédente (hypothèse, comme IE2) |
+| 7, 8 | Desert Lions, Fire Dragon | en battant la précédente (vu pour Desert Lions, C82) |
 | 9 | Asia United | objet *Memories of Asia* (37) |
 | 12 | Queen’s Knights | **après la fin** (`32110100`) |
 | 13 à 18 | The Empire, Unicorn, Orpheus, The Kingdom, Little Gigantes, Team Zoolan | après la fin, en battant la précédente (hypothèse) |
@@ -38,10 +38,10 @@ partir de 110200, après la fin).
 
 ## Mémoire
 Parcours *k* = FCRAM `0x72E8718 + 0x58 × k` (IE2 : 0x54 par parcours, même forme) :
-- `+ 2 × case` : u16 par case. Vaut 2 pour une case qui attend son objet ou son capitaine. IE2 : victoires = valeur >> 5,
-  note = 5 bits du bas (0–3 sans lettre, 4–7 B, 8–11 A, 12–15 S), **à confirmer en jeu** ;
+- `+ 2 × case` : u16 par case. Vaut 2 pour une case qui attend son objet ou son capitaine. Victoires = valeur >> 5,
+  note = 5 bits du bas (4 B, 8 A, 12 S), comme IE2 ✅ (C82) ;
 - `+ 0x48` : masque des équipes connues (bit = case) ;
-- `+ 0x50` : cases jouables chez IE2 ; toujours 0 dans nos états, où rien n'a été joué.
+- `+ 0x50` : cases jouables, calculées à l'ouverture du parcours et après une victoire (0 avant la première visite).
 
 Lu avec `research/scripts/state_ram.py routes <état>` sur 10 états, de 20150 à 110200 : les valeurs suivent exactement la
 commande `0x40BE` des scripts : `(case, parcours)` = équipe connue, `(case, parcours, 0, 1)` = case en attente (2),

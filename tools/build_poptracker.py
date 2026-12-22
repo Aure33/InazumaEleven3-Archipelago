@@ -34,7 +34,8 @@ from PIL import Image, ImageDraw, ImageFont
 from worlds.inazuma_eleven_3.client import tracker_keys
 from worlds.inazuma_eleven_3.items import GAME_NAME, ITEM_NAME_TO_ID, PROGRESSION_ITEMS
 from worlds.inazuma_eleven_3.location_data import CHESTS, SHOPS, STORY_GIFTS, STORY_MATCHES, ChestData
-from worlds.inazuma_eleven_3.locations import LAST_CHAPTER, LOCATION_NAME_TO_ID, SHOP_GOODS, chapter_name
+from worlds.inazuma_eleven_3.locations import (FRIENDLY_CHECKS, FRIENDLY_GRADES, FRIENDLY_IDS, FRIENDLY_TEAMS, LAST_CHAPTER,
+                                               LOCATION_NAME_TO_ID, SHOP_GOODS, chapter_name)
 from worlds.inazuma_eleven_3.options import ShopChecks
 
 OUT = REPO / "build/poptracker/inazuma_eleven_3"
@@ -215,6 +216,19 @@ def build() -> None:
         rules = [[KEYS[region_map][0]] for region_map in good.region_maps]
         locations.append(location(name, good.chapter, rules, "shops", spots[name],
                                   shown=(f"shopn:{good.rank + 1}",)))
+    # Friendly matches: a card per team, a pin per grade; "friendlyn" is 0 without the option, else 1 + the grades option.
+    grade_rank = {grade: rank for rank, (_, grade, _) in enumerate(FRIENDLY_GRADES)}
+    team_at = {place: team for team, (place, _) in FRIENDLY_TEAMS.items()}
+    teams: dict[str, list[Pin]] = defaultdict(list)
+    for name, check in FRIENDLY_CHECKS.items():
+        teams[f"{check.place:02d}"].append(Pin(name, check.chapter, grade_rank[check.grade]))
+    canvas, spots = build_board(teams, {f"{place:02d}": team for place, team in team_at.items()})
+    canvas.save(OUT / "images/maps/friendly.png")
+    maps.append({"name": "friendly", "location_size": PIN, "location_border_thickness": 3,
+                 "img": "images/maps/friendly.png"})
+    for name, check in FRIENDLY_CHECKS.items():
+        locations.append(location(name, check.chapter, [[]], "friendly", spots[name],
+                                  shown=(f"friendlyn:{grade_rank[check.grade] + 1}",)))
     for entry in locations:
         mapping[LOCATION_NAME_TO_ID[entry["name"]]] = f"@{entry['name']}/Item"
     expected = {LOCATION_NAME_TO_ID[data.name] for data in CHESTS}
@@ -222,12 +236,14 @@ def build() -> None:
     expected |= {LOCATION_NAME_TO_ID[chapter_name(c)] for c in range(1, LAST_CHAPTER)}
     expected |= {LOCATION_NAME_TO_ID[gift.name] for gift in STORY_GIFTS}
     expected |= {LOCATION_NAME_TO_ID[name] for name in SHOP_GOODS}
+    expected |= set(FRIENDLY_IDS.values())
     assert set(mapping) == expected, "every location of the world must be in the pack"
 
     for name, (code, colour, label) in KEYS.items():
         item_icon(colour, label).save(OUT / f"images/items/{code}.png")
     item_icon((200, 160, 60), "Ch", 24).save(OUT / "images/items/chapter.png")
     item_icon((60, 130, 90), "Sh", 24).save(OUT / "images/items/shopchecks.png")
+    item_icon((60, 90, 170), "Fr", 24).save(OUT / "images/items/friendly.png")
     item_icon((90, 90, 100), "Map", 20).save(OUT / "images/items/followmap.png")
     Image.new("RGBA", (8, 8), (0, 0, 0, 0)).save(OUT / "images/items/switch.png")
     # A one-stage progressive item that loops: a left click turns the key on and off (a toggle only turns off with a
@@ -242,6 +258,8 @@ def build() -> None:
          "max_quantity": LAST_CHAPTER, "initial_quantity": LAST_CHAPTER},
         {"name": "Shop checks per shop (option shop_checks)", "type": "consumable", "codes": "shopn",
          "img": "images/items/shopchecks.png", "max_quantity": ShopChecks.range_end, "initial_quantity": 0},
+        {"name": "Friendly matches (0 off, 1 wins, 2 grade A, 3 grade S)", "type": "consumable", "codes": "friendlyn",
+         "img": "images/items/friendly.png", "max_quantity": len(FRIENDLY_GRADES), "initial_quantity": 0},
         {"name": "Map (open the tab of the area you are in)", "type": "toggle", "codes": "followmap",
          "img": "images/items/followmap.png", "initial_active_state": True},
     ]
@@ -249,7 +267,8 @@ def build() -> None:
     tabs = [{"title": "Story", "content": {"type": "map", "maps": ["story"]}}]
     tabs += [{"title": title, "content": {"type": "map", "maps": [map_id(title)]}} for title, _ in BOARDS]
     tabs.append({"title": "Shops", "content": {"type": "map", "maps": ["shops"]}})
-    grid = [["chapter", *(code for code, _, _ in KEYS.values()), "shopn", "followmap"]]
+    tabs.append({"title": "Friendly", "content": {"type": "map", "maps": ["friendly"]}})
+    grid = [["chapter", *(code for code, _, _ in KEYS.values()), "shopn", "friendlyn", "followmap"]]
     files = {
         "manifest.json": {
             "name": "Inazuma Eleven 3 Archipelago", "game_name": GAME_NAME, "package_uid": "ap_inazuma_eleven_3",
@@ -308,6 +327,9 @@ function onClear(slot_data)
     end
     if slot_data["goal_chapter"] ~= nil then set_count("goalch", slot_data["goal_chapter"]) end
     set_count("shopn", slot_data["shop_checks"] or 0)
+    local friendly = 0
+    if (slot_data["friendly_matches"] or 0) ~= 0 then friendly = 1 + (slot_data["friendly_match_grades"] or 0) end
+    set_count("friendlyn", friendly)
     set_count("chapter", 1)
     -- Current map and chapter, stored by the client.
     local suffix = Archipelago.TeamNumber .. "_" .. Archipelago.PlayerNumber
