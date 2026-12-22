@@ -31,6 +31,11 @@ locations yet.
 
 - **Shop Checks**: the first purchase of the cheapest goods of each shop sends a check (the client must be running).
 
+- **Friendly Matches**: winning against All-Girls, Neo National, Big Waves, Desert Lions or Fire Dragon on the Extra
+  Competition Route sends a check. Talk to Mr Firewill, near the entrance of the Raimon dormitory; from chapter 5 on,
+  go back to Japan. Desert Lions and Fire Dragon open by beating the team before them. **Friendly Match Grades** adds
+  checks for grade A (win by 3 goals or more) and S (win by 5 or more without conceding).
+
 ## What is the goal?
 
 The end of the chapter set by **Goal Chapter** (10, the default, is the whole story: beat Little Gigantes).
