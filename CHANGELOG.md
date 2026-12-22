@@ -5,6 +5,8 @@ This file lists the notable changes to the world. Versions follow `world_version
 
 ## Unreleased
 
+- Option **Friendly Match Extra Teams** (off by default): with Friendly Matches, the 13 captains of the Exhibition Route
+  and Team D are checks too. Not tried in game yet.
 - Fixed: 50 chests and 6 shops were expected too early or with the wrong region map (Inazuma Hospital, Tower, Hobbes's
   Hut, the Italian area of Liocott, Osaka / Naniwa Land...); some seeds could not be finished. Four chests that need a
   win against a captain (Umbrella Junior High, Royal Academy) are no longer checks.

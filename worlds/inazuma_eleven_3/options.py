@@ -82,6 +82,17 @@ class FriendlyMatchGrades(Choice):
     default = 0
 
 
+class FriendlyMatchExtraTeams(Toggle):
+    """
+    With Friendly Matches, 14 more teams are checks: the 13 of the Exhibition Route, whose captains wait on the map from
+    chapter 2 on (Farm, Otaku, Shuriken, Umbrella, Mary Times, Wild, Brainwashing, Alpine, Occult, Cloister Divinity,
+    Royal Academy, Fauxshore, Kirkwood), and Team D on the Mystery Competition Route. Some captains are behind a region
+    map or another captain. Nothing needed to go on is placed there. Friendly Match Grades counts for them too.
+    """
+
+    display_name = "Friendly Match Extra Teams"
+
+
 class ChallengeWins(Range):
     """
     Winning challenges (the mini-matches met at random while walking around) sends checks at 1, 3, 5, 10, 15, 20, 25,
@@ -129,6 +140,7 @@ class InazumaEleven3Options(PerGameCommonOptions):
     shop_checks: ShopChecks
     friendly_matches: FriendlyMatches
     friendly_match_grades: FriendlyMatchGrades
+    friendly_match_extra_teams: FriendlyMatchExtraTeams
     challenge_wins: ChallengeWins
     recruits: Recruits
     special_recruits: SpecialRecruits

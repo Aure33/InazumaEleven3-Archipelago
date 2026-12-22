@@ -231,17 +231,19 @@ def build() -> None:
                                   shown=(f"shopn:{good.rank + 1}",)))
     # Friendly matches: a card per team, a pin per grade; "friendlyn" is 0 without the option, else 1 + the grades option.
     grade_rank = {grade: rank for rank, (_, grade, _) in enumerate(FRIENDLY_GRADES)}
-    team_at = {place: team for team, (place, _) in FRIENDLY_TEAMS.items()}
+    cards_of = {f"{team.route}{team.place:02d}": name for name, team in FRIENDLY_TEAMS.items()}
     teams: dict[str, list[Pin]] = defaultdict(list)
     for name, check in FRIENDLY_CHECKS.items():
-        teams[f"{check.place:02d}"].append(Pin(name, check.chapter, grade_rank[check.grade]))
-    canvas, spots = build_board(teams, {f"{place:02d}": team for place, team in team_at.items()})
+        teams[f"{check.team.route}{check.team.place:02d}"].append(Pin(name, check.team.chapter, grade_rank[check.grade]))
+    canvas, spots = build_board(teams, cards_of)
     canvas.save(OUT / "images/maps/friendly.png")
     maps.append({"name": "friendly", "location_size": PIN, "location_border_thickness": 3,
                  "img": "images/maps/friendly.png"})
     for name, check in FRIENDLY_CHECKS.items():
-        locations.append(location(name, check.chapter, [[]], "friendly", spots[name],
-                                  shown=(f"friendlyn:{grade_rank[check.grade] + 1}",)))
+        extra = ("extrateams:1",) if check.team.route else ()
+        locations.append(location(name, check.team.chapter,
+                                  [[KEYS[check.team.region_map][0]] if check.team.region_map else []], "friendly",
+                                  spots[name], shown=(f"friendlyn:{grade_rank[check.grade] + 1}", *extra)))
     # Challenge wins tiers: one card, a pin per tier; "challengen" is the number of tiers in the slot.
     tiers = {"00": [Pin(name, CHALLENGE_CHAPTER, rank) for rank, name in enumerate(CHALLENGES)]}
     canvas, spots = build_board(tiers, {"00": f"Challenges won, 1 to {max(CHALLENGES.values())}"})
@@ -283,6 +285,7 @@ def build() -> None:
     item_icon((200, 160, 60), "Ch", 24).save(OUT / "images/items/chapter.png")
     item_icon((60, 130, 90), "Sh", 24).save(OUT / "images/items/shopchecks.png")
     item_icon((60, 90, 170), "Fr", 24).save(OUT / "images/items/friendly.png")
+    item_icon((40, 60, 120), "Fr+", 22).save(OUT / "images/items/extrateams.png")
     item_icon((170, 80, 50), "Wi", 24).save(OUT / "images/items/challenges.png")
     item_icon((110, 60, 130), "Re", 24).save(OUT / "images/items/recruits.png")
     item_icon((150, 50, 90), "Ca", 24).save(OUT / "images/items/captains.png")
@@ -302,6 +305,8 @@ def build() -> None:
          "img": "images/items/shopchecks.png", "max_quantity": ShopChecks.range_end, "initial_quantity": 0},
         {"name": "Friendly matches (0 off, 1 wins, 2 grade A, 3 grade S)", "type": "consumable", "codes": "friendlyn",
          "img": "images/items/friendly.png", "max_quantity": len(FRIENDLY_GRADES), "initial_quantity": 0},
+        {"name": "Extra teams (option friendly_match_extra_teams)", "type": "consumable", "codes": "extrateams",
+         "img": "images/items/extrateams.png", "max_quantity": 1, "initial_quantity": 0},
         {"name": "Challenge wins tiers (option challenge_wins)", "type": "consumable", "codes": "challengen",
          "img": "images/items/challenges.png", "max_quantity": len(CHALLENGES), "initial_quantity": 0},
         {"name": "Recruits tiers (option recruits)", "type": "consumable", "codes": "recruitn",
@@ -318,7 +323,7 @@ def build() -> None:
     tabs.append({"title": "Friendly", "content": {"type": "map", "maps": ["friendly"]}})
     tabs.append({"title": "Challenges", "content": {"type": "map", "maps": ["challenges"]}})
     tabs.append({"title": "Recruits", "content": {"type": "map", "maps": ["recruits"]}})
-    grid = [["chapter", *(code for code, _, _ in KEYS.values()), "shopn", "friendlyn", "challengen", "recruitn",
+    grid = [["chapter", *(code for code, _, _ in KEYS.values()), "shopn", "friendlyn", "extrateams", "challengen", "recruitn",
              "captains", "followmap"]]
     files = {
         "manifest.json": {
@@ -381,6 +386,7 @@ function onClear(slot_data)
     local friendly = 0
     if (slot_data["friendly_matches"] or 0) ~= 0 then friendly = 1 + (slot_data["friendly_match_grades"] or 0) end
     set_count("friendlyn", friendly)
+    set_count("extrateams", slot_data["friendly_match_extra_teams"] or 0)
     set_count("challengen", slot_data["challenge_wins"] or 0)
     set_count("recruitn", slot_data["recruits"] or 0)
     set_count("captains", slot_data["special_recruits"] or 0)

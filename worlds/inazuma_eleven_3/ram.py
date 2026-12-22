@@ -45,9 +45,10 @@ ROSTER = 0x72E81CC
 the three releases (C85)."""
 ROSTER_SIZE = 323
 COMPETITION_ROUTE = 0x72E8718
-"""The Extra Competition Route: one u16 per place, wins << 5 | best grade (4 B, 8 A, 12 S). 0x58 bytes per route,
-kept in the save (C81, C82)."""
-COMPETITION_ROUTE_SIZE = 68
+"""The competition routes, one after the other: one u16 per place, wins << 5 | best grade (4 B, 8 A, 12 S), kept in the
+save (C81, C82). The client reads the first three: Extra, Exhibition and Mystery (C88)."""
+COMPETITION_ROUTE_SIZE = 0x58
+COMPETITION_ROUTES = 3
 CAMERA_EYE = 0x7B18
 CAMERA_VIEW = 0xE504
 """3 floats, and a 3 x 4 matrix of floats: the camera follows the player, whose own position has no fixed address (C30)."""

@@ -11,7 +11,8 @@ chacune ; les détails de chaque option sont **à valider** au moment de son iss
 | `progressive_chapters` | fait pour les ch. 2 à 10, **activé par défaut** (D19) ; les neuf attentes essayées avec le client (C59, C76) | — |
 | Dons de l'histoire (lieux) | fait (11 lieux, C56), un don essayé avec le client (C57), ceux du ch. 10 vus en jeu (C77) | — |
 | `death_link` + `death_link_penalty` | à faire | chrono, notre score et fin de match trouvés (C46) ; écrire le chrono à 15:00 fait perdre (C49, piste pour infliger le DeathLink) ; score adverse trouvé (C75) ; reste à reconnaître une défaite et des scores serrés |
-| `friendly_matches` + `friendly_match_grades` | fait pour 5 équipes (D35), essayé avec le client (C83) | équipes à objet, capitaines et tickets ([matchs_amicaux.md](matchs_amicaux.md)) |
+| `friendly_matches` + `friendly_match_grades` | fait pour 5 équipes (D35), essayé avec le client (C83) | équipes à objet et à ticket ([matchs_amicaux.md](matchs_amicaux.md)) |
+| `friendly_match_extra_teams` | codé (D41), pas encore essayé avec le client | un capitaine battu à voir en jeu (C88) |
 | `challenge_wins` | codé (D36), pas encore essayé avec le client | un Défi au hasard gagné à voir en jeu (C84) |
 | `recruits` + `special_recruits` | codé (D37), pas encore essayé avec le client | un joueur recruté à voir en jeu (C85) |
 | Coffres et boutiques qui annoncent l'objet | codé (D38), pas encore essayé avec le client | ouvrir un coffre en jeu (C86) ; boutiques : liste dans le journal du client |
