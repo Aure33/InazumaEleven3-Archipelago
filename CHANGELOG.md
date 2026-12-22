@@ -5,6 +5,9 @@ This file lists the notable changes to the world. Versions follow `world_version
 
 ## Unreleased
 
+- Fixed: 50 chests and 6 shops were expected too early or with the wrong region map (Inazuma Hospital, Tower, Hobbes's
+  Hut, the Italian area of Liocott, Osaka / Naniwa Land...); some seeds could not be finished. Four chests that need a
+  win against a captain (Umbrella Junior High, Royal Academy) are no longer checks.
 - Options **Friendly Matches** and **Friendly Match Grades** (off by default): beating 5 teams of the Extra Competition
   Route sends checks, and grades A and S can send more. The PopTracker pack has a **Friendly** tab.
 - Option **Challenge Wins** (0 to 10 tiers, 0 by default): winning 1, 3, 5… up to 50 random challenges sends checks. The
