@@ -194,3 +194,24 @@ def test_opened_flags_skip_debug_functions() -> None:
             Instruction(3, 0x3001, (1, 1), (1, 8193)), Instruction(4, 0x3070, (3,), (63,)),
             Instruction(5, 0x4054, (1, 1, 1), (1, 2, 2)), Instruction(6, 0x4054, (1, 1, 5), (20, 20, 65542))]
     assert opened_flags(code, {4: [(1, "■dbg_地図開示".encode("cp932"))]}) == {9}
+
+
+def test_spot_events_follow_the_local_function() -> None:
+    from extract_rom_data import spot_events
+    from ssd import Instruction
+
+    code = [Instruction(1, 0x3001, (1, 1, 1), (31, 0x201E, 25)), Instruction(2, 0x4054, (5, 5, 5), (25, 25, 65542)),
+            Instruction(3, 0x3001, (1, 1), (59, 4119)), Instruction(4, 0x201E, (1,), (30,)),
+            Instruction(5, 0x4054, (1, 1, 5), (27, 27, 65542)), Instruction(6, 0x4054, (1, 1, 1), (1, 213, 213)),
+            Instruction(7, 0x4054, (1, 1, 1), (-1, 213, 213)), Instruction(8, 0x4054, (1, 1, 1), (-1, 276, 276))]
+    assert spot_events(code, {}) == [(30, True), (27, True), (-213, True), (-213, False), (276, False)]
+
+
+def test_lasting_chapter_waits_for_the_reopening() -> None:
+    from extract_rom_data import lasting_chapter
+
+    assert lasting_chapter([(4, True)]) == 4
+    assert lasting_chapter([(6, True), (6, False), (8, True)]) == 8
+    assert lasting_chapter([(9, True), (10, False), (10, True)]) == 9
+    assert lasting_chapter([(6, True), (6, False)]) is None
+    assert lasting_chapter([]) is None
