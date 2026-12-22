@@ -16,5 +16,5 @@ chacune ; les détails de chaque option sont **à valider** au moment de son iss
 | `challenge_wins` | codé (D36), pas encore essayé avec le client | un Défi au hasard gagné à voir en jeu (C84) |
 | `recruits` + `special_recruits` | codé (D37), pas encore essayé avec le client | un joueur recruté à voir en jeu (C85) |
 | Coffres et boutiques qui annoncent l'objet | codé (D38), pas encore essayé avec le client | ouvrir un coffre en jeu (C86) ; boutiques : liste dans le journal du client |
-| Fins d'après-jeu (`goal`) | à faire | Team Ogre du chapitre 11 (D25) |
+| Fin d'après-jeu (`goal: team_ogre`) | codée (#89), pas vue en jeu | battre Team Ogre au ch. 11, *Team Ogre Attacks!* seulement (C90, D43) |
 | `story_techniques` | à voir (expérimental) | — |

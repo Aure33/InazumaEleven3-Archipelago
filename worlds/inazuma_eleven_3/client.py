@@ -25,6 +25,7 @@ from .location_data import CHESTS, ITEMS, POINTS, STORY_GIFTS, STORY_MATCHES, Gi
 from .locations import (CHALLENGES, CHAPTER_ID_BASE, CHEST_ID_BASE, FRIENDLY_CHECKS, FRIENDLY_IDS, LAST_CHAPTER,
                         LOCATION_NAME_TO_ID, RECRUITS, SHOP_GOODS, SPECIAL_RECRUITS, FriendlyCheck,
                         chapter_end_step, in_roster, players_recruited, random_challenges_won)
+from .options import Goal
 from .rom import PATCH_FILE_ENDING
 
 if TYPE_CHECKING:
@@ -37,7 +38,7 @@ ITEM_NAMES = {ap_id: name for name, ap_id in ITEM_NAME_TO_ID.items()}
 POINTS_BY_ID = {ITEM_NAME_TO_ID[name]: (kind, amount) for name, (kind, amount) in POINTS.items()}
 STORY_STEPS = {
     **{LOCATION_NAME_TO_ID[data.name]: data.story_step for data in STORY_MATCHES},
-    **{CHAPTER_ID_BASE + chapter: chapter_end_step(chapter) for chapter in range(1, LAST_CHAPTER)},
+    **{CHAPTER_ID_BASE + chapter: chapter_end_step(chapter) for chapter in range(1, LAST_CHAPTER + 1)},
     **{LOCATION_NAME_TO_ID[data.name]: data.story_step for data in STORY_GIFTS},
 }
 """Story match, chapter completion or story gift location -> the story step that shows it done."""
@@ -78,6 +79,17 @@ class Snapshot(NamedTuple):
     """The game's counter of challenges won, story challenges included (ram.CHALLENGE_WINS)."""
     roster: bytes = b""
     """Players who joined the team (ram.ROSTER)."""
+    after_story: int = 0
+    """The steps done of the quest after the story (ram.AFTER_STORY_QUEST)."""
+
+
+def goal_reached(snapshot: Snapshot, slot_data: dict | None) -> bool:
+    """The goal of the slot: Team Ogre beaten after the story, or the story step that ends the goal chapter."""
+    slot_data = slot_data or {}
+    if slot_data.get("goal") == Goal.option_team_ogre:
+        return bool(snapshot.after_story & ram.TEAM_OGRE_BEATEN)
+    step = slot_data.get("goal_story_step", 0)
+    return bool(step) and snapshot.story_step >= step
 
 
 def release_of(signature: bytes, version: bytes) -> str | None:
@@ -229,6 +241,8 @@ class InazumaEleven3Client(BizHawkClient):
         """What the chest message was last chosen from: nothing is changed while the player stands still."""
         self.shop_told: str = ""
         """The shop room whose checks were listed since the player came in."""
+        self.release: str | None = None
+        self.goal_warned = False
 
     async def validate_rom(self, ctx: BizHawkClientContext) -> bool:
         try:
@@ -242,6 +256,7 @@ class InazumaEleven3Client(BizHawkClient):
         logger.info(f"Inazuma Eleven 3: {release}")
         self.previous, self.pending, self.sent_to_tracker, self.gift_floors = None, [], {}, {}
         self.scouted, self.chest_text_seen, self.shop_told = None, None, ""
+        self.release, self.goal_warned = release, False
         ctx.game = self.game
         ctx.items_handling = 0b111  # every item comes from the server, own world included (chests are taken back)
         ctx.want_slot_data = True
@@ -249,7 +264,7 @@ class InazumaEleven3Client(BizHawkClient):
         return True
 
     async def read_snapshot(self, ctx: BizHawkClientContext) -> Snapshot:
-        map_code, step, chests, inventory, points, counter, route, wins, roster = await bizhawk.read(ctx.bizhawk_ctx, [
+        map_code, step, chests, inventory, points, counter, route, wins, roster, quest = await bizhawk.read(ctx.bizhawk_ctx, [
             (ram.CURRENT_MAP, 8, ram.FCRAM),
             (ram.STORY_STEP, 4, ram.FCRAM),
             (ram.OPENED_CHESTS, ram.OPENED_CHESTS_SIZE, ram.FCRAM),
@@ -259,15 +274,18 @@ class InazumaEleven3Client(BizHawkClient):
             (ram.COMPETITION_ROUTE, ram.COMPETITION_ROUTE_SIZE * ram.COMPETITION_ROUTES, ram.FCRAM),
             (ram.CHALLENGE_WINS, 4, ram.FCRAM),
             (ram.ROSTER, ram.ROSTER_SIZE, ram.FCRAM),
+            (ram.AFTER_STORY_QUEST, 4, ram.FCRAM),
         ])
         return Snapshot(map_code, int.from_bytes(step, "little"), chests, inventory,
                         {"Prestige Points": int.from_bytes(points[:4], "little"),
                          "Friendship Points": int.from_bytes(points[4:], "little")},
-                        int.from_bytes(counter, "little"), route, int.from_bytes(wins, "little"), roster)
+                        int.from_bytes(counter, "little"), route, int.from_bytes(wins, "little"), roster,
+                        int.from_bytes(quest, "little"))
 
     async def game_watcher(self, ctx: BizHawkClientContext) -> None:
         if ctx.server is None or ctx.server.socket.closed or ctx.slot is None:
             return
+        self.warn_of_goal(ctx)
         try:
             await self.scout(ctx)
             snapshot = await self.read_snapshot(ctx)
@@ -286,8 +304,7 @@ class InazumaEleven3Client(BizHawkClient):
             snapshot = await self.take_back_original_items(ctx, snapshot)
             snapshot = await self.take_back_gifts(ctx, snapshot)
             snapshot = await self.check_shops(ctx, snapshot)
-            goal_step = (ctx.slot_data or {}).get("goal_story_step", 0)
-            if not ctx.finished_game and goal_step and snapshot.story_step >= goal_step:
+            if not ctx.finished_game and goal_reached(snapshot, ctx.slot_data):
                 await ctx.send_msgs([{"cmd": "StatusUpdate", "status": ClientStatus.CLIENT_GOAL}])
                 ctx.finished_game = True
             snapshot = await self.give_items(ctx, snapshot)
@@ -297,6 +314,15 @@ class InazumaEleven3Client(BizHawkClient):
             self.previous = snapshot
         except bizhawk.RequestFailedError:
             pass
+
+    def warn_of_goal(self, ctx: BizHawkClientContext) -> None:
+        """The match of the goal "team_ogre" is only in Team Ogre Attacks! (C90): say it once, before hours of play."""
+        if self.goal_warned or (ctx.slot_data or {}).get("goal") != Goal.option_team_ogre:
+            return
+        self.goal_warned = True
+        if self.release != ram.RELEASES[5]:
+            logger.warning(f"The goal of this slot, beating Team Ogre after the story, does not exist in {self.release}: "
+                           f"play it with {ram.RELEASES[5]}.")
 
     async def scout(self, ctx: BizHawkClientContext) -> None:
         """Ask once per connection what every location of the slot holds, to say it to the player (no hint is made)."""

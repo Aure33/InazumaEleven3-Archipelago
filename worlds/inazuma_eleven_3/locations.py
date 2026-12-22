@@ -208,7 +208,7 @@ def included_special_recruits(goal: int, wanted: bool) -> dict[str, SpecialRecru
 
 LOCATION_NAME_TO_ID: dict[str, int] = {
     **{data.name: CHEST_ID_BASE + data.number for data in CHESTS},
-    **{chapter_name(chapter): CHAPTER_ID_BASE + chapter for chapter in range(1, LAST_CHAPTER)},
+    **{chapter_name(chapter): CHAPTER_ID_BASE + chapter for chapter in range(1, LAST_CHAPTER + 1)},
     **{data.name: MATCH_ID_BASE + data.number for data in STORY_MATCHES},
     **{data.name: GIFT_ID_BASE + data.number for data in STORY_GIFTS},
     **FRIENDLY_IDS,
@@ -221,7 +221,7 @@ LOCATION_NAME_TO_ID: dict[str, int] = {
 LOCATION_NAME_GROUPS: dict[str, set[str]] = {
     "Chests": {data.name for data in CHESTS},
     "Story Matches": {data.name for data in STORY_MATCHES},
-    "Chapter Completions": {chapter_name(chapter) for chapter in range(1, LAST_CHAPTER)},
+    "Chapter Completions": {chapter_name(chapter) for chapter in range(1, LAST_CHAPTER + 1)},
     "Story Gifts": {data.name for data in STORY_GIFTS},
     "Friendly Matches": {name for name, check in FRIENDLY_CHECKS.items() if not check.grade},
     "Friendly Match Grades": {name for name, check in FRIENDLY_CHECKS.items() if check.grade},
@@ -248,9 +248,10 @@ def included_gifts(goal: int) -> list[GiftData]:
     return [data for data in STORY_GIFTS if data.chapter <= goal]
 
 
-def included_chapter_ends(goal: int) -> list[int]:
-    """The chapters whose completion is a location; the goal chapter's completion is the goal itself."""
-    return list(range(1, goal))
+def included_chapter_ends(goal: int, after_story: bool = False) -> list[int]:
+    """The chapters whose completion is a location; the goal chapter's completion is the goal itself, unless the goal
+    comes after the story."""
+    return list(range(1, goal + 1 if after_story else goal))
 
 
 ITEM_NAMES_BY_NUMBER = {number: name for name, (number, _) in ITEMS.items()}
@@ -265,7 +266,7 @@ def original_contents(goal: int) -> list[str]:
 def region_maps_needed(world: InazumaEleven3World) -> list[tuple[str, ...]]:
     """The region maps asked by the included locations: any one of each tuple opens the location (rules.py)."""
     options = world.options
-    goal = options.goal_chapter.value
+    goal = world.last_chapter
     needed = [data.region_maps for data in included_chests(goal)]
     needed += [good.region_maps for good in included_shop_goods(goal, options.shop_checks.value).values()]
     needed += [(check.team.region_map,) for check in included_friendlies(
@@ -275,7 +276,7 @@ def region_maps_needed(world: InazumaEleven3World) -> list[tuple[str, ...]]:
 
 
 def create_all_locations(world: InazumaEleven3World) -> None:
-    goal = world.options.goal_chapter.value
+    goal = world.last_chapter
 
     def add(name: str, chapter: int, address: int | None) -> InazumaEleven3Location:
         region = world.get_region(chapter_region(chapter))
@@ -301,7 +302,7 @@ def create_all_locations(world: InazumaEleven3World) -> None:
         add(name, data.chapter, LOCATION_NAME_TO_ID[name])
     for name, good in included_shop_goods(goal, world.options.shop_checks.value).items():
         add(name, good.chapter, LOCATION_NAME_TO_ID[name])
-    for chapter in included_chapter_ends(goal):
+    for chapter in included_chapter_ends(goal, bool(world.options.goal)):
         add(chapter_name(chapter), chapter, LOCATION_NAME_TO_ID[chapter_name(chapter)])
     goal_location = add(GOAL_EVENT, goal, None)
     goal_location.place_locked_item(InazumaEleven3Item(VICTORY, ItemClassification.progression, None, world.player))
