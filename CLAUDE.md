@@ -127,6 +127,8 @@ Premier regard sur les ROM : [research/etude_rom.md](research/etude_rom.md). Dé
   - **#48 fait** (C81) : parcours de compétition lus et trouvés en mémoire ([research/matchs_amicaux.md](research/matchs_amicaux.md)) ;
     victoires et notes vues en jeu (C82), options `friendly_matches` et `friendly_match_grades` codées pour 5 équipes (D35),
     essayées avec le vrai client (C83). `state_ram.py` lit la mémoire d'un état sauvegardé sans BizHawk.
+  - **#49 commencé** (C84, D36) : compteurs de Défis trouvés dans les états sauvegardés, option `challenge_wins` codée (paliers
+    d'IE1 / IE2) ; reste à gagner un Défi au hasard en jeu avec le vrai client.
   - **À faire ensuite** : reste de #16 (une issue par option, #49 à #51, état dans
     [research/options.md](research/options.md)), fin de #10 (défis), puis M6–M8.
 
