@@ -66,8 +66,8 @@ def test_quantity_zero_gives_one() -> None:
 
 
 def test_shops() -> None:
-    data = bytes(64) + struct.pack("<32H", 9, 1, *([0] * 30))
-    assert read_shops(data) == {1: [9, 1]}
+    data = bytes(70) + struct.pack("<35H", 9, 1, *([0] * 33)) + struct.pack("<35H", 12, *([0] * 33), 20)
+    assert read_shops(data) == {1: [9, 1], 2: [12, 20]}
 
 
 def test_chapter_starts_stop_at_debug() -> None:

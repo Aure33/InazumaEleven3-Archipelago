@@ -5,6 +5,8 @@ This file lists the notable changes to the world. Versions follow `world_version
 
 ## Unreleased
 
+- Fixed: with **Shop Checks**, the goods of most shops outside Inazuma were those of another shop, so buying them sent
+  nothing. Every shop now has its own goods. Generate a new seed to get this fix.
 - Fixed: the 6 chests of Raimon's **Main Building** are no longer checks, because the game keeps its door closed until the
   end of the story, and the chests of the **Raimon Gym** and behind it now wait for chapter 4. The 3 chests and the shop of
   **Inazuma Station**, open only after a win against a captain, are no longer checks either. Some seeds could not be
