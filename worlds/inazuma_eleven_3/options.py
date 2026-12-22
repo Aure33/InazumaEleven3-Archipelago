@@ -102,7 +102,7 @@ class Recruits(Range):
     (the terminal of the dormitory or of the team bus, from the middle of chapter 3 on): choose a player, pay in
     Friendship Points, then find the player on the map. This sets how many of these tiers are locations: 0 for none, 10
     for all of them (up to 30 players). Only players beyond the story team count. No tier with the goal before chapter 4;
-    15 players waits for chapter 5, and 20 or more for chapter 6.
+    15 players waits for chapter 7, 20 for chapter 8, and 25 or more for chapter 10.
     """
 
     display_name = "Recruits"

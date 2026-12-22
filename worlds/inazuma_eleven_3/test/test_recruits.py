@@ -41,7 +41,7 @@ class TestAllTiers(WorldContents, InazumaEleven3TestBase):
 
     def test_chapters(self) -> None:
         chapters = self.get_items_by_name("Progressive Chapter")
-        for number, name in ((3, "Recruit 10 Players"), (4, "Recruit 15 Players"), (5, "Recruit 30 Players")):
+        for number, name in ((3, "Recruit 10 Players"), (6, "Recruit 15 Players"), (7, "Recruit 20 Players"), (9, "Recruit 30 Players")):
             self.assertFalse(self.can_reach_location(name), name)
             self.collect(chapters[self.count("Progressive Chapter"):number])
             self.assertTrue(self.can_reach_location(name), name)

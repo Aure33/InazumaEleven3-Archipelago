@@ -11,6 +11,7 @@ u16 0 = joueur / 2 = chapitre, u16 n°, u16 longueur, titre). Ensuite u16 nombre
 from __future__ import annotations
 
 import heapq
+import re
 import struct
 import sys
 from typing import NamedTuple
@@ -47,9 +48,11 @@ def read_network(data: bytes) -> tuple[list[Node], list[tuple[int, int]]]:
     return nodes, [(data[pos + 2 + 2 * k], data[pos + 3 + 2 * k]) for k in range(count)]
 
 
-def open_players(nodes: list[Node], links: list[tuple[int, int]], chapter: int, start: tuple[int, ...]) -> list[int]:
+def open_players(nodes: list[Node], links: list[tuple[int, int]], chapter: int, start: tuple[int, ...],
+                 closed: frozenset[int] = frozenset()) -> list[int]:
     """Coûts, dans l'ordre le moins cher, des joueurs qu'on peut atteindre pendant ce chapitre depuis les cases `start`,
-    sans passer par une case qui demande un niveau d'équipe, des joueurs ou un jalon « recrue »."""
+    sans passer par une case qui demande un niveau d'équipe, des joueurs ou un jalon « recrue », ni
+    par un joueur de `closed` (rendez-vous sur une carte pas encore ouverte)."""
     near: dict[int, list[int]] = {}
     for a, b in links:
         near.setdefault(a, []).append(b)
@@ -61,7 +64,7 @@ def open_players(nodes: list[Node], links: list[tuple[int, int]], chapter: int, 
         for other in near.get(index, ()):
             node = nodes[other]
             chapter_done = node.objective >= 120 and node.objective // 10 - 10 < chapter
-            if other in seen or not (node.objective == NO_OBJECTIVE or chapter_done):
+            if other in seen or node.player in closed or not (node.objective == NO_OBJECTIVE or chapter_done):
                 continue
             seen.add(other)
             if node.player:
@@ -79,6 +82,20 @@ def open_players(nodes: list[Node], links: list[tuple[int, int]], chapter: int, 
     return costs
 
 
+def meeting_places(nodes: list[Node]) -> dict[int, int | None]:
+    """Joueur → chapitre où s'ouvre la carte de son rendez-vous (script 33000000 + n°), None si l'histoire ne l'ouvre
+    pas (C87, D40)."""
+    from extract_rom_data import Rom
+    from rom3ds import Game
+    out: dict[int, int | None] = {}
+    with Game() as game:
+        rom = Rom(game)
+        for player in {node.player for node in nodes if node.player} & {n - 33_000_000 for n in rom.eve}:
+            codes = re.findall(rb"mr\d\d[a-z]\d\d", rom.eve[33_000_000 + player] + rom.evet.get(33_000_000 + player, b""))
+            out[player] = rom.graph_chapters.get(codes[0].decode(), (None, ""))[0] if codes else None
+    return out
+
+
 def main(argv: list[str]) -> None:
     from rom3ds import Game
     with Game() as game:
@@ -86,8 +103,10 @@ def main(argv: list[str]) -> None:
         numbers = struct.unpack("<2582H", game.get("logic/unitno.dat", "en"))
         base = game.get("logic/unitbase.dat", "en")
     if argv == ["chapters"]:
+        places = meeting_places(nodes)
         for chapter in range(3, 12):  # cases 0 et 1 : Mark et Direm
-            costs = open_players(nodes, links, chapter, (0, 1))
+            closed = frozenset(player for player, opened in places.items() if opened is None or opened > chapter)
+            costs = open_players(nodes, links, chapter, (0, 1), closed)
             print(f"ch. {chapter} : {len(costs)} joueurs ; coût des 10 premiers : {sum(costs[:10])}")
         return
     for index, node in enumerate(nodes):
