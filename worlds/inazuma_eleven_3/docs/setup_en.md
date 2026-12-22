@@ -24,6 +24,17 @@ Encore) with the BizHawk Client of Archipelago.
 ## Tracker (optional)
 
 Put `inazuma_eleven_3_poptracker.zip` in the `packs` folder of [PopTracker](https://github.com/black-sliver/PopTracker),
-open the pack and connect it to the room. It shows the chests by room (hover a pin for its name), the story matches and
-chapter ends, the shop goods that are checks (**Shops** tab), the friendly matches (**Friendly** tab), the challenge wins (**Challenges** tab), the recruits (**Recruits** tab), and the door keys and region maps you hold. It follows the area you are in. The room cards have no map
-picture yet: the chests stand in a row.
+open the pack and connect it to the room. It shows the chests where they stand in each room, the story matches and
+chapter ends, and the checks of your options (**Shops**, **Friendly**, **Challenges** and **Recruits** tabs), with the
+door keys and region maps you hold. It follows the area you are in.
+
+The room maps of the released pack are grey boxes: they are images of the game, which cannot be distributed. To get
+them, add them from your own ROM (the ROM is only read, and nothing is sent anywhere):
+
+1. Download `inazuma_eleven_3_poptracker.zip` (do not put it in PopTracker yet).
+2. Open the Archipelago Launcher and click **Inazuma Eleven 3 PopTracker maps** (with the world installed).
+3. Pick your decrypted `.3ds` dump (any of the three games), then pick the zip.
+4. It writes `inazuma_eleven_3_poptracker_maps.zip` next to the zip. Put that one in the `packs` folder of PopTracker
+   instead of the first, and reopen PopTracker.
+
+Do this again for each new version of the pack. Do not share the pack with the maps: it contains images of the game.

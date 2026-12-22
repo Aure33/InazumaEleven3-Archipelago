@@ -5,6 +5,8 @@ This file lists the notable changes to the world. Versions follow `world_version
 
 ## Unreleased
 
+- PopTracker pack: each chest is now at its place on the map of its room. The maps are grey boxes in the released pack;
+  the new Launcher tool **Inazuma Eleven 3 PopTracker maps** adds them from your own ROM.
 - Option **Friendly Match Extra Teams** (off by default): with Friendly Matches, the 13 captains of the Exhibition Route
   and Team D are checks too. Not tried in game yet.
 - Fixed: 50 chests and 6 shops were expected too early or with the wrong region map (Inazuma Hospital, Tower, Hobbes's

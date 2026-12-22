@@ -136,6 +136,7 @@ Premier regard sur les ROM : [research/etude_rom.md](research/etude_rom.md). Dé
   - **Accès corrigés** (#85 fusionné, C87, D39, D40) : chaque point de la carte générale s'ouvre à part ; 50 coffres et 6
     boutiques redatés, paliers de recrues aussi.
   - **#81 codé** (C88, D41) : capitaines et Team D, option `friendly_match_extra_teams` ; essai réel à faire.
+  - **Mini-cartes du pack PopTracker faites** (#15, C89, D42 ; `minimaps.py`, `minimap_tool.py`) ; reste à voir le pack ouvert.
   - **À faire ensuite** : reste de #16 (une issue par option, #49 à #51, état dans
     [research/options.md](research/options.md)), fin de #10 (défis), puis M6–M8.
 
