@@ -50,6 +50,16 @@ While the client is connected, a chest says which item it really holds and for w
   story gives you do not count. **Special Recruits** adds a check for each of three captains: Dolph Hensen, Bilal Kalil
   and Changsu Choi, recruited from their team with the machine of the dormitory.
 
+## What does Death Link do?
+
+With the option **Death Link**, every defeat sends a death to the other players: a match lost (friendly matches included)
+and a challenge lost. Running away from a challenge and the defeats after which the story simply goes on send nothing.
+
+A death you receive:
+- during a match or a challenge makes you lose it 0-40;
+- elsewhere depends on the option **Death Link Penalty**: `points` (default), you lose 20% of your Prestige and Friendship
+  Points; `title_screen`, the game goes back to the title screen and you go on from your last save.
+
 ## Does it matter which release I play?
 
 No: *Team Ogre Attacks!*, *Bomb Blast* and *Lightning Bolt* have the same checks, and the client recognises yours. The names

@@ -15,7 +15,7 @@ class TestRoster(TestCase):
         return sorted(ids[location_id] for location_id in done_locations(snapshot()._replace(roster=roster), set(ids)))
 
     def test_story_team_does_not_count(self) -> None:
-        self.assertEqual(23, len(STORY_ROSTER))
+        self.assertEqual(24, len(STORY_ROSTER))
         self.assertEqual([], self.sent(set()))
         self.assertEqual([], self.sent(set(STORY_ROSTER)))
 
