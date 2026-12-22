@@ -61,6 +61,9 @@ OP_EXIT = 0x4027  # sortie de carte : carte d'arrivée = texte de l'instruction
 DOOR_ARGS = 24
 DOOR_KEY = 22  # argument de la clé exigée par une porte (IE2, à revérifier : #6)
 OP_MINIMAP = 0x4037  # (…, texte « mrXXyYY_mn », texte du nom du lieu, …) dans les scripts d'initialisation
+DEAD_LINKS = {("mr02b09", "mr02b07")}
+"""Passages hors d'atteinte : la sortie de la galerie marchande vers la gare d'Inazuma est posée à 18 unités du bout du
+couloir, hors de la carte ; le couloir mène à la carte générale (C96)."""
 NOT_RIGHT_NOW = 35_140_267
 """Script où Mark dit « Not right now… » et recule : l'entrée est fermée (C95)."""
 OP_HERE = 0x401D  # n° de la zone où est Mark
@@ -641,7 +644,8 @@ class Rom:
 
     @cached_property
     def links(self) -> dict[str, list[tuple[str, int]]]:
-        return {code: map_links(*script) for code, script in self.map_scripts.items()}
+        return {code: [(target, key) for target, key in map_links(*script) if (code, target) not in DEAD_LINKS]
+                for code, script in self.map_scripts.items()}
 
     @cached_property
     def eve(self) -> dict[int, bytes]:

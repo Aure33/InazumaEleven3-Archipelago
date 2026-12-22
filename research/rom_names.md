@@ -898,9 +898,9 @@ Par chapitre : 1 : 38, 2 : 14, 3 : 5, 4 : 18, 5 : 49, 6 : 18, 7 : 23, 8 : 27, 9 
 | 46 | mr02b05 | Mark’s Street | 1 | graphe : point 26 |  | Rice ball |  |
 | 47 | mr02b05 | Mark’s Street | 1 | graphe : point 26 |  | Milk |  |
 | 56 | mr07i02 | Mark’s Room | 1 | graphe : point 26 |  | Prestige Points × 150 |  |
-| 61 | mr02b07 | Inazuma Station | 1 | graphe : point 25 |  | F-Crane Wings |  |
-| 62 | mr02b07 | Inazuma Station | 1 | graphe : point 25 |  | Red token |  |
-| 63 | mr02b07 | Inazuma Station | 1 | graphe : point 25 |  | Security Shot |  |
+| 61 | mr02b07 | Inazuma Station | 1 | région | eve36112526 | F-Crane Wings |  |
+| 62 | mr02b07 | Inazuma Station | 1 | région | eve36112526 | Red token |  |
+| 63 | mr02b07 | Inazuma Station | 1 | région | eve36112526 | Security Shot |  |
 | 66 | mr02b08 | Shopping Area | 1 | graphe : point 25 |  | God Hand |  |
 | 67 | mr02b08 | Shopping Area | 1 | graphe : point 25 |  | Prestige Points × 80 |  |
 | 68 | mr02b08 | Shopping Area | 1 | graphe : point 25 |  | Mineral water |  |
@@ -1395,9 +1395,9 @@ Source : paquet `mr` (`mrXXyYY.mbld`, C17) ; nom du lieu = texte du repère de m
 | mr02b03 | River Bank Pitch | 1 | graphe : point 24 |  | mr02b04 |
 | mr02b04 | River Bank | 1 | graphe : point 24 |  | mr02b03 |
 | mr02b05 | Mark’s Street | 1 | graphe : point 26 |  | mr02i12 |
-| mr02b07 | Inazuma Station | 1 | graphe : point 25 |  | mr02i13, mr02i14, mr04b01, mr06b01 |
+| mr02b07 | Inazuma Station | 1 | région | eve36112526 | mr02i13, mr02i14, mr04b01, mr06b01 |
 | mr02b08 | Shopping Area | 1 | graphe : point 25 |  | mr02b09, mr02b11, mr02i01, mr02i02, mr02i03, mr02i04, mr02i08 |
-| mr02b09 | Shopping Arcade | 1 | graphe : point 25 |  | mr02b07, mr02b08, mr02b10, mr02i05, mr02i06, mr02i07 |
+| mr02b09 | Shopping Arcade | 1 | graphe : point 25 |  | mr02b08, mr02b10, mr02i05, mr02i06, mr02i07 |
 | mr02b10 | Warehouse Area | 1 | graphe : point 25 |  | mr02b09 |
 | mr02b11 | Entertainment Alley | 1 | graphe : point 25 |  | mr02b08, mr02b12 |
 | mr02b12 | Shopping Area Pitch | 1 | graphe : point 25 |  | mr02b11 |
@@ -1413,8 +1413,8 @@ Source : paquet `mr` (`mrXXyYY.mbld`, C17) ; nom du lieu = texte du repère de m
 | mr02i08 | Maid Café | 1 | graphe : point 25 |  | mr02b08 |
 | mr02i11 | Tower Hut | 4 | graphe : point 23 |  | mr02b02 |
 | mr02i12 | Mark’s House | 1 | graphe : point 26 |  | mr02b05, mr07i02 |
-| mr02i13 | G-Mart | 1 | graphe : point 25 |  | mr02b07 |
-| mr02i14 | Chemist | 1 | graphe : point 25 |  | mr02b07 |
+| mr02i13 | G-Mart | 1 | région | eve36112526 | mr02b07 |
+| mr02i14 | Chemist | 1 | région | eve36112526 | mr02b07 |
 | mr03b01 | Royal Academy | ? | inconnu | eve36135626 | mr03i01 |
 | mr03i01 | Royal Academy Gate | ? | inconnu | eve36135626 | mr03b01 |
 | mr07b03 | Raimon Gate | 1 | graphe : point 22 |  | mr19b01, mr19b02, mr19i01, mr19i03 |
