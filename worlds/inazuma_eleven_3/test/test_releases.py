@@ -31,7 +31,7 @@ class TestReleases(TestCase):
             self.assertEqual(len(goods), len(set(goods)), shop.name)
 
     def test_missing_chest_is_sent_in_its_chapter(self) -> None:
-        hidden_hill, first = CHEST_ID_BASE + 91, CHEST_ID_BASE + 12
+        hidden_hill, first = CHEST_ID_BASE + 91, CHEST_ID_BASE + 56
         ids = {hidden_hill, first}
         self.assertEqual({first}, done_locations(snapshot(step=20150), ids, OTHERS))
         self.assertEqual({first}, done_locations(snapshot(step=held_step(2)), ids, OTHERS))
