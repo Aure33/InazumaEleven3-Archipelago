@@ -5,7 +5,7 @@ from worlds.LauncherComponents import components
 
 from .. import ram
 from ..chapters import QUIET_STEPS, items_needed, reachable_chapter, step_to_write
-from ..client import (CHEST_CONTENTS, DOOR_KEY_IDS, SHOP_LOCATIONS, SHUFFLED_GIFTS, STORY_STEPS, InazumaEleven3Client, Snapshot, bought,
+from ..client import (DOOR_KEY_IDS, SHUFFLED_GIFTS, STORY_STEPS, InazumaEleven3Client, Snapshot, bought,
                       chest_opened, done_locations, gift_take_backs, goal_reached, in_game, key_quantities, newly_opened, received_writes, release_of,
                       tracker_keys, chapter_of)
 from ..experience import EXP_WORDS, exp_word, needs_patch
@@ -13,6 +13,7 @@ from ..items import ITEM_NAME_TO_ID, PROGRESSIVE_CHAPTER
 from ..location_data import STORY_MATCHES
 from ..locations import CHAPTER_ID_BASE, CHEST_ID_BASE, LOCATION_NAME_TO_ID
 from ..options import ExpMultiplier
+from ..releases import OTHERS, TEAM_OGRE_ATTACKS
 
 
 def snapshot(step: int = 10040, chests: bytes = bytes(128), inventory: bytes = bytes(1024), counter: int = 0,
@@ -153,7 +154,7 @@ class TestClient(TestCase):
         self.assertTrue(bought(10, 30, 3))
         self.assertFalse(bought(10, 0, 1))  # given by a chest or the server
         self.assertFalse(bought(10, 10, 0))  # something else was bought
-        self.assertFalse(any(good.item in DOOR_KEY_IDS for good in SHOP_LOCATIONS.values()))
+        self.assertFalse(any(good.item in DOOR_KEY_IDS for data in (TEAM_OGRE_ATTACKS, OTHERS) for good in data.goods.values()))
 
     def test_in_game(self) -> None:
         self.assertTrue(in_game(b"mr88b41\0"))
@@ -169,7 +170,7 @@ class TestClient(TestCase):
     def test_done_locations(self) -> None:
         match = STORY_MATCHES[0]
         match_id = LOCATION_NAME_TO_ID[match.name]
-        chest_number = next(iter(CHEST_CONTENTS))
+        chest_number = next(iter(TEAM_OGRE_ATTACKS.contents))
         chests = bytearray(128)
         chests[chest_number // 8] |= 1 << (chest_number % 8)
         ids = {match_id, CHEST_ID_BASE + chest_number, CHAPTER_ID_BASE + 1}

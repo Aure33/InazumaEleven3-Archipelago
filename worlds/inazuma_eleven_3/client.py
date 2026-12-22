@@ -21,11 +21,12 @@ from .chapters import reachable_chapter, step_to_write
 from .chest_text import WORDS, chest_in_reach, message, player_position, pointer_bytes
 from .experience import exp_word, needs_patch
 from .items import GAME_NAME, ITEM_NAME_TO_ID, PROGRESSIVE_CHAPTER
-from .location_data import CHESTS, ITEMS, POINTS, STORY_GIFTS, STORY_MATCHES, GiftData
+from .location_data import ITEMS, POINTS, STORY_GIFTS, STORY_MATCHES, GiftData
 from .locations import (CHALLENGES, CHAPTER_ID_BASE, CHEST_ID_BASE, FRIENDLY_CHECKS, FRIENDLY_IDS, LAST_CHAPTER,
-                        LOCATION_NAME_TO_ID, RECRUITS, SHOP_GOODS, SPECIAL_RECRUITS, FriendlyCheck,
+                        LOCATION_NAME_TO_ID, RECRUITS, SPECIAL_RECRUITS, FriendlyCheck,
                         chapter_end_step, in_roster, players_recruited, random_challenges_won)
 from .options import Goal
+from .releases import TEAM_OGRE_ATTACKS, Contents, Release, chapter_under_way, data_of
 from .rom import PATCH_FILE_ENDING
 
 if TYPE_CHECKING:
@@ -46,24 +47,6 @@ SHUFFLED_GIFTS = {LOCATION_NAME_TO_ID[data.name]: data for data in STORY_GIFTS i
 """Story gift location -> the gift, for the gifts whose item is in the pool: the client takes them back."""
 DOOR_KEY_IDS = frozenset(number for name, (number, kind) in ITEMS.items() if kind == "key" and "key" in name.lower())
 """Door keys: the doors check them in the bag, so their quantity is kept equal to the number received (IE2 D16)."""
-
-
-class Contents(NamedTuple):
-    """What a chest gives: `quantity` of inventory slot `item`, or `quantity` points of kind `points`."""
-    item: int
-    points: str
-    quantity: int
-
-
-def chest_contents(item_name: str, quantity: int) -> Contents:
-    if item_name in POINTS:
-        kind, amount = POINTS[item_name]
-        return Contents(0, kind, amount)
-    return Contents(ITEMS[item_name][0], "", quantity)
-
-
-CHEST_CONTENTS = {data.number: chest_contents(*data.contents) for data in CHESTS}
-"""Chest number -> what it gives in the original game, which the client takes back."""
 
 
 class Snapshot(NamedTuple):
@@ -127,25 +110,27 @@ RECRUITS_BY_ID = {LOCATION_NAME_TO_ID[name]: players for name, players in RECRUI
 SPECIAL_RECRUIT_RECORDS = {LOCATION_NAME_TO_ID[name]: data.record for name, data in SPECIAL_RECRUITS.items()}
 
 
-def friendly_done(route: bytes, check: FriendlyCheck) -> bool:
+def friendly_done(route: bytes, check: FriendlyCheck, data: Release = TEAM_OGRE_ATTACKS) -> bool:
     """At least one win against the team, with the grade the location asks for."""
-    start = ram.COMPETITION_ROUTE_SIZE * check.team.route + 2 * check.team.place
+    start = ram.COMPETITION_ROUTE_SIZE * check.team.route + 2 * data.friendly_place(check)
     record = int.from_bytes(route[start:start + 2], "little")
     return record >> 5 >= 1 and record & 31 >= check.grade
 
 
-def done_locations(snapshot: Snapshot, location_ids: Collection[int]) -> set[int]:
+def done_locations(snapshot: Snapshot, location_ids: Collection[int], data: Release = TEAM_OGRE_ATTACKS) -> set[int]:
     """Locations among `location_ids` that the game shows as done: story step reached, friendly match enough
-    challenges won or players recruited, or chest opened."""
+    challenges won or players recruited, or chest opened. A chest this release does not have is done in its chapter."""
     won = random_challenges_won(snapshot.challenge_wins, snapshot.story_step)
     recruited = players_recruited(snapshot.roster)
     return {location_id for location_id in location_ids
             if (snapshot.story_step >= STORY_STEPS[location_id] if location_id in STORY_STEPS
-                else friendly_done(snapshot.route, FRIENDLY_BY_ID[location_id]) if location_id in FRIENDLY_BY_ID
+                else friendly_done(snapshot.route, FRIENDLY_BY_ID[location_id], data) if location_id in FRIENDLY_BY_ID
                 else won >= CHALLENGE_WINS_BY_ID[location_id] if location_id in CHALLENGE_WINS_BY_ID
                 else recruited >= RECRUITS_BY_ID[location_id] if location_id in RECRUITS_BY_ID
                 else in_roster(snapshot.roster, SPECIAL_RECRUIT_RECORDS[location_id])
                 if location_id in SPECIAL_RECRUIT_RECORDS
+                else chapter_under_way(data.missing[location_id - CHEST_ID_BASE], snapshot.story_step)
+                if location_id - CHEST_ID_BASE in data.missing
                 else chest_opened(snapshot.chests, location_id - CHEST_ID_BASE))}
 
 
@@ -203,10 +188,6 @@ def gift_take_backs(floors: dict[int, int], snapshot: Snapshot,
     return floors, writes
 
 
-SHOP_LOCATIONS = {LOCATION_NAME_TO_ID[name]: good for name, good in SHOP_GOODS.items()}
-"""Shop location -> the good to buy (option shop_checks)."""
-
-
 def bought(price: int, spent: int, added: int) -> bool:
     """Whether a good was bought between two readings, from the points spent and the quantity added."""
     return 0 < price <= spent and added > 0
@@ -242,6 +223,7 @@ class InazumaEleven3Client(BizHawkClient):
         self.shop_told: str = ""
         """The shop room whose checks were listed since the player came in."""
         self.release: str | None = None
+        self.data = TEAM_OGRE_ATTACKS
         self.goal_warned = False
 
     async def validate_rom(self, ctx: BizHawkClientContext) -> bool:
@@ -256,7 +238,7 @@ class InazumaEleven3Client(BizHawkClient):
         logger.info(f"Inazuma Eleven 3: {release}")
         self.previous, self.pending, self.sent_to_tracker, self.gift_floors = None, [], {}, {}
         self.scouted, self.chest_text_seen, self.shop_told = None, None, ""
-        self.release, self.goal_warned = release, False
+        self.release, self.data, self.goal_warned = release, data_of(release), False
         ctx.game = self.game
         ctx.items_handling = 0b111  # every item comes from the server, own world included (chests are taken back)
         ctx.want_slot_data = True
@@ -292,7 +274,7 @@ class InazumaEleven3Client(BizHawkClient):
             if not in_game(snapshot.map_code):
                 self.previous, self.pending, self.gift_floors = None, [], {}
                 return
-            new_checks = done_locations(snapshot, ctx.server_locations) - ctx.locations_checked
+            new_checks = done_locations(snapshot, ctx.server_locations, self.data) - ctx.locations_checked
             if new_checks:
                 ctx.locations_checked |= new_checks
                 await ctx.check_locations(new_checks)
@@ -353,10 +335,10 @@ class InazumaEleven3Client(BizHawkClient):
         self.shop_told = room
         done = ctx.checked_locations | ctx.locations_checked
         for location_id in sorted(ctx.server_locations - done):
-            good, found = SHOP_LOCATIONS.get(location_id), ctx.locations_info.get(location_id)
+            good, found = self.data.goods.get(location_id), ctx.locations_info.get(location_id)
             if good is None or good.map != room or found is None:
                 continue
-            logger.info(f"{ITEM_NAMES.get(good.item, good.item)}: buy it for "
+            logger.info(f"{good.name}: buy it for "
                         f"{ctx.item_names.lookup_in_slot(found.item, found.player)} "
                         f"({ctx.player_names[found.player]})")
 
@@ -376,9 +358,9 @@ class InazumaEleven3Client(BizHawkClient):
         if seen == self.chest_text_seen:
             return
         chests = {location - CHEST_ID_BASE for location in ctx.server_locations
-                  if location - CHEST_ID_BASE in CHEST_CONTENTS}
+                  if location - CHEST_ID_BASE in self.data.contents}
         number = chest_in_reach(snapshot.map_code.rstrip(b"\0").decode("ascii", "replace"), position, snapshot.chests,
-                                chapter_of(snapshot.story_step), chests)
+                                chapter_of(snapshot.story_step), chests, self.data.places)
         found = None if number is None else ctx.locations_info.get(CHEST_ID_BASE + number)
         writes = []
         for words, text, table in zip(WORDS, ram.CHEST_TEXTS, tables):
@@ -426,20 +408,21 @@ class InazumaEleven3Client(BizHawkClient):
             self.pending = []
             return snapshot
         watched = [location_id - CHEST_ID_BASE for location_id in ctx.server_locations
-                   if location_id - CHEST_ID_BASE in CHEST_CONTENTS]
+                   if location_id - CHEST_ID_BASE in self.data.contents]
         self.pending += newly_opened(previous.chests, snapshot.chests, watched)
         inventory = bytearray(snapshot.inventory)
         points = dict(snapshot.points)
-        taken: list[int] = []
+        taken: dict[int, Contents] = {}
         for number in self.pending:
-            contents = CHEST_CONTENTS[number]
-            if given_amount(contents, previous, snapshot) < contents.quantity:
+            contents = next((given for given in self.data.contents[number]
+                             if given_amount(given, previous, snapshot) >= given.quantity), None)
+            if contents is None:
                 continue  # not given yet (the item comes when the message closes)
             if contents.points:
                 points[contents.points] -= contents.quantity
             else:
                 inventory[contents.item] -= contents.quantity
-            taken.append(number)
+            taken[number] = contents
         if not taken:
             return snapshot
         writes, guards = [], [(ram.CURRENT_MAP, snapshot.map_code, ram.FCRAM)]
@@ -448,7 +431,7 @@ class InazumaEleven3Client(BizHawkClient):
             if total != snapshot.points[kind]:
                 writes.append((addresses[kind], total.to_bytes(4, "little"), ram.FCRAM))
                 guards.append((addresses[kind], snapshot.points[kind].to_bytes(4, "little"), ram.FCRAM))
-        for slot in {CHEST_CONTENTS[n].item for n in taken if not CHEST_CONTENTS[n].points}:
+        for slot in {contents.item for contents in taken.values() if not contents.points}:
             writes.append((ram.INVENTORY + slot, [inventory[slot]], ram.FCRAM))
             guards.append((ram.INVENTORY + slot, [snapshot.inventory[slot]], ram.FCRAM))
         if not await bizhawk.guarded_write(ctx.bizhawk_ctx, writes, guards):
@@ -482,7 +465,7 @@ class InazumaEleven3Client(BizHawkClient):
         done = ctx.checked_locations | ctx.locations_checked
         inventory = bytearray(snapshot.inventory)
         for location_id in sorted(ctx.server_locations - done):
-            good = SHOP_LOCATIONS.get(location_id)
+            good = self.data.goods.get(location_id)
             if good is None or good.map != room:
                 continue
             item = good.item
