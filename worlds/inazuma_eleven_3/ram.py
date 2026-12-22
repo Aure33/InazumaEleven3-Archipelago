@@ -27,8 +27,8 @@ scripts and kept for a few seconds. Nothing is written when the defeat ends the 
 RESULT_NOT_WON = 3
 MATCH_KIND = 0x72D502C
 """u32, script variable 65546: 1 on the map, 3 in a match, 4 in a friendly match (C93)."""
-KIND_SCENE = 2
-"""Its value in the scenes shown by the match engine, where nothing is played."""
+KIND_CHALLENGE = 2
+"""Its value in a random challenge, and in the scenes shown by the match engine, where nothing is played (C94)."""
 CURRENT_MAP = 0x72DF008
 """8 bytes: the map code ("mr88b41") and a zero; empty on the title screen (C13)."""
 OPENED_CHESTS = 0x72DEA40

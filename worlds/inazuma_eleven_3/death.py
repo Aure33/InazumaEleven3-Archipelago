@@ -2,8 +2,8 @@
 worlds of the first two games.
 
 A death is a defeat: a match lost, when the game itself writes "not won" as its result (ram.MATCH_RESULT), or a challenge
-(mini-match) lost, when its counter of challenges lost goes up. Running away from a challenge is counted apart and sends
-nothing.
+(mini-match) lost, when its counter of challenges lost goes up. Running away from a random challenge is counted apart and
+sends nothing: the game writes "not won" for a moment there too, so its result is not looked at (C94).
 
 After a defeat the game does one of these, and only the first three are sent:
 - it goes back to the title screen, straight from the match, without writing a result;
@@ -15,7 +15,7 @@ After a defeat the game does one of these, and only the first three are sent:
 
 A received death:
 - during a match or a challenge makes it lost: the score goes to 0-40 and the clock past the end, written again at each
-  pass until it ends;
+  pass until it ends (a random challenge: once it is kicked off, as its other screens look like scenes);
 - elsewhere, depends on death_link_penalty: 20% of the Prestige and Friendship Points, rounded up (points_left), or back
   to the title screen, once no scene runs;
 - on the title screen, is dropped.
@@ -44,7 +44,8 @@ def points_left(total: int) -> int:
 
 class MatchState(NamedTuple):
     playing: bool
-    """The game shows a match or a challenge, its line-up and kick-off screens included."""
+    """The game shows a match or a story challenge, its line-up and kick-off screens included, or a random challenge that
+    is being played."""
     result: int
     """ram.MATCH_RESULT: 0 not known yet, 1 won, 3 not won."""
     phase: int
@@ -55,13 +56,16 @@ class MatchState(NamedTuple):
     story_step: int
     challenge_losses: int
     scene_running: bool
+    challenge: bool = False
+    """A random challenge, from its first screen to the return to the map, or a scene shown by the match engine."""
 
 
 def match_state(mode: bytes, kind: bytes, result: bytes, phase: bytes, goals: bytes, clock: bytes, story_step: int,
                 losses: bytes, scene: bytes) -> MatchState:
     number = [int.from_bytes(data, "little") for data in (mode, kind, result, clock, losses)]
-    playing = number[0] == ram.MODE_MATCH and number[1] != ram.KIND_SCENE
-    return MatchState(playing, number[2], phase[0], goals, number[3], story_step, number[4], any(scene))
+    challenge = number[1] == ram.KIND_CHALLENGE
+    playing = number[0] == ram.MODE_MATCH and (not challenge or phase[0] == ram.PHASE_FIRST_HALF)
+    return MatchState(playing, number[2], phase[0], goals, number[3], story_step, number[4], any(scene), challenge)
 
 
 class DeathTracker:
@@ -128,7 +132,7 @@ class DeathTracker:
                 self.lost_at, self.new_match = None, False  # the second part of the same match
         if last is not None and not self.counted and (
                 state.challenge_losses == last.challenge_losses + 1
-                or (state.result == ram.RESULT_NOT_WON and last.result != ram.RESULT_NOT_WON)):
+                or (state.result == ram.RESULT_NOT_WON and last.result != ram.RESULT_NOT_WON and not state.challenge)):
             self.counted = True
             # A match in two parts keeps its score: one already lost by LOST_SCORE is not a death of this player either.
             if not self.forced and state.goals[1] < LOST_SCORE[1]:
@@ -150,6 +154,8 @@ class DeathTracker:
         if self.received:
             if state.playing and not over:
                 action, self.forced, self.received = "lose", True, False
+            elif state.challenge:
+                pass  # not kicked off yet, or over: wait for the kick-off or the map
             elif points_penalty:
                 action, self.received = "points", False
             elif not state.playing and not state.scene_running:

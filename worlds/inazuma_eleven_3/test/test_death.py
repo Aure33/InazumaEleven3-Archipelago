@@ -82,6 +82,18 @@ class TestSendDeath(TestCase):
         self.assertEqual(1, sum(sent(DeathTracker(), match(), match(challenge_losses=1),
                                      match(result=3, challenge_losses=1), *[after] * (CONTROL_PASSES * 3))))
 
+    def test_running_away_from_a_random_challenge(self) -> None:
+        """Seen in the game: "not won" for a moment on the way back to the map, the counter of losses unchanged (C94)."""
+        before = state(challenge=True)
+        self.assertFalse(any(sent(DeathTracker(), state(), before, before._replace(result=3),
+                                  *[state()] * (CONTROL_PASSES * 2))))
+
+    def test_random_challenge_lost(self) -> None:
+        before, goals = state(challenge=True), bytes([0, 1])
+        after = state(challenge_losses=1, goals=goals, phase=2)
+        self.assertEqual(1, sum(sent(DeathTracker(), before, match(challenge=True),
+                                     before._replace(result=3, phase=2, goals=goals), *[after] * (CONTROL_PASSES * 2))))
+
     def test_nothing_to_send(self) -> None:
         for name, states in {
             "won": (match(), match(result=1, phase=5), *[state(result=1)] * CONTROL_PASSES),
@@ -107,6 +119,21 @@ class TestReceiveDeath(TestCase):
         self.assertEqual([(False, "lose"), (False, "lose"), (False, None)],
                          run(tracker, match(), forced, forced._replace(result=3)))
         self.assertFalse(any(tracker.on_title_screen() for _ in range(TITLE_PASSES)))
+
+    def test_random_challenge_waits_for_the_kick_off(self) -> None:
+        tracker, before = DeathTracker(), state(challenge=True)
+        tracker.receive()
+        played = match(challenge=True)
+        over = before._replace(result=3, phase=2, goals=LOST_SCORE)
+        after = state(challenge_losses=1, goals=LOST_SCORE, phase=2)
+        self.assertEqual([(False, None)] * 2 + [(False, "lose")] * 2 + [(False, None)] * (CONTROL_PASSES + 3),
+                         run(tracker, before, before, played, played, over, *[after] * (CONTROL_PASSES + 2)))
+
+    def test_random_challenge_fled_with_a_death_waiting(self) -> None:
+        tracker, before = DeathTracker(), state(challenge=True)
+        tracker.receive()
+        self.assertEqual([None, None, "points", None], [action for _, action in run(
+            tracker, before, before._replace(result=3), state(), state())])
 
     def test_client_restarted_during_a_forced_loss(self) -> None:
         tracker = DeathTracker()
@@ -144,8 +171,10 @@ class TestWrites(TestCase):
             return match_state(bytes([mode, 0, 0, 0]), bytes([kind, 0, 0, 0]), b"\3\0\0\0", b"\4", b"\1\2",
                                (27000).to_bytes(4, "little"), 61800, b"\1\0\0\0", bytes(8))
         self.assertEqual(MatchState(True, 3, 4, b"\1\2", 27000, 61800, 1, False), read(54, 3))
-        self.assertFalse(read(54, 2).playing)
+        self.assertEqual((False, True), (read(54, 2).playing, read(54, 2).challenge))
         self.assertFalse(read(131, 1).playing)
+        kicked_off = match_state(b"\x36\0\0\0", b"\2\0\0\0", bytes(4), b"\1", bytes(2), bytes(4), 40800, bytes(4), bytes(8))
+        self.assertEqual((True, True), (kicked_off.playing, kicked_off.challenge))
 
 
 class TestClientDeathLink(IsolatedAsyncioTestCase):
