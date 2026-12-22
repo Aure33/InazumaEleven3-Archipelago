@@ -6,7 +6,7 @@ A death is a defeat: a match lost, when the game itself writes "not won" as its 
 nothing.
 
 After a defeat the game does one of these, and only the first three are sent:
-- it goes back to the title screen;
+- it goes back to the title screen, straight from the match, without writing a result;
 - it gives control back at the story step of the match, on CONTROL_PASSES passes in a row (between two parts of a
   scene, it gives it back for a moment);
 - it starts the match again at that step (the phase of the new match tells it from the next case);
@@ -46,7 +46,7 @@ class MatchState(NamedTuple):
     playing: bool
     """The game shows a match or a challenge, its line-up and kick-off screens included."""
     result: int
-    """ram.MATCH_RESULT: 0 not known yet, 1 won, 3 not won; it stays until the next match."""
+    """ram.MATCH_RESULT: 0 not known yet, 1 won, 3 not won."""
     phase: int
     """ram.MATCH_PHASE."""
     goals: bytes
@@ -93,6 +93,11 @@ class DeathTracker:
         """Whether a death is to be sent: the match just lost ended the game. Nothing else stays pending: the counters
         of the save loaded next are not new defeats."""
         self.received = False
+        last = self.last
+        if (last is not None and self.lost_at is None and last.playing and last.result == 0
+                and not self.forced and not self.counted and last.phase in (ram.PHASE_BREAK, ram.PHASE_OVER)
+                and last.goals[0] <= last.goals[1]):
+            self.lost_at = last.story_step  # a defeat that ends the game: no result is written (C93)
         if self.lost_at is None:
             self.clear()
             return False
@@ -162,5 +167,7 @@ def lose_writes(state: MatchState) -> list[tuple[int, bytes]]:
 
 
 def title_writes() -> list[tuple[int, bytes]]:
-    """Mode "title screen", then the scene manager's step that reads it."""
-    return [(ram.GAME_MODE, (1).to_bytes(4, "little")), (ram.SCENE_STEP, (5).to_bytes(4, "little"))]
+    """Ask the scene manager for the title screen. The game leaves the map code in memory on that way: it is emptied, as on
+    any other title screen, so that nothing is read or written there until a save is loaded (C93)."""
+    return [(ram.CURRENT_MAP, bytes(8)), (ram.SCREEN_CHANGE, (1).to_bytes(4, "little")),
+            (ram.SCENE_STEP, ram.SCENE_CHANGE_STEP.to_bytes(4, "little"))]

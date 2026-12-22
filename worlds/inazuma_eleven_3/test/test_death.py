@@ -39,6 +39,15 @@ class TestSendDeath(TestCase):
         self.assertEqual([False] * (TITLE_PASSES - 1) + [True, False],
                          [tracker.on_title_screen() for _ in range(TITLE_PASSES + 1)])
 
+    def test_game_over_without_a_result(self) -> None:
+        """Unicorn lost 0-5, seen in the game: no result, the title screen comes straight from the match (C93)."""
+        over = match(phase=5, goals=bytes([0, 5]), scene_running=True)
+        for expected, states in ((1, (match(phase=4), over)), (0, (match(phase=4), match(phase=4, goals=over.goals))),
+                                 (0, (match(goals=LOST_SCORE), over._replace(goals=LOST_SCORE)))):
+            tracker = DeathTracker()
+            self.assertFalse(any(sent(tracker, *states)))
+            self.assertEqual(expected, sum(tracker.on_title_screen() for _ in range(TITLE_PASSES * 3)))
+
     def test_map_code_empty_for_a_moment(self) -> None:
         tracker = DeathTracker()
         sent(tracker, match(), LOST)
@@ -128,7 +137,7 @@ class TestWrites(TestCase):
         self.assertEqual({ram.MATCH_GOALS: b"\0\x28", ram.MATCH_TIME: END_OF_MATCH.to_bytes(4, "little") * 2},
                          dict(lose_writes(match())))
         self.assertNotIn(ram.MATCH_TIME, dict(lose_writes(match(clock=END_OF_MATCH))))
-        self.assertEqual([(0x72DEA00, b"\1\0\0\0"), (0x72DEA30, b"\5\0\0\0")], title_writes())
+        self.assertEqual([(0x72DF008, bytes(8)), (0x72DEA04, b"\1\0\0\0"), (0x72DEA30, b"\5\0\0\0")], title_writes())
 
     def test_match_state(self) -> None:
         def read(mode: int, kind: int) -> MatchState:

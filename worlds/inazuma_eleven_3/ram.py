@@ -23,10 +23,10 @@ TEAM_OGRE_BEATEN = 16
 """Its bit set once Team Ogre is beaten at the end of that quest, and by nothing else."""
 MATCH_RESULT = 0x72D5028
 """u32, script variable 65545: 0 until the match ends, then 1 (won) or 3 (not won), written by the game's own match
-scripts; it stays until the next match (C92)."""
+scripts and kept for a few seconds. Nothing is written when the defeat ends the game (C92, C93)."""
 RESULT_NOT_WON = 3
 MATCH_KIND = 0x72D502C
-"""u32, script variable 65546: 1 on the map, 3 in a match (C92)."""
+"""u32, script variable 65546: 1 on the map, 3 in a match, 4 in a friendly match (C93)."""
 KIND_SCENE = 2
 """Its value in the scenes shown by the match engine, where nothing is played."""
 CURRENT_MAP = 0x72DF008
@@ -39,6 +39,9 @@ RECEIVED_ITEMS_COUNTER = 0x72DEABE
 GAME_MODE = 0x72DEA00
 """u32, what the game shows: 131 the map, 54 a match, 0 on the title screen (C92)."""
 MODE_MATCH = 54
+SCREEN_CHANGE = 0x72DEA04
+"""u32: read by the scene manager at its step 5 (SCENE_CHANGE_STEP); 1 asks for the title screen (C93)."""
+SCENE_CHANGE_STEP = 5
 SCENE_BUSY = 0x72DEA18
 """u32: 1 during a scene or a dialogue, 0 when the player has control (C26)."""
 SCENE_STEP = 0x72DEA30
@@ -57,7 +60,7 @@ MATCH_TIME = 0x72E7A60
 MATCH_PHASE = 0x72E7AE0
 """u8: 0 before the match, 1 first half, 2 its end (or the end of a short match), 3 before the second half, 4 second
 half, 5 its end. It stays after the match (C46)."""
-PHASE_FIRST_HALF, PHASE_BREAK, PHASE_BEFORE_SECOND_HALF, PHASE_SECOND_HALF = 1, 2, 3, 4
+PHASE_FIRST_HALF, PHASE_BREAK, PHASE_BEFORE_SECOND_HALF, PHASE_SECOND_HALF, PHASE_OVER = 1, 2, 3, 4, 5
 MATCH_GOALS = 0x72E7AE8
 """2 bytes: our goals, then theirs (C46, C75)."""
 CHALLENGE_LOSSES = 0x72E7FB4

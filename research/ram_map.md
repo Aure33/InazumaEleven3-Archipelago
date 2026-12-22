@@ -44,9 +44,10 @@ IE1 C81)**, score et chrono, compteurs de Défis, points (motivation / amitié o
 | **Match : notre score** | FCRAM | **0x72E7AE8** | u8 | ✅ | 0 → 1 au but ; écrire 1 avant le coup d'envoi → « You won! » (C46) ; tableau à 1-0 en 2e mi-temps sur 2 matchs complets (C53) | 2026-12-13 |
 | Match : score adverse | FCRAM | 0x72E7AE9 | u8 | ✅ | 0 → 1 au but de The Kingdom, tableau à 8-1 (C75) ; lu à 1 quand le tableau affichait 1 pour l'adversaire (Big Waves), 0 avant ; donc notre score = u8 à 0x72E7AE8 (C53) | 2026-12-13 |
 | Match : phase (0 avant le match, 1 1re mi-temps, 2 mi-temps ou match au but terminé, 3 avant la 2e, 4 2e mi-temps, 5 match complet fini) | FCRAM | 0x72E7AE0 | u8 | 🟡 | photos et lectures du match 36 et de 2 matchs complets ; reste à 0 après « Run away » ; pas vu sur une défaite d'un match complet (C46, C53) | 2026-12-13 |
-| **Mode du jeu** | FCRAM | **0x72DEA00** | u32 | 🟡 | 131 carte, 54 match, 0 écran titre ; 229 états sauvegardés (C92) | 2026-12-22 |
-| **Match : résultat** (variable 65545) | FCRAM | **0x72D5028** | u32 | 🟡 | 0 en match, 1 gagné ; 3 = non gagné lu dans les scripts, pas vu en mémoire (C92) | 2026-12-22 |
-| Match : genre (variable 65546) | FCRAM | 0x72D502C | u32 | 🟡 | 1 carte, 3 match, 2 scène du moteur de match (C92) | 2026-12-22 |
+| **Mode du jeu** | FCRAM | **0x72DEA00** | u32 | ✅ | 131 carte, 54 match, 0 écran titre (reste à 131 après un retour au titre demandé par le client) ; 229 états (C92), plusieurs matchs en jeu (C93) | 2026-12-22 |
+| **Changement d'écran demandé** | FCRAM | **0x72DEA04** | u32 | ✅ | lu à l'étape de scène 5 (0x72DEA30) ; 1 = écran titre (C93) | 2026-12-22 |
+| **Match : résultat** (variable 65545) | FCRAM | **0x72D5028** | u32 | ✅ | 0 en match, 1 gagné, 3 non gagné (vu quelques secondes après deux défaites) ; rien si la défaite finit la partie (C93) | 2026-12-22 |
+| Match : genre (variable 65546) | FCRAM | 0x72D502C | u32 | ✅ | 1 carte, 2 scène du moteur de match, 3 match, 4 amical (C92, C93) | 2026-12-22 |
 | Match : scène à reprendre ensuite (variable 65562) | FCRAM | 0x72D506C | u32 | 🟡 | non nulle pendant un match de l'histoire ou amical (C92) | 2026-12-22 |
 | **Défis** : joués / gagnés / perdus / fuites | FCRAM | 0x72E7FAC / **0x72E7FB0** / 0x72E7FB4 / 0x72E7FB8 | u32 chacun | 🟡 | 235 états : joués = gagnés + perdus, +1 à chaque Défi de l'histoire (C84) ; un Défi au hasard gagné reste à voir | 2026-12-22 |
 | **Joueurs recrutés** | FCRAM | **0x72E81CC** + fiche // 8, bit fiche % 8 | 323 octets | 🟡 | 235 états : exactement les joueurs de l'histoire, Direm à 30750 (C85) ; une recrue facultative reste à voir | 2026-12-22 |

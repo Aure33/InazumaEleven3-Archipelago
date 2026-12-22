@@ -6,8 +6,8 @@ This file lists the notable changes to the world. Versions follow `world_version
 ## Unreleased
 
 - Options **Death Link** and **Death Link Penalty** (off by default): a match or a challenge lost sends a death; a death
-  received makes you lose the match being played, or else costs 20% of your points or a return to the title screen. Not
-  tried in game yet.
+  received makes you lose the match being played, or else costs 20% of your points or a return to the title screen. Tried
+  in game with a second player (not yet with a random challenge).
 - *Bomb Blast* and *Lightning Bolt*: the client now knows their own chests, shops and captains. Before, the wrong item
   could be taken back from 61 chests, and 8 chests and some shop goods could never be checked. Not tried in game yet.
 - Option **Goal**: `team_ogre` asks for the match against Team Ogre after the story, only in *Team Ogre Attacks!*. The
