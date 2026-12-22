@@ -131,6 +131,8 @@ Premier regard sur les ROM : [research/etude_rom.md](research/etude_rom.md). Dé
     d'IE1 / IE2) ; reste à gagner un Défi au hasard en jeu avec le vrai client.
   - **#50 commencé** (C85, D37) : table des joueurs recrutés trouvée dans les états sauvegardés, carte des connexions lue
     (`network.py`), options `recruits` et `special_recruits` codées ; reste à recruter un joueur avec le vrai client.
+  - **#51 commencé** (C86, D38) : le message d'un coffre annonce l'objet Archipelago (`chest_text.py`), les boutiques
+    dans le journal du client ; essayé hors jeu sur la mémoire d'un état, reste à voir en jeu.
   - **À faire ensuite** : reste de #16 (une issue par option, #49 à #51, état dans
     [research/options.md](research/options.md)), fin de #10 (défis), puis M6–M8.
 

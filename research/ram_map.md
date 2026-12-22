@@ -45,6 +45,7 @@ IE1 C81)**, score et chrono, compteurs de Défis, points (motivation / amitié o
 | Match : phase (0 avant le match, 1 1re mi-temps, 2 mi-temps ou match au but terminé, 3 avant la 2e, 4 2e mi-temps, 5 match complet fini) | FCRAM | 0x72E7AE0 | u8 | 🟡 | photos et lectures du match 36 et de 2 matchs complets ; reste à 0 après « Run away » ; pas vu sur une défaite d'un match complet (C46, C53) | 2026-12-13 |
 | **Défis** : joués / gagnés / perdus / fuites | FCRAM | 0x72E7FAC / **0x72E7FB0** / 0x72E7FB4 / 0x72E7FB8 | u32 chacun | 🟡 | 235 états : joués = gagnés + perdus, +1 à chaque Défi de l'histoire (C84) ; un Défi au hasard gagné reste à voir | 2026-12-22 |
 | **Joueurs recrutés** | FCRAM | **0x72E81CC** + fiche // 8, bit fiche % 8 | 323 octets | 🟡 | 235 états : exactement les joueurs de l'histoire, Direm à 30750 (C85) ; une recrue facultative reste à voir | 2026-12-22 |
+| **Messages de récompense** : 6 pointeurs par langue (anglais / français / allemand) | FCRAM | **0x78C4F94** / 0x78C5D18 / 0x78C6A9C | 6 × u32 | 🟡 | mêmes octets dans 238 états, trois versions (C86) ; pas encore changés en jeu | 2026-12-22 |
 | **Parcours de compétition** *k* (0–9) : u16 par case, puis masque des équipes connues à +0x48 | FCRAM | **0x72E8718** + 0x58 × *k* | 0x58 par parcours | ✅ | 10 états, de 20150 à 110200 : conforme aux commandes `0x40BE` (C81) ; victoires << 5 \| note, 7 matchs (C82) | 2026-12-22 |
 
 ## Langues et versions (#11, C27)

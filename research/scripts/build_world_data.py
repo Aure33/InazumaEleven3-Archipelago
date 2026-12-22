@@ -15,10 +15,11 @@ import struct
 import sys
 from collections import Counter
 
-from extract_rom_data import AFTER_ENDING, CATEGORIES, REPO, Rom
+from extract_rom_data import AFTER_ENDING, CATEGORIES, REPO, Rom, read_map_objects
 from level5 import unscramble
 from rom3ds import Game
 from story_steps import STORY_MATCHES, Scene, Story, step_after
+from walk import chest_boxes
 
 OUTPUT = REPO / "worlds" / "inazuma_eleven_3" / "location_data.py"
 KINDS = {0x01: "heal", 0x02: "heal", 0x03: "heal", 0x0E: "formation", 0x0F: "manual", 0x11: "formation",
@@ -120,6 +121,18 @@ def gift_rows(rom: Rom, story: Story) -> list[tuple]:
                          first.category not in KEPT_GIFTS))
             seen[gift[0]] += 1
     return rows
+
+
+def chest_places(rom: Rom, chests: dict[int, str]) -> list[tuple[int, tuple[float, float]]]:
+    """(n° du coffre, (x, z)) des coffres (n° → carte) dont la boîte est lue dans le script de leur carte (C41)."""
+    packs = rom.crc_pack("mrobj", "{}obj.dat")
+    places = {}
+    for code in sorted(set(chests.values())):
+        boxes = chest_boxes(rom.map_scripts[code][0])
+        for local, chest in read_map_objects(packs[code]).items():
+            if chests.get(chest) == code and local in boxes:
+                places[chest] = tuple(round(value, 1) for value in boxes[local])
+    return sorted(places.items())
 
 
 def kind_of(number: int, category: int) -> str:
@@ -290,6 +303,11 @@ def build(rom: Rom, story: Story) -> str:
         *[f"    ChestData({name!r}, {number}, {code!r}, {chapter}, {contents!r}, {keys!r}, {maps!r}),"
           for name, number, code, chapter, contents, keys, maps in chest_rows],
         ")",
+        "",
+        "CHEST_POSITIONS: dict[int, tuple[float, float]] = {",
+        "    # chest number: (x, z) on its map",
+        *[f"    {number}: {position!r}," for number, position in chest_places(rom, {row[1]: row[2] for row in chest_rows})],
+        "}",
         "",
         "STORY_GIFTS: tuple[GiftData, ...] = (",
         *[f"    GiftData({name!r}, {number}, {numbers!r}, {chapter}, {step}, {shuffled}),"

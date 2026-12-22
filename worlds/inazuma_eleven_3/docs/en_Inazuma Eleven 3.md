@@ -13,6 +13,8 @@ The quest items given by the story, and the Inazuma National kit, stay with you.
 Chests that only appear after the end of the story, or in regions whose opening is not understood yet, are not
 locations yet.
 
+While the client is connected, a chest says which item it really holds and for whom.
+
 ## What items are progression?
 
 - The **region maps** (Map of Nara, Map of Osaka, Map of Naniwa Land, Map of Fukuoka, Map of Okinawa): used from the
@@ -29,7 +31,8 @@ locations yet.
 - **Experience Multiplier**: the experience your players gain is multiplied (x1.25 to x5). Connect the client
   before playing: if experience was already gained since the game started, it applies after a restart.
 
-- **Shop Checks**: the first purchase of the cheapest goods of each shop sends a check (the client must be running).
+- **Shop Checks**: the first purchase of the cheapest goods of each shop sends a check (the client must be running). The
+  shop shows the usual names: the client lists what each good sends when you come in.
 
 - **Friendly Matches**: winning against All-Girls, Neo National, Big Waves, Desert Lions or Fire Dragon on the Extra
   Competition Route sends a check. Talk to Mr Firewill, near the entrance of the Raimon dormitory; from chapter 5 on,

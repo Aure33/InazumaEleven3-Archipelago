@@ -3,6 +3,8 @@
 Every address is an offset in the core's "FCRAM" domain (research/ram_map.md, research/decisions.md D15). They are the
 same in English and French and in the three releases, which share one game program (C16, C27).
 """
+from typing import NamedTuple
+
 FCRAM = "FCRAM"
 
 CODE_START = 0x7AA1000
@@ -46,5 +48,29 @@ COMPETITION_ROUTE = 0x72E8718
 """The Extra Competition Route: one u16 per place, wins << 5 | best grade (4 B, 8 A, 12 S). 0x58 bytes per route,
 kept in the save (C81, C82)."""
 COMPETITION_ROUTE_SIZE = 68
+CAMERA_EYE = 0x7B18
+CAMERA_VIEW = 0xE504
+"""3 floats, and a 3 x 4 matrix of floats: the camera follows the player, whose own position has no fixed address (C30)."""
+
+
+class ChestText(NamedTuple):
+    """The reward messages of one language: move manual, formation card, battle card, prestige points, friendship points,
+    any other item (C86)."""
+    pointers: int
+    """Address of the six pointers."""
+    originals: tuple[int, ...]
+    buffer: int
+    """Room for our text: a message about the Nintendo Network service, which no longer exists."""
+    buffer_pointer: int
+    """The same place as the game sees it."""
+    buffer_size: int
+
+
+CHEST_TEXTS = (
+    ChestText(0x78C4F94, (0x295882, 0x29568C, 0x295670, 0x29622C, 0x296248, 0x296036), 0x7A91171, 0x299171, 316),
+    ChestText(0x78C5D18, (0x2A492E, 0x294FA0, 0x294FDB, 0x294DC2, 0x29523E, 0x2A4971), 0x7A92BF6, 0x29ABF6, 179),
+    ChestText(0x78C6A9C, (0x2A4994, 0x2A49AB, 0x2A49D5, 0x295C05, 0x295C1D, 0x295C6F), 0x7A94C94, 0x29CC94, 166),
+)
+"""English, French, German: all three are always in memory."""
 ITEM_CAP = 99
 POINTS_CAP = 999_999
