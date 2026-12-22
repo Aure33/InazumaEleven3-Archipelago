@@ -7,15 +7,27 @@ Les captures arrivent dans REMOTE_DIR/<nom>.png, les photos mémoire dans DUMP_D
 """
 from __future__ import annotations
 
+import fcntl
 import sys
+import tempfile
 import time
+from pathlib import Path
 
 from paths import REMOTE_DIR
 
 TIMEOUT_S = 180
+POLL_S = 0.03
+LOCK = Path(tempfile.gettempdir()) / "ie3_remote.lock"
+"""Un seul ordre à la fois : deux programmes écriraient sinon dans le même cmd.txt, et l'un attendrait sans fin."""
 
 
 def send(orders: list[str]) -> str:
+    with LOCK.open("w") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        return _send(orders)
+
+
+def _send(orders: list[str]) -> str:
     REMOTE_DIR.mkdir(parents=True, exist_ok=True)
     command_id = str(time.time_ns())
     temporary = REMOTE_DIR / "cmd.tmp"
@@ -28,7 +40,7 @@ def send(orders: list[str]) -> str:
             try:
                 text = done.read_text(encoding="utf-8", errors="replace")
             except OSError:  # BizHawk écrit done.txt au même instant (Errno 61 vu le 2026-11-28) : on relit plus tard
-                time.sleep(0.2)
+                time.sleep(POLL_S)
                 continue
             if text.startswith("id " + command_id + "\n"):
                 try:
@@ -36,7 +48,7 @@ def send(orders: list[str]) -> str:
                 except PermissionError:  # BizHawk relit le fichier au même instant : l'ordre suivant l'écrasera
                     pass
                 return text.split("\n", 1)[1]
-        time.sleep(0.2)
+        time.sleep(POLL_S)
     raise TimeoutError("Pas de réponse de BizHawk : le script remote.lua tourne-t-il, émulation non en pause ?")
 
 
