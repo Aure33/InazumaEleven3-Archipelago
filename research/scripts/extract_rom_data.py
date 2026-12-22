@@ -46,7 +46,7 @@ TREASURE_HEADER = 16
 TREASURE_SIZE = 16  # 4 × (u16 objet, u16 quantité) ; le coffre n° n lit la case n − 1 (IE1 C6)
 TREASURE_PAIRS = 4
 IZ_TYPE = 0  # INAZUMA.INI de The Ogre : paire lue à l'ouverture d'un coffre (IE2 C16, à revérifier sur la 3DS)
-SHOP_LIST = 32  # shop.dat : 32 u16 par boutique (n° = ligne de ShopName.dat)
+SHOP_LIST = 35  # shop.dat : 35 u16 par boutique, et non 32 comme IE2 (C98) (n° = ligne de ShopName.dat)
 
 MAP_CODE = re.compile(r"mr\d\d[a-z]\d\d")
 MAP_OBJECT_HEADER = 16
