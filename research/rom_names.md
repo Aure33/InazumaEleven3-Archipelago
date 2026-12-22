@@ -872,225 +872,225 @@ Source : `treasurebox.dat` (contenu), `mrobj` (fiches de type 3) reliées à un 
 
 **Chapitre = hypothèse** (C19, C23) : chapitre où la carte devient accessible. Source : « graphe : région r » (atteinte depuis la carte générale), « cité » (1re scène de l'histoire qui cite la carte, pas avant son groupe mrXX), « région » (chapitre où son groupe est le plus cité), « voisin » (le plus tard des cartes qui y mènent), « après la fin » (`SCRIPTINFOMAP.TXT`), « vu en jeu », « inconnu » (« ? » : aucune source, souvent les anciennes régions d'IE2, #7). À vérifier en jeu.
 
-Par chapitre : 1 : 79, 2 : 6, 5 : 53, 6 : 29, 7 : 19, 8 : 16, 9 : 31, 10 : 5, après la fin : 44, ? : 74.
+Par chapitre : 1 : 46, 2 : 18, 3 : 5, 4 : 12, 5 : 49, 6 : 18, 7 : 23, 8 : 27, 9 : 31, 10 : 5, après la fin : 44, ? : 78.
 
 | Coffre | Carte | Lieu | Chapitre | Source | Exige | Objet | Autres paires |
 |---|---|---|---|---|---|---|---|
-| 1 | mr07b03 | Raimon Gate | 1 | graphe : région 1 |  | Red token |  |
-| 2 | mr07b03 | Raimon Gate | 1 | graphe : région 1 |  | Fake Bomber |  |
-| 3 | mr07b03 | Raimon Gate | 1 | graphe : région 1 |  | Chequered boots |  |
-| 4 | mr07b03 | Raimon Gate | 1 | graphe : région 1 |  | Yellow token |  |
-| 6 | mr19b01 | Raimon Club Room | 1 | graphe : région 1 |  | Practice gloves |  |
-| 7 | mr19b01 | Raimon Club Room | 1 | graphe : région 1 |  | Prestige Points × 90 |  |
-| 8 | mr19b01 | Raimon Club Room | 1 | graphe : région 1 |  | Three-Legged Rush |  |
-| 11 | mr19i01 | Main Building GF | 1 | graphe : région 1 |  | Prestige Points × 2800 |  |
-| 12 | mr19i01 | Main Building GF | 1 | graphe : région 1 |  | Special bar |  |
-| 16 | mr19i02 | Main Building 1F | 1 | graphe : région 1 |  | Inazuma Ticket |  |
-| 17 | mr19i02 | Main Building 1F | 1 | graphe : région 1 |  | Inazuma boots |  |
-| 21 | mr19i04 | Main Building 2F | 1 | graphe : région 1 |  | Ghost Lock |  |
-| 22 | mr19i04 | Main Building 2F | 1 | graphe : région 1 |  | Final Notebook Vol. 9 |  |
-| 36 | mr02b03 | River Bank Pitch | 1 | graphe : région 1 |  | Cookie bar |  |
-| 37 | mr02b03 | River Bank Pitch | 1 | graphe : région 1 |  | Warp Drive |  |
-| 38 | mr02b03 | River Bank Pitch | 1 | graphe : région 1 |  | Sports drink |  |
-| 41 | mr02b04 | River Bank | 1 | graphe : région 1 |  | Youth boots |  |
-| 42 | mr02b04 | River Bank | 1 | graphe : région 1 |  | Mineral water |  |
-| 43 | mr02b04 | River Bank | 1 | graphe : région 1 |  | Blue token |  |
-| 46 | mr02b05 | Mark’s Street | 1 | graphe : région 1 |  | Rice ball |  |
-| 47 | mr02b05 | Mark’s Street | 1 | graphe : région 1 |  | Milk |  |
-| 56 | mr07i02 | Mark’s Room | 1 | graphe : région 1 |  | Prestige Points × 150 |  |
-| 61 | mr02b07 | Inazuma Station | 1 | graphe : région 1 |  | F-Crane Wings |  |
-| 62 | mr02b07 | Inazuma Station | 1 | graphe : région 1 |  | Red token |  |
-| 63 | mr02b07 | Inazuma Station | 1 | graphe : région 1 |  | Security Shot |  |
-| 66 | mr02b08 | Shopping Area | 1 | graphe : région 1 |  | God Hand |  |
-| 67 | mr02b08 | Shopping Area | 1 | graphe : région 1 |  | Prestige Points × 80 |  |
-| 68 | mr02b08 | Shopping Area | 1 | graphe : région 1 |  | Mineral water |  |
-| 76 | mr02b10 | Warehouse Area | 1 | graphe : région 1 |  | Red token × 3 |  |
-| 81 | mr02b11 | Entertainment Alley | 1 | graphe : région 1 |  | Dirty bracelet |  |
-| 82 | mr02b11 | Entertainment Alley | 1 | graphe : région 1 |  | Rice ball |  |
-| 86 | mr02b12 | Shopping Area Pitch | 1 | graphe : région 1 |  | Yellow token × 3 |  |
-| 87 | mr02b12 | Shopping Area Pitch | 1 | graphe : région 1 |  | F-Infinite Wall |  |
-| 88 | mr02b12 | Shopping Area Pitch | 1 | graphe : région 1 |  | Cookie bar |  |
-| 91 | mr02b15 | Hidden Hill | 1 | graphe : région 1 |  | F-Midfield Block |  |
-| 92 | mr02b15 | Hidden Hill | 1 | graphe : région 1 |  | Cookie bar |  |
-| 93 | mr02b15 | Hidden Hill | 1 | graphe : région 1 |  | Noodles |  |
-| 101 | mr02i05 | Rai Rai Noodles | 1 | graphe : région 1 |  | Noodles |  |
-| 111 | mr02i08 | Maid Café | 1 | graphe : région 1 |  | Health bracelet |  |
-| 121 | mr03b01 | Royal Academy | 1 | graphe : région 1 |  | Royal boots |  |
-| 131 | mr08b01 | Umbrella Junior High | 1 | graphe : région 1 |  | Cookie bar |  |
-| 132 | mr08b01 | Umbrella Junior High | 1 | graphe : région 1 |  | Gemini Ticket |  |
-| 133 | mr08b01 | Umbrella Junior High | 1 | graphe : région 1 |  | Shoot Plus |  |
-| 136 | mr20b01 | Tokyo International Airport | 1 | graphe : région 9 |  | Chequered boots |  |
-| 137 | mr20b01 | Tokyo International Airport | 1 | graphe : région 9 |  | Mole Fake |  |
-| 141 | mr20i01 | Tokyo International Airport | 1 | graphe : région 9 |  | Yellow token × 3 |  |
-| 146 | mr20b04 | FF Stadium Entrance | 1 | graphe : région 9 |  | Blue token × 5 |  |
-| 147 | mr20b04 | FF Stadium Entrance | 1 | graphe : région 9 |  | Graft boots |  |
-| 148 | mr20b04 | FF Stadium Entrance | 1 | graphe : région 9 |  | Astro Break |  |
-| 151 | mr20b05 | Football Federation Building | 1 | graphe : région 9 |  | Yellow token × 5 |  |
-| 152 | mr20b05 | Football Federation Building | 1 | graphe : région 9 |  | F-442 Grid |  |
-| 156 | mr20i03 | FF Stadium Hall | 1 | graphe : région 9 |  | Sports drink |  |
-| 157 | mr20i03 | FF Stadium Hall | 1 | graphe : région 9 |  | Keeper Plus |  |
-| 161 | mr20i05 | Football Federation Lobby | 1 | graphe : région 9 |  | Shoot Plus |  |
-| 162 | mr20i05 | Football Federation Lobby | 1 | graphe : région 9 |  | Stamina bar |  |
-| 171 | mr20b03 | Hobbes’s Hut | 1 | graphe : région 9 |  | Box Lock |  |
-| 172 | mr20b03 | Hobbes’s Hut | 1 | graphe : région 9 |  | Friendship Points × 65 |  |
-| 176 | mr20b06 | Near Hobbes’s Hut | 1 | graphe : région 9 |  | Red token × 5 |  |
-| 177 | mr20b06 | Near Hobbes’s Hut | 1 | graphe : région 9 |  | Map of Osaka |  |
-| 178 | mr20b06 | Near Hobbes’s Hut | 1 | graphe : région 9 |  | F-Phalanx |  |
-| 181 | mr02b02 | Tower | 1 | graphe : région 1 |  | Map of Nara |  |
-| 182 | mr02b02 | Tower | 1 | graphe : région 1 |  | Martial boots |  |
-| 183 | mr02b02 | Tower | 1 | graphe : région 1 |  | Trickery! |  |
-| 186 | mr02i11 | Tower Hut | 1 | graphe : région 1 |  | F-Bow & Arrow |  |
-| 187 | mr02i11 | Tower Hut | 1 | graphe : région 1 |  | Memento gloves |  |
-| 191 | mr01b07 | Inazuma Hospital | 1 | graphe : région 1 |  | Offence Plus |  |
-| 192 | mr01b07 | Inazuma Hospital | 1 | graphe : région 1 |  | Yellow token × 5 |  |
-| 193 | mr01b07 | Inazuma Hospital | 1 | graphe : région 1 |  | Flame bracelet |  |
-| 196 | mr07i03 | Hospital 1F | 1 | graphe : région 1 |  | Friendship Points × 100 |  |
-| 197 | mr07i03 | Hospital 1F | 1 | graphe : région 1 |  | Super water |  |
-| 201 | mr01i27 | Hospital 2F | 1 | graphe : région 1 |  | Stylish bracelet |  |
-| 206 | mr01i29 | Hospital Reception | 1 | graphe : région 1 |  | Blue token × 5 |  |
-| 211 | mr19b02 | Raimon Gym | 1 | graphe : région 1 |  | Yellow token × 5 |  |
-| 212 | mr19b02 | Raimon Gym | 1 | graphe : région 1 |  | Dragon Cannon |  |
-| 216 | mr19i03 | Dormitory GF | 1 | graphe : région 1 |  | Prestige Points × 150 |  |
-| 217 | mr19i03 | Dormitory GF | 1 | graphe : région 1 |  | Mineral water |  |
-| 218 | mr19i03 | Dormitory GF | 1 | graphe : région 1 |  | Fresh boots |  |
-| 221 | mr19i05 | Dormitory 1F | 1 | graphe : région 1 |  | Youth boots |  |
-| 222 | mr19i05 | Dormitory 1F | 1 | graphe : région 1 |  | Blue token × 3 |  |
-| 231 | mr21b01 | Liocott Airport | 5 | graphe : région 23 |  | Arrow boots |  |
-| 232 | mr21b01 | Liocott Airport | 5 | graphe : région 23 |  | F-Butterfly |  |
-| 236 | mr21b03 | Port Liocott | 5 | graphe : région 23 |  | Red token × 10 |  |
-| 237 | mr21b03 | Port Liocott | 5 | graphe : région 23 |  | Super water |  |
-| 241 | mr21b04 | Central Park | 5 | graphe : région 23 |  | Bullet boots |  |
-| 242 | mr21b04 | Central Park | 5 | graphe : région 23 |  | Volcano Cut |  |
-| 243 | mr21b04 | Central Park | 5 | graphe : région 23 |  | Hyper bar |  |
-| 246 | mr22b01 | Shopping Area | 5 | graphe : région 11 |  | Muscle bracelet |  |
-| 247 | mr22b01 | Shopping Area | 5 | graphe : région 11 |  | Friendship Points × 65 |  |
-| 248 | mr22b01 | Shopping Area | 5 | graphe : région 11 |  | Dual Storm |  |
-| 251 | mr22b02 | Dormitory | 5 | graphe : région 11 |  | Southern Cross |  |
-| 252 | mr22b02 | Dormitory | 5 | graphe : région 11 |  | Divine Stamp |  |
-| 253 | mr22b02 | Dormitory | 5 | graphe : région 11 |  | Bronze power pendant |  |
+| 1 | mr07b03 | Raimon Gate | 1 | graphe : point 22 |  | Red token |  |
+| 2 | mr07b03 | Raimon Gate | 1 | graphe : point 22 |  | Fake Bomber |  |
+| 3 | mr07b03 | Raimon Gate | 1 | graphe : point 22 |  | Chequered boots |  |
+| 4 | mr07b03 | Raimon Gate | 1 | graphe : point 22 |  | Yellow token |  |
+| 6 | mr19b01 | Raimon Club Room | 1 | graphe : point 22 |  | Practice gloves |  |
+| 7 | mr19b01 | Raimon Club Room | 1 | graphe : point 22 |  | Prestige Points × 90 |  |
+| 8 | mr19b01 | Raimon Club Room | 1 | graphe : point 22 |  | Three-Legged Rush |  |
+| 11 | mr19i01 | Main Building GF | 1 | graphe : point 22 |  | Prestige Points × 2800 |  |
+| 12 | mr19i01 | Main Building GF | 1 | graphe : point 22 |  | Special bar |  |
+| 16 | mr19i02 | Main Building 1F | 1 | graphe : point 22 |  | Inazuma Ticket |  |
+| 17 | mr19i02 | Main Building 1F | 1 | graphe : point 22 |  | Inazuma boots |  |
+| 21 | mr19i04 | Main Building 2F | 1 | graphe : point 22 |  | Ghost Lock |  |
+| 22 | mr19i04 | Main Building 2F | 1 | graphe : point 22 |  | Final Notebook Vol. 9 |  |
+| 36 | mr02b03 | River Bank Pitch | 1 | graphe : point 24 |  | Cookie bar |  |
+| 37 | mr02b03 | River Bank Pitch | 1 | graphe : point 24 |  | Warp Drive |  |
+| 38 | mr02b03 | River Bank Pitch | 1 | graphe : point 24 |  | Sports drink |  |
+| 41 | mr02b04 | River Bank | 1 | graphe : point 24 |  | Youth boots |  |
+| 42 | mr02b04 | River Bank | 1 | graphe : point 24 |  | Mineral water |  |
+| 43 | mr02b04 | River Bank | 1 | graphe : point 24 |  | Blue token |  |
+| 46 | mr02b05 | Mark’s Street | 1 | graphe : point 26 |  | Rice ball |  |
+| 47 | mr02b05 | Mark’s Street | 1 | graphe : point 26 |  | Milk |  |
+| 56 | mr07i02 | Mark’s Room | 1 | graphe : point 26 |  | Prestige Points × 150 |  |
+| 61 | mr02b07 | Inazuma Station | 1 | graphe : point 25 |  | F-Crane Wings |  |
+| 62 | mr02b07 | Inazuma Station | 1 | graphe : point 25 |  | Red token |  |
+| 63 | mr02b07 | Inazuma Station | 1 | graphe : point 25 |  | Security Shot |  |
+| 66 | mr02b08 | Shopping Area | 1 | graphe : point 25 |  | God Hand |  |
+| 67 | mr02b08 | Shopping Area | 1 | graphe : point 25 |  | Prestige Points × 80 |  |
+| 68 | mr02b08 | Shopping Area | 1 | graphe : point 25 |  | Mineral water |  |
+| 76 | mr02b10 | Warehouse Area | 1 | graphe : point 25 |  | Red token × 3 |  |
+| 81 | mr02b11 | Entertainment Alley | 1 | graphe : point 25 |  | Dirty bracelet |  |
+| 82 | mr02b11 | Entertainment Alley | 1 | graphe : point 25 |  | Rice ball |  |
+| 86 | mr02b12 | Shopping Area Pitch | 1 | graphe : point 25 |  | Yellow token × 3 |  |
+| 87 | mr02b12 | Shopping Area Pitch | 1 | graphe : point 25 |  | F-Infinite Wall |  |
+| 88 | mr02b12 | Shopping Area Pitch | 1 | graphe : point 25 |  | Cookie bar |  |
+| 91 | mr02b15 | Hidden Hill | 2 | graphe : point 31 |  | F-Midfield Block |  |
+| 92 | mr02b15 | Hidden Hill | 2 | graphe : point 31 |  | Cookie bar |  |
+| 93 | mr02b15 | Hidden Hill | 2 | graphe : point 31 |  | Noodles |  |
+| 101 | mr02i05 | Rai Rai Noodles | 1 | graphe : point 25 |  | Noodles |  |
+| 111 | mr02i08 | Maid Café | 1 | graphe : point 25 |  | Health bracelet |  |
+| 121 | mr03b01 | Royal Academy | ? | inconnu | eve36135626 | Royal boots |  |
+| 131 | mr08b01 | Umbrella Junior High | ? | inconnu | eve36112626 | Cookie bar |  |
+| 132 | mr08b01 | Umbrella Junior High | ? | inconnu | eve36112626 | Gemini Ticket |  |
+| 133 | mr08b01 | Umbrella Junior High | ? | inconnu | eve36112626 | Shoot Plus |  |
+| 136 | mr20b01 | Tokyo International Airport | 1 | graphe : point 192 |  | Chequered boots |  |
+| 137 | mr20b01 | Tokyo International Airport | 1 | graphe : point 192 |  | Mole Fake |  |
+| 141 | mr20i01 | Tokyo International Airport | 1 | graphe : point 192 |  | Yellow token × 3 |  |
+| 146 | mr20b04 | FF Stadium Entrance | 2 | graphe : point 191 |  | Blue token × 5 |  |
+| 147 | mr20b04 | FF Stadium Entrance | 2 | graphe : point 191 |  | Graft boots |  |
+| 148 | mr20b04 | FF Stadium Entrance | 2 | graphe : point 191 |  | Astro Break |  |
+| 151 | mr20b05 | Football Federation Building | 2 | graphe : point 193 |  | Yellow token × 5 |  |
+| 152 | mr20b05 | Football Federation Building | 2 | graphe : point 193 |  | F-442 Grid |  |
+| 156 | mr20i03 | FF Stadium Hall | 2 | graphe : point 191 |  | Sports drink |  |
+| 157 | mr20i03 | FF Stadium Hall | 2 | graphe : point 191 |  | Keeper Plus |  |
+| 161 | mr20i05 | Football Federation Lobby | 2 | graphe : point 193 |  | Shoot Plus |  |
+| 162 | mr20i05 | Football Federation Lobby | 2 | graphe : point 193 |  | Stamina bar |  |
+| 171 | mr20b03 | Hobbes’s Hut | 3 | graphe : point 190 |  | Box Lock |  |
+| 172 | mr20b03 | Hobbes’s Hut | 3 | graphe : point 190 |  | Friendship Points × 65 |  |
+| 176 | mr20b06 | Near Hobbes’s Hut | 3 | graphe : point 190 |  | Red token × 5 |  |
+| 177 | mr20b06 | Near Hobbes’s Hut | 3 | graphe : point 190 |  | Map of Osaka |  |
+| 178 | mr20b06 | Near Hobbes’s Hut | 3 | graphe : point 190 |  | F-Phalanx |  |
+| 181 | mr02b02 | Tower | 4 | graphe : point 23 |  | Map of Nara |  |
+| 182 | mr02b02 | Tower | 4 | graphe : point 23 |  | Martial boots |  |
+| 183 | mr02b02 | Tower | 4 | graphe : point 23 |  | Trickery! |  |
+| 186 | mr02i11 | Tower Hut | 4 | graphe : point 23 |  | F-Bow & Arrow |  |
+| 187 | mr02i11 | Tower Hut | 4 | graphe : point 23 |  | Memento gloves |  |
+| 191 | mr01b07 | Inazuma Hospital | 4 | graphe : point 30 |  | Offence Plus |  |
+| 192 | mr01b07 | Inazuma Hospital | 4 | graphe : point 30 |  | Yellow token × 5 |  |
+| 193 | mr01b07 | Inazuma Hospital | 4 | graphe : point 30 |  | Flame bracelet |  |
+| 196 | mr07i03 | Hospital 1F | 4 | graphe : point 30 |  | Friendship Points × 100 |  |
+| 197 | mr07i03 | Hospital 1F | 4 | graphe : point 30 |  | Super water |  |
+| 201 | mr01i27 | Hospital 2F | 4 | graphe : point 30 |  | Stylish bracelet |  |
+| 206 | mr01i29 | Hospital Reception | 4 | graphe : point 30 |  | Blue token × 5 |  |
+| 211 | mr19b02 | Raimon Gym | 1 | graphe : point 22 |  | Yellow token × 5 |  |
+| 212 | mr19b02 | Raimon Gym | 1 | graphe : point 22 |  | Dragon Cannon |  |
+| 216 | mr19i03 | Dormitory GF | 1 | graphe : point 22 |  | Prestige Points × 150 |  |
+| 217 | mr19i03 | Dormitory GF | 1 | graphe : point 22 |  | Mineral water |  |
+| 218 | mr19i03 | Dormitory GF | 1 | graphe : point 22 |  | Fresh boots |  |
+| 221 | mr19i05 | Dormitory 1F | 1 | graphe : point 22 |  | Youth boots |  |
+| 222 | mr19i05 | Dormitory 1F | 1 | graphe : point 22 |  | Blue token × 3 |  |
+| 231 | mr21b01 | Liocott Airport | 5 | graphe : point 484 |  | Arrow boots |  |
+| 232 | mr21b01 | Liocott Airport | 5 | graphe : point 484 |  | F-Butterfly |  |
+| 236 | mr21b03 | Port Liocott | 5 | graphe : point 485 |  | Red token × 10 |  |
+| 237 | mr21b03 | Port Liocott | 5 | graphe : point 485 |  | Super water |  |
+| 241 | mr21b04 | Central Park | 5 | graphe : point 486 |  | Bullet boots |  |
+| 242 | mr21b04 | Central Park | 5 | graphe : point 486 |  | Volcano Cut |  |
+| 243 | mr21b04 | Central Park | 5 | graphe : point 486 |  | Hyper bar |  |
+| 246 | mr22b01 | Shopping Area | 5 | graphe : point 233 |  | Muscle bracelet |  |
+| 247 | mr22b01 | Shopping Area | 5 | graphe : point 233 |  | Friendship Points × 65 |  |
+| 248 | mr22b01 | Shopping Area | 5 | graphe : point 233 |  | Dual Storm |  |
+| 251 | mr22b02 | Dormitory | 5 | graphe : point 233 |  | Southern Cross |  |
+| 252 | mr22b02 | Dormitory | 5 | graphe : point 233 |  | Divine Stamp |  |
+| 253 | mr22b02 | Dormitory | 5 | graphe : point 233 |  | Bronze power pendant |  |
 | 256 | mr22i03 | Dormitory GF | 5 | cité |  | Bronze shield pendant |  |
 | 261 | mr22i04 | Dormitory 1F | 6 | cité |  | Circus Block |  |
 | 262 | mr22i04 | Dormitory 1F | 6 | cité |  | Noodles |  |
-| 266 | mr23b01 | Fountain Street | 5 | graphe : région 12 |  | Old pin badge |  |
-| 267 | mr23b01 | Fountain Street | 5 | graphe : région 12 |  | Pretty gloves 2 |  |
-| 268 | mr23b01 | Fountain Street | 5 | graphe : région 12 |  | Stylish bracelet |  |
-| 271 | mr23b02 | Empty Plot | 5 | graphe : région 12 |  | Arrow boots |  |
-| 272 | mr23b02 | Empty Plot | 5 | graphe : région 12 |  | Stamina bar |  |
-| 273 | mr23b02 | Empty Plot | 5 | graphe : région 12 |  | Safety First |  |
-| 274 | mr23b02 | Empty Plot | 5 | graphe : région 12 |  | Prestige Points × 770 |  |
-| 276 | mr29b05 | Port Hydra | 5 | graphe : région 18 |  | Flame bracelet |  |
-| 277 | mr29b05 | Port Hydra | 5 | graphe : région 18 |  | Friendship Points × 80 |  |
-| 281 | mr29b11 | Route to Stadium | 5 | graphe : région 18 |  | Red token × 10 |  |
-| 286 | mr29b12 | Route to Stadium | 5 | graphe : région 18 |  | Friendship bracelet |  |
-| 287 | mr29b12 | Route to Stadium | 5 | graphe : région 18 |  | Smart boots |  |
-| 291 | mr29b13 | Route to Stadium | 5 | graphe : région 18 |  | Jet black boots |  |
-| 292 | mr29b13 | Route to Stadium | 5 | graphe : région 18 |  | Hyper bar |  |
-| 296 | mr29b14 | Route to Stadium | 5 | graphe : région 18 |  | Bullet boots |  |
-| 301 | mr29b15 | Route to Stadium | 5 | graphe : région 18 |  | Blue token × 10 |  |
-| 302 | mr29b15 | Route to Stadium | 5 | graphe : région 18 |  | Super water |  |
-| 306 | mr29b04 | Hydra Stadium Entrance | 5 | graphe : région 18 |  | Yellow token × 10 |  |
-| 307 | mr29b04 | Hydra Stadium Entrance | 5 | graphe : région 18 |  | Bronze shield pendant |  |
-| 311 | mr24b01 | Main Street | 6 | graphe : région 13 |  | Friendship Points × 100 |  |
-| 312 | mr24b01 | Main Street | 6 | graphe : région 13 |  | Yellow token × 15 |  |
-| 316 | mr24b02 | Park | 6 | graphe : région 13 |  | Blue token × 15 |  |
-| 317 | mr24b02 | Park | 6 | graphe : région 13 |  | Lucky bracelet |  |
-| 318 | mr24b02 | Park | 6 | graphe : région 13 |  | Critical! |  |
-| 319 | mr24b02 | Park | 6 | graphe : région 13 |  | Twin Boost F |  |
-| 321 | mr24b04 | Football Pitch | 6 | graphe : région 13 |  | Peach bracelet |  |
-| 322 | mr24b04 | Football Pitch | 6 | graphe : région 13 |  | Lucky! |  |
-| 323 | mr24b04 | Football Pitch | 6 | graphe : région 13 |  | Noodles |  |
-| 324 | mr24b04 | Football Pitch | 6 | graphe : région 13 |  | No Escape |  |
-| 325 | mr24b04 | Football Pitch | 6 | graphe : région 13 |  | Blue token × 10 |  |
-| 331 | mr25b01 | Main Street | 6 | graphe : région 14 |  | Smart boots |  |
-| 332 | mr25b01 | Main Street | 6 | graphe : région 14 |  | Armadillo Circus |  |
-| 336 | mr25b02 | Statue Square | 6 | graphe : région 14 |  | Super water |  |
-| 337 | mr25b02 | Statue Square | 6 | graphe : région 14 |  | Friendship Points × 110 |  |
-| 341 | mr25b03 | Y-Junction | 6 | graphe : région 14 |  | Hyper bar |  |
-| 346 | mr30b06 | Port Wildcat | 6 | graphe : région 19 |  | Yellow token × 10 |  |
-| 351 | mr30b11 | Route to Stadium | 6 | graphe : région 19 |  | Falcon shoes |  |
-| 356 | mr30b12 | Route to Stadium | 6 | graphe : région 19 |  | Cosmic Blast |  |
-| 361 | mr30b13 | Route to Stadium | 6 | graphe : région 19 |  | F-Dot Prison |  |
-| 362 | mr30b13 | Route to Stadium | 6 | graphe : région 19 |  | Prestige gloves |  |
-| 363 | mr30b13 | Route to Stadium | 6 | graphe : région 19 |  | Prestige boots |  |
-| 366 | mr30b15 | Route to Stadium | 6 | graphe : région 19 |  | Asteroid Belt |  |
-| 371 | mr30b16 | Route to Stadium | 6 | graphe : région 19 |  | Prestige Points × 1120 |  |
-| 372 | mr30b16 | Route to Stadium | 6 | graphe : région 19 |  | Absolute Knights |  |
-| 376 | mr30b05 | Wildcat Stadium Entrance | 6 | graphe : région 19 |  | Friendship Points × 90 |  |
-| 377 | mr30b05 | Wildcat Stadium Entrance | 6 | graphe : région 19 |  | Bronze power pendant |  |
-| 386 | mr26b01 | Entrance | 7 | graphe : région 15 |  | Winged boots |  |
-| 387 | mr26b01 | Entrance | 7 | graphe : région 15 |  | Breakthrough 2 |  |
-| 391 | mr26b02 | Station | 7 | graphe : région 15 |  | Red token × 15 |  |
-| 392 | mr26b02 | Station | 7 | graphe : région 15 |  | F-Phoenix |  |
-| 396 | mr26b03 | Scrapyard | 7 | graphe : région 15 |  | Blue token × 15 |  |
-| 401 | mr31b06 | Port Peacock | 7 | graphe : région 20 |  | Whale Guard |  |
-| 402 | mr31b06 | Port Peacock | 7 | graphe : région 20 |  | Friendship Points × 120 |  |
-| 406 | mr31b11 | Route to Stadium | 7 | graphe : région 20 |  | Red token × 15 |  |
-| 411 | mr31b12 | Route to Stadium | 7 | graphe : région 20 |  | Double Tornado |  |
-| 412 | mr31b12 | Route to Stadium | 7 | graphe : région 20 |  | Bikers boots |  |
-| 413 | mr31b12 | Route to Stadium | 7 | graphe : région 20 |  | Old pin badge |  |
-| 416 | mr31b13 | Route to Stadium | 7 | graphe : région 20 |  | No Element |  |
-| 417 | mr31b13 | Route to Stadium | 7 | graphe : région 20 |  | Prestige Points × 777 |  |
-| 421 | mr31b14 | Route to Stadium | 7 | graphe : région 20 |  | Victory boots |  |
-| 422 | mr31b14 | Route to Stadium | 7 | graphe : région 20 |  | Jinx |  |
-| 423 | mr31b14 | Route to Stadium | 7 | graphe : région 20 |  | The Tube |  |
-| 426 | mr31b15 | Route to Stadium | 7 | graphe : région 20 |  | Land bracelet |  |
-| 431 | mr31b16 | Route to Stadium | 7 | graphe : région 20 |  | Andes Antlion |  |
-| 436 | mr31b05 | Peacock Stadium Entrance | 7 | graphe : région 20 |  | Bronze shield pendant |  |
-| 441 | mr32b07 | Port Condor | 8 | graphe : région 21 |  | Yellow token × 15 |  |
-| 442 | mr32b07 | Port Condor | 8 | graphe : région 21 |  | Special bar |  |
-| 446 | mr32b06 | Condor Stadium Entrance | 8 | graphe : région 21 |  | Blue token × 15 |  |
-| 451 | mr32b12 | Condor Tower 1F | 8 | graphe : région 21 |  | Red token × 15 |  |
-| 452 | mr32b12 | Condor Tower 1F | 8 | graphe : région 21 |  | Special drink |  |
-| 456 | mr32b13 | Condor Tower 2F | 8 | graphe : région 21 |  | Special bar |  |
-| 457 | mr32b13 | Condor Tower 2F | 8 | graphe : région 21 |  | Yellow token × 15 |  |
-| 461 | mr32b14 | Condor Tower 3F | 8 | graphe : région 21 |  | Growth boots |  |
-| 462 | mr32b14 | Condor Tower 3F | 8 | graphe : région 21 |  | Motivator boots |  |
-| 463 | mr32b14 | Condor Tower 3F | 8 | graphe : région 21 |  | Wrath boots |  |
-| 466 | mr32b15 | Condor Tower 4F | 8 | graphe : région 21 |  | Old pin badge |  |
-| 467 | mr32b15 | Condor Tower 4F | 8 | graphe : région 21 |  | Friendship Points × 150 |  |
-| 471 | mr32b16 | Condor Tower 5F | 8 | graphe : région 21 |  | Rolling Thunder |  |
-| 472 | mr32b16 | Condor Tower 5F | 8 | graphe : région 21 |  | Prestige Points × 975 |  |
-| 476 | mr32b17 | Condor Tower 6F | 8 | graphe : région 21 |  | Pegasus Shot |  |
-| 477 | mr32b17 | Condor Tower 6F | 8 | graphe : région 21 |  | Concert Ticket |  |
-| 481 | mr27b01 | Main Street | 9 | graphe : région 16 |  | Yellow token × 15 |  |
-| 482 | mr27b01 | Main Street | 9 | graphe : région 16 |  | Prestige Points × 1020 |  |
-| 483 | mr27b01 | Main Street | 9 | graphe : région 16 |  | Stamina bar |  |
-| 484 | mr27b01 | Main Street | 9 | graphe : région 16 |  | Bronze power pendant |  |
-| 486 | mr27b02 | Back Alley | 9 | graphe : région 16 |  | Fine veggies |  |
-| 487 | mr27b02 | Back Alley | 9 | graphe : région 16 |  | Fervour bracelet |  |
-| 491 | mr27b03 | Side Street | 9 | graphe : région 16 |  | Exotic bracelet |  |
-| 496 | mr33b08 | Port Turtle | 9 | graphe : région 22 |  | Fine veggies |  |
-| 497 | mr33b08 | Port Turtle | 9 | graphe : région 22 |  | Silver shield pendant |  |
-| 501 | mr33b11 | Route to Stadium | 9 | graphe : région 22 |  | Special bar |  |
-| 506 | mr33b12 | Route to Stadium | 9 | graphe : région 22 |  | Fervour bracelet |  |
-| 507 | mr33b12 | Route to Stadium | 9 | graphe : région 22 |  | Soul boots |  |
-| 511 | mr33b14 | Route to Stadium | 9 | graphe : région 22 |  | Fine veggies |  |
-| 512 | mr33b14 | Route to Stadium | 9 | graphe : région 22 |  | Brainy boots |  |
-| 513 | mr33b14 | Route to Stadium | 9 | graphe : région 22 |  | Silver power pendant |  |
-| 516 | mr33b15 | Route to Stadium | 9 | graphe : région 22 |  | Catenaccio Counter |  |
-| 517 | mr33b15 | Route to Stadium | 9 | graphe : région 22 |  | Special drink |  |
-| 518 | mr33b15 | Route to Stadium | 9 | graphe : région 22 |  | Fine veggies |  |
-| 521 | mr33b16 | Route to Stadium | 9 | graphe : région 22 |  | Friendship Points × 200 |  |
-| 522 | mr33b16 | Route to Stadium | 9 | graphe : région 22 |  | Hyper bar |  |
-| 523 | mr33b16 | Route to Stadium | 9 | graphe : région 22 |  | Super water |  |
-| 526 | mr33b17 | Route to Stadium | 9 | graphe : région 22 |  | Blue token × 15 |  |
-| 527 | mr33b17 | Route to Stadium | 9 | graphe : région 22 |  | Pep boots |  |
-| 528 | mr33b17 | Route to Stadium | 9 | graphe : région 22 |  | Prestige Points × 1470 |  |
-| 531 | mr33b18 | Route to Stadium | 9 | graphe : région 22 |  | Red token × 20 |  |
-| 536 | mr33b19 | Route to Stadium | 9 | graphe : région 22 |  | Final Notebook Vol. 1 |  |
-| 537 | mr33b19 | Route to Stadium | 9 | graphe : région 22 |  | Yellow token × 20 |  |
-| 541 | mr33b07 | Turtle Stadium Entrance | 9 | graphe : région 22 |  | Exotic bracelet |  |
-| 546 | mr28b01 | Entrance | 10 | graphe : région 17 |  | Fast Forward |  |
-| 547 | mr28b01 | Entrance | 10 | graphe : région 17 |  | Body Shield |  |
-| 551 | mr28b02 | Gathering Place | 10 | graphe : région 17 |  | Blue token × 20 |  |
-| 552 | mr28b02 | Gathering Place | 10 | graphe : région 17 |  | Lightning boots |  |
-| 553 | mr28b02 | Gathering Place | 10 | graphe : région 17 |  | Final Notebook Vol. 8 |  |
-| 561 | mr21b02 | Titanic Stadium | 5 | graphe : région 23 |  | Victory boots |  |
-| 562 | mr21b02 | Titanic Stadium | 5 | graphe : région 23 |  | Special bar |  |
-| 566 | mr21i01 | Titanic Stadium Hall | 5 | graphe : région 23 |  | Gaudy bracelet |  |
-| 567 | mr21i01 | Titanic Stadium Hall | 5 | graphe : région 23 |  | Super water |  |
-| 568 | mr21i01 | Titanic Stadium Hall | 5 | graphe : région 23 |  | Bronze power pendant |  |
-| 571 | mr21i02 | T Stadium Locker Room | 5 | graphe : région 23 |  | Bronze shield pendant |  |
+| 266 | mr23b01 | Fountain Street | 5 | graphe : point 253 |  | Old pin badge |  |
+| 267 | mr23b01 | Fountain Street | 5 | graphe : point 253 |  | Pretty gloves 2 |  |
+| 268 | mr23b01 | Fountain Street | 5 | graphe : point 253 |  | Stylish bracelet |  |
+| 271 | mr23b02 | Empty Plot | 5 | graphe : point 253 |  | Arrow boots |  |
+| 272 | mr23b02 | Empty Plot | 5 | graphe : point 253 |  | Stamina bar |  |
+| 273 | mr23b02 | Empty Plot | 5 | graphe : point 253 |  | Safety First |  |
+| 274 | mr23b02 | Empty Plot | 5 | graphe : point 253 |  | Prestige Points × 770 |  |
+| 276 | mr29b05 | Port Hydra | 5 | graphe : point 379 |  | Flame bracelet |  |
+| 277 | mr29b05 | Port Hydra | 5 | graphe : point 379 |  | Friendship Points × 80 |  |
+| 281 | mr29b11 | Route to Stadium | 5 | graphe : point 379 |  | Red token × 10 |  |
+| 286 | mr29b12 | Route to Stadium | 5 | graphe : point 379 |  | Friendship bracelet |  |
+| 287 | mr29b12 | Route to Stadium | 5 | graphe : point 379 |  | Smart boots |  |
+| 291 | mr29b13 | Route to Stadium | 5 | graphe : point 379 |  | Jet black boots |  |
+| 292 | mr29b13 | Route to Stadium | 5 | graphe : point 379 |  | Hyper bar |  |
+| 296 | mr29b14 | Route to Stadium | 5 | graphe : point 379 |  | Bullet boots |  |
+| 301 | mr29b15 | Route to Stadium | 5 | graphe : point 379 |  | Blue token × 10 |  |
+| 302 | mr29b15 | Route to Stadium | 5 | graphe : point 379 |  | Super water |  |
+| 306 | mr29b04 | Hydra Stadium Entrance | 5 | graphe : point 379 |  | Yellow token × 10 |  |
+| 307 | mr29b04 | Hydra Stadium Entrance | 5 | graphe : point 379 |  | Bronze shield pendant |  |
+| 311 | mr24b01 | Main Street | 8 | graphe : point 274 |  | Friendship Points × 100 |  |
+| 312 | mr24b01 | Main Street | 8 | graphe : point 274 |  | Yellow token × 15 |  |
+| 316 | mr24b02 | Park | 8 | graphe : point 274 |  | Blue token × 15 |  |
+| 317 | mr24b02 | Park | 8 | graphe : point 274 |  | Lucky bracelet |  |
+| 318 | mr24b02 | Park | 8 | graphe : point 274 |  | Critical! |  |
+| 319 | mr24b02 | Park | 8 | graphe : point 274 |  | Twin Boost F |  |
+| 321 | mr24b04 | Football Pitch | 8 | graphe : point 276 |  | Peach bracelet |  |
+| 322 | mr24b04 | Football Pitch | 8 | graphe : point 276 |  | Lucky! |  |
+| 323 | mr24b04 | Football Pitch | 8 | graphe : point 276 |  | Noodles |  |
+| 324 | mr24b04 | Football Pitch | 8 | graphe : point 276 |  | No Escape |  |
+| 325 | mr24b04 | Football Pitch | 8 | graphe : point 276 |  | Blue token × 10 |  |
+| 331 | mr25b01 | Main Street | 6 | graphe : point 295 |  | Smart boots |  |
+| 332 | mr25b01 | Main Street | 6 | graphe : point 295 |  | Armadillo Circus |  |
+| 336 | mr25b02 | Statue Square | 6 | graphe : point 295 |  | Super water |  |
+| 337 | mr25b02 | Statue Square | 6 | graphe : point 295 |  | Friendship Points × 110 |  |
+| 341 | mr25b03 | Y-Junction | 6 | graphe : point 295 |  | Hyper bar |  |
+| 346 | mr30b06 | Port Wildcat | 6 | graphe : point 400 |  | Yellow token × 10 |  |
+| 351 | mr30b11 | Route to Stadium | 6 | graphe : point 400 |  | Falcon shoes |  |
+| 356 | mr30b12 | Route to Stadium | 6 | graphe : point 400 |  | Cosmic Blast |  |
+| 361 | mr30b13 | Route to Stadium | 6 | graphe : point 400 |  | F-Dot Prison |  |
+| 362 | mr30b13 | Route to Stadium | 6 | graphe : point 400 |  | Prestige gloves |  |
+| 363 | mr30b13 | Route to Stadium | 6 | graphe : point 400 |  | Prestige boots |  |
+| 366 | mr30b15 | Route to Stadium | 6 | graphe : point 400 |  | Asteroid Belt |  |
+| 371 | mr30b16 | Route to Stadium | 6 | graphe : point 400 |  | Prestige Points × 1120 |  |
+| 372 | mr30b16 | Route to Stadium | 6 | graphe : point 400 |  | Absolute Knights |  |
+| 376 | mr30b05 | Wildcat Stadium Entrance | 6 | graphe : point 400 |  | Friendship Points × 90 |  |
+| 377 | mr30b05 | Wildcat Stadium Entrance | 6 | graphe : point 400 |  | Bronze power pendant |  |
+| 386 | mr26b01 | Entrance | 7 | graphe : point 316 |  | Winged boots |  |
+| 387 | mr26b01 | Entrance | 7 | graphe : point 316 |  | Breakthrough 2 |  |
+| 391 | mr26b02 | Station | 7 | graphe : point 316 |  | Red token × 15 |  |
+| 392 | mr26b02 | Station | 7 | graphe : point 316 |  | F-Phoenix |  |
+| 396 | mr26b03 | Scrapyard | 7 | graphe : point 316 |  | Blue token × 15 |  |
+| 401 | mr31b06 | Port Peacock | 7 | graphe : point 421 |  | Whale Guard |  |
+| 402 | mr31b06 | Port Peacock | 7 | graphe : point 421 |  | Friendship Points × 120 |  |
+| 406 | mr31b11 | Route to Stadium | 7 | graphe : point 421 |  | Red token × 15 |  |
+| 411 | mr31b12 | Route to Stadium | 7 | graphe : point 421 |  | Double Tornado |  |
+| 412 | mr31b12 | Route to Stadium | 7 | graphe : point 421 |  | Bikers boots |  |
+| 413 | mr31b12 | Route to Stadium | 7 | graphe : point 421 |  | Old pin badge |  |
+| 416 | mr31b13 | Route to Stadium | 7 | graphe : point 421 |  | No Element |  |
+| 417 | mr31b13 | Route to Stadium | 7 | graphe : point 421 |  | Prestige Points × 777 |  |
+| 421 | mr31b14 | Route to Stadium | 7 | graphe : point 421 |  | Victory boots |  |
+| 422 | mr31b14 | Route to Stadium | 7 | graphe : point 421 |  | Jinx |  |
+| 423 | mr31b14 | Route to Stadium | 7 | graphe : point 421 |  | The Tube |  |
+| 426 | mr31b15 | Route to Stadium | 7 | graphe : point 421 |  | Land bracelet |  |
+| 431 | mr31b16 | Route to Stadium | 7 | graphe : point 421 |  | Andes Antlion |  |
+| 436 | mr31b05 | Peacock Stadium Entrance | 7 | graphe : point 423 |  | Bronze shield pendant |  |
+| 441 | mr32b07 | Port Condor | 8 | graphe : point 442 |  | Yellow token × 15 |  |
+| 442 | mr32b07 | Port Condor | 8 | graphe : point 442 |  | Special bar |  |
+| 446 | mr32b06 | Condor Stadium Entrance | 8 | graphe : point 442 |  | Blue token × 15 |  |
+| 451 | mr32b12 | Condor Tower 1F | 8 | graphe : point 442 |  | Red token × 15 |  |
+| 452 | mr32b12 | Condor Tower 1F | 8 | graphe : point 442 |  | Special drink |  |
+| 456 | mr32b13 | Condor Tower 2F | 8 | graphe : point 442 |  | Special bar |  |
+| 457 | mr32b13 | Condor Tower 2F | 8 | graphe : point 442 |  | Yellow token × 15 |  |
+| 461 | mr32b14 | Condor Tower 3F | 8 | graphe : point 442 |  | Growth boots |  |
+| 462 | mr32b14 | Condor Tower 3F | 8 | graphe : point 442 |  | Motivator boots |  |
+| 463 | mr32b14 | Condor Tower 3F | 8 | graphe : point 442 |  | Wrath boots |  |
+| 466 | mr32b15 | Condor Tower 4F | 8 | graphe : point 442 |  | Old pin badge |  |
+| 467 | mr32b15 | Condor Tower 4F | 8 | graphe : point 442 |  | Friendship Points × 150 |  |
+| 471 | mr32b16 | Condor Tower 5F | 8 | graphe : point 442 |  | Rolling Thunder |  |
+| 472 | mr32b16 | Condor Tower 5F | 8 | graphe : point 442 |  | Prestige Points × 975 |  |
+| 476 | mr32b17 | Condor Tower 6F | 8 | graphe : point 442 |  | Pegasus Shot |  |
+| 477 | mr32b17 | Condor Tower 6F | 8 | graphe : point 442 |  | Concert Ticket |  |
+| 481 | mr27b01 | Main Street | 9 | graphe : point 337 |  | Yellow token × 15 |  |
+| 482 | mr27b01 | Main Street | 9 | graphe : point 337 |  | Prestige Points × 1020 |  |
+| 483 | mr27b01 | Main Street | 9 | graphe : point 337 |  | Stamina bar |  |
+| 484 | mr27b01 | Main Street | 9 | graphe : point 337 |  | Bronze power pendant |  |
+| 486 | mr27b02 | Back Alley | 9 | graphe : point 337 |  | Fine veggies |  |
+| 487 | mr27b02 | Back Alley | 9 | graphe : point 337 |  | Fervour bracelet |  |
+| 491 | mr27b03 | Side Street | 9 | graphe : point 337 |  | Exotic bracelet |  |
+| 496 | mr33b08 | Port Turtle | 9 | graphe : point 463 |  | Fine veggies |  |
+| 497 | mr33b08 | Port Turtle | 9 | graphe : point 463 |  | Silver shield pendant |  |
+| 501 | mr33b11 | Route to Stadium | 9 | graphe : point 463 |  | Special bar |  |
+| 506 | mr33b12 | Route to Stadium | 9 | graphe : point 463 |  | Fervour bracelet |  |
+| 507 | mr33b12 | Route to Stadium | 9 | graphe : point 463 |  | Soul boots |  |
+| 511 | mr33b14 | Route to Stadium | 9 | graphe : point 463 |  | Fine veggies |  |
+| 512 | mr33b14 | Route to Stadium | 9 | graphe : point 463 |  | Brainy boots |  |
+| 513 | mr33b14 | Route to Stadium | 9 | graphe : point 463 |  | Silver power pendant |  |
+| 516 | mr33b15 | Route to Stadium | 9 | graphe : point 463 |  | Catenaccio Counter |  |
+| 517 | mr33b15 | Route to Stadium | 9 | graphe : point 463 |  | Special drink |  |
+| 518 | mr33b15 | Route to Stadium | 9 | graphe : point 463 |  | Fine veggies |  |
+| 521 | mr33b16 | Route to Stadium | 9 | graphe : point 463 |  | Friendship Points × 200 |  |
+| 522 | mr33b16 | Route to Stadium | 9 | graphe : point 463 |  | Hyper bar |  |
+| 523 | mr33b16 | Route to Stadium | 9 | graphe : point 463 |  | Super water |  |
+| 526 | mr33b17 | Route to Stadium | 9 | graphe : point 463 |  | Blue token × 15 |  |
+| 527 | mr33b17 | Route to Stadium | 9 | graphe : point 463 |  | Pep boots |  |
+| 528 | mr33b17 | Route to Stadium | 9 | graphe : point 463 |  | Prestige Points × 1470 |  |
+| 531 | mr33b18 | Route to Stadium | 9 | graphe : point 463 |  | Red token × 20 |  |
+| 536 | mr33b19 | Route to Stadium | 9 | graphe : point 463 |  | Final Notebook Vol. 1 |  |
+| 537 | mr33b19 | Route to Stadium | 9 | graphe : point 463 |  | Yellow token × 20 |  |
+| 541 | mr33b07 | Turtle Stadium Entrance | 9 | graphe : point 465 |  | Exotic bracelet |  |
+| 546 | mr28b01 | Entrance | 10 | graphe : point 358 |  | Fast Forward |  |
+| 547 | mr28b01 | Entrance | 10 | graphe : point 358 |  | Body Shield |  |
+| 551 | mr28b02 | Gathering Place | 10 | graphe : point 358 |  | Blue token × 20 |  |
+| 552 | mr28b02 | Gathering Place | 10 | graphe : point 358 |  | Lightning boots |  |
+| 553 | mr28b02 | Gathering Place | 10 | graphe : point 358 |  | Final Notebook Vol. 8 |  |
+| 561 | mr21b02 | Titanic Stadium | 5 | graphe : point 488 |  | Victory boots |  |
+| 562 | mr21b02 | Titanic Stadium | 5 | graphe : point 488 |  | Special bar |  |
+| 566 | mr21i01 | Titanic Stadium Hall | 5 | graphe : point 488 |  | Gaudy bracelet |  |
+| 567 | mr21i01 | Titanic Stadium Hall | 5 | graphe : point 488 |  | Super water |  |
+| 568 | mr21i01 | Titanic Stadium Hall | 5 | graphe : point 488 |  | Bronze power pendant |  |
+| 571 | mr21i02 | T Stadium Locker Room | 5 | graphe : point 488 |  | Bronze shield pendant |  |
 | 576 | mr09b01 | Deer Park | 5 | région | Map of Nara | Blue token × 10 |  |
 | 577 | mr09b01 | Deer Park | 5 | région | Map of Nara | Move It! |  |
 | 578 | mr09b01 | Deer Park | 5 | région | Map of Nara | Stylish bracelet |  |
@@ -1123,16 +1123,16 @@ Par chapitre : 1 : 79, 2 : 6, 5 : 53, 6 : 29, 7 : 19, 8 : 16, 9 : 31, 10 : 5, ap
 | 631 | mr12b06 | Docks | ? | inconnu | eve36131526 | Jet black boots |  |
 | 632 | mr12b06 | Docks | ? | inconnu | eve36131526 | Charm Up! |  |
 | 633 | mr12b06 | Docks | ? | inconnu | eve36131526 | Royal Redux Ticket |  |
-| 636 | mr13b01 | Entrance | ? | inconnu | Map of Osaka, Map of Naniwa Land | Passion bracelet |  |
-| 637 | mr13b01 | Entrance | ? | inconnu | Map of Osaka, Map of Naniwa Land | Red token × 5 |  |
-| 641 | mr13b02 | Naniwa Land Plaza | ? | inconnu | Map of Osaka, Map of Naniwa Land | Prestige Points × 945 |  |
-| 642 | mr13b02 | Naniwa Land Plaza | ? | inconnu | Map of Osaka, Map of Naniwa Land | F-Super Star 5 |  |
-| 643 | mr13b02 | Naniwa Land Plaza | ? | inconnu | Map of Osaka, Map of Naniwa Land | Defence Plus |  |
-| 644 | mr13b02 | Naniwa Land Plaza | ? | inconnu | Map of Osaka, Map of Naniwa Land | Epsilon Ticket |  |
-| 646 | mr13b04 | Osaka - City | ? | inconnu | Map of Osaka, Map of Naniwa Land | Banana Shot |  |
-| 647 | mr13b04 | Osaka - City | ? | inconnu | Map of Osaka, Map of Naniwa Land | Naniwa boots |  |
-| 651 | mr13b05 | Shopping Area | ? | inconnu | Map of Osaka, Map of Naniwa Land | Ganymede Ray |  |
-| 652 | mr13b05 | Shopping Area | ? | inconnu | Map of Osaka, Map of Naniwa Land | Friendship Points × 65 |  |
+| 636 | mr13b01 | Entrance | ? | inconnu | Map of Naniwa Land | Passion bracelet |  |
+| 637 | mr13b01 | Entrance | ? | inconnu | Map of Naniwa Land | Red token × 5 |  |
+| 641 | mr13b02 | Naniwa Land Plaza | ? | inconnu | Map of Naniwa Land | Prestige Points × 945 |  |
+| 642 | mr13b02 | Naniwa Land Plaza | ? | inconnu | Map of Naniwa Land | F-Super Star 5 |  |
+| 643 | mr13b02 | Naniwa Land Plaza | ? | inconnu | Map of Naniwa Land | Defence Plus |  |
+| 644 | mr13b02 | Naniwa Land Plaza | ? | inconnu | Map of Naniwa Land | Epsilon Ticket |  |
+| 646 | mr13b04 | Osaka - City | ? | inconnu | Map of Osaka | Banana Shot |  |
+| 647 | mr13b04 | Osaka - City | ? | inconnu | Map of Osaka | Naniwa boots |  |
+| 651 | mr13b05 | Shopping Area | ? | inconnu | Map of Osaka | Ganymede Ray |  |
+| 652 | mr13b05 | Shopping Area | ? | inconnu | Map of Osaka | Friendship Points × 65 |  |
 | 656 | mr14b01 | Fauxshore | ? | inconnu | Map of Fukuoka | Prestige Points × 1100 |  |
 | 657 | mr14b01 | Fauxshore | ? | inconnu | Map of Fukuoka | Super water |  |
 | 658 | mr14b01 | Fauxshore | ? | inconnu | Map of Fukuoka | Cool Up! |  |
@@ -1147,15 +1147,15 @@ Par chapitre : 1 : 79, 2 : 6, 5 : 53, 6 : 29, 7 : 19, 8 : 16, 9 : 31, 10 : 5, ap
 | 672 | mr15b03 | Okinawa - City | ? | inconnu | Map of Okinawa | Prestige Points × 770 |  |
 | 673 | mr15b03 | Okinawa - City | ? | inconnu | Map of Okinawa | Red token × 10 |  |
 | 674 | mr15b03 | Okinawa - City | ? | inconnu | Map of Okinawa | Titanium bracelet |  |
-| 676 | mr21i06 | Liocott Airport | 5 | graphe : région 23 |  | Prestige Points × 580 |  |
-| 677 | mr21i06 | Liocott Airport | 5 | graphe : région 23 |  | Map of Okinawa |  |
-| 681 | mr21b05 | Liocott Hospital | 5 | graphe : région 23 |  | Land Dragon |  |
-| 682 | mr21b05 | Liocott Hospital | 5 | graphe : région 23 |  | Wish bracelet |  |
-| 686 | mr21i04 | Liocott Hospital | 5 | graphe : région 23 |  | Feather boots |  |
-| 691 | mr21i05 | Liocott Hospital | 5 | graphe : région 23 |  | Comeback Kid |  |
-| 696 | mr88b01 | Zoolan’s Mansion | 9 | graphe : région 16 |  | Yellow token × 20 |  |
-| 697 | mr88b01 | Zoolan’s Mansion | 9 | graphe : région 16 |  | Friendship Points × 160 |  |
-| 701 | mr88i01 | Mansion Hallway | 9 | graphe : région 16 |  | Eagle Buster |  |
+| 676 | mr21i06 | Liocott Airport | 5 | graphe : point 484 |  | Prestige Points × 580 |  |
+| 677 | mr21i06 | Liocott Airport | 5 | graphe : point 484 |  | Map of Okinawa |  |
+| 681 | mr21b05 | Liocott Hospital | 7 | graphe : point 487 |  | Land Dragon |  |
+| 682 | mr21b05 | Liocott Hospital | 7 | graphe : point 487 |  | Wish bracelet |  |
+| 686 | mr21i04 | Liocott Hospital | 7 | graphe : point 487 |  | Feather boots |  |
+| 691 | mr21i05 | Liocott Hospital | 7 | graphe : point 487 |  | Comeback Kid |  |
+| 696 | mr88b01 | Zoolan’s Mansion | 9 | graphe : point 337 |  | Yellow token × 20 |  |
+| 697 | mr88b01 | Zoolan’s Mansion | 9 | graphe : point 337 |  | Friendship Points × 160 |  |
+| 701 | mr88i01 | Mansion Hallway | 9 | graphe : point 337 |  | Eagle Buster |  |
 | 706 | mr01i19 | Gym | 2 | région |  | Slow-Mo |  |
 | 707 | mr01i19 | Gym | 2 | région |  | Fervour bracelet |  |
 | 711 | mr19b03 | Sweet Shop Area | 2 | région |  | Emperor Penguin No. 3 |  |
@@ -1163,21 +1163,21 @@ Par chapitre : 1 : 79, 2 : 6, 5 : 53, 6 : 29, 7 : 19, 8 : 16, 9 : 31, 10 : 5, ap
 | 716 | mr19i07 | Storage Room | 2 | région |  | Emperor Penguin X |  |
 | 717 | mr19i07 | Storage Room | 2 | région |  | Crescent Moon |  |
 | 721 | mr15b04 | Lighthouse Top | ? | inconnu |  | Marine boots |  |
-| 726 | mr88i10 | Celestial Garden | après la fin | cité | eve36131626, eve36155826 | F-Pantheon |  |
-| 727 | mr88i10 | Celestial Garden | après la fin | cité | eve36131626, eve36155826 | Tri-Pegasus |  |
-| 731 | mr88i11 | Demonic Gate | après la fin | cité | eve36131626, eve36155826 | F-Pandemonium |  |
-| 732 | mr88i11 | Demonic Gate | après la fin | cité | eve36131626, eve36155826 | Triple Boost |  |
-| 736 | mr34b11 | Mt Magnitude | après la fin | voisin | eve36131626, eve36155826 | Fine veggies |  |
-| 741 | mr34b12 | Mt Magnitude | après la fin | voisin | eve36131626, eve36155826 | Prestige Points × 4000 |  |
-| 746 | mr34b13 | Mt Magnitude | après la fin | voisin | eve36131626, eve36155826 | Red token × 20 |  |
-| 751 | mr34b14 | Mt Magnitude | après la fin | voisin | eve36131626, eve36155826 | Blue token × 20 |  |
-| 752 | mr34b14 | Mt Magnitude | après la fin | voisin | eve36131626, eve36155826 | Legendary boots |  |
-| 756 | mr34b16 | Mt Magnitude | après la fin | voisin | eve36131626, eve36155826 | Yellow token × 20 |  |
-| 757 | mr34b16 | Mt Magnitude | après la fin | voisin | eve36131626, eve36155826 | Friendship Points × 480 |  |
-| 761 | mr34b17 | Mt Magnitude | après la fin | voisin | eve36131626, eve36155826 | Gold power pendant |  |
-| 766 | mr34b18 | Mt Magnitude | après la fin | voisin | eve36131626, eve36155826 | The Galaxy |  |
-| 771 | mr34b19 | Mt Magnitude | après la fin | voisin | eve36131626, eve36155826 | Gold shield pendant |  |
-| 776 | mr34b20 | Mt Magnitude | après la fin | voisin | eve36131626, eve36155826 | Inazuma-1 Drop |  |
+| 726 | mr88i10 | Celestial Garden | après la fin | graphe : point 224 |  | F-Pantheon |  |
+| 727 | mr88i10 | Celestial Garden | après la fin | graphe : point 224 |  | Tri-Pegasus |  |
+| 731 | mr88i11 | Demonic Gate | après la fin | graphe : point 224 |  | F-Pandemonium |  |
+| 732 | mr88i11 | Demonic Gate | après la fin | graphe : point 224 |  | Triple Boost |  |
+| 736 | mr34b11 | Mt Magnitude | après la fin | graphe : point 224 |  | Fine veggies |  |
+| 741 | mr34b12 | Mt Magnitude | après la fin | graphe : point 224 |  | Prestige Points × 4000 |  |
+| 746 | mr34b13 | Mt Magnitude | après la fin | graphe : point 224 |  | Red token × 20 |  |
+| 751 | mr34b14 | Mt Magnitude | après la fin | graphe : point 224 |  | Blue token × 20 |  |
+| 752 | mr34b14 | Mt Magnitude | après la fin | graphe : point 224 |  | Legendary boots |  |
+| 756 | mr34b16 | Mt Magnitude | après la fin | graphe : point 224 |  | Yellow token × 20 |  |
+| 757 | mr34b16 | Mt Magnitude | après la fin | graphe : point 224 |  | Friendship Points × 480 |  |
+| 761 | mr34b17 | Mt Magnitude | après la fin | graphe : point 224 |  | Gold power pendant |  |
+| 766 | mr34b18 | Mt Magnitude | après la fin | graphe : point 224 |  | The Galaxy |  |
+| 771 | mr34b19 | Mt Magnitude | après la fin | graphe : point 224 |  | Gold shield pendant |  |
+| 776 | mr34b20 | Mt Magnitude | après la fin | graphe : point 224 |  | Inazuma-1 Drop |  |
 | 781 | mr34i01 | Legendary Land | après la fin | cité |  | Dark Matter |  |
 | 782 | mr34i01 | Legendary Land | après la fin | cité |  | Final Notebook Vol. 6 |  |
 | 786 | mr88b40 | Future - Residential Area | après la fin | voisin |  | Red token × 20 |  |
@@ -1186,33 +1186,33 @@ Par chapitre : 1 : 79, 2 : 6, 5 : 53, 6 : 29, 7 : 19, 8 : 16, 9 : 31, 10 : 5, ap
 | 801 | mr35b12 | Sewer | après la fin | voisin |  | Omega Hand |  |
 | 802 | mr35b12 | Sewer | après la fin | voisin |  | Almighty Cannon |  |
 | 811 | mr88i24 | Canon’s House | ? | inconnu |  | Blue token × 20 |  |
-| 816 | mr16b01 | Forest Entrance | après la fin | voisin |  | Bikers boots |  |
-| 817 | mr16b01 | Forest Entrance | après la fin | voisin |  | Fine veggies |  |
-| 821 | mr16b03 | Road To Lab | après la fin | voisin |  | Road Roller |  |
-| 826 | mr16b06 | Road To Lab | après la fin | voisin |  | Wrath boots |  |
-| 831 | mr16b07 | Road To Lab | après la fin | voisin |  | Yellow token × 10 |  |
-| 836 | mr16b10 | Road To Lab | après la fin | voisin |  | Lightning Sprint |  |
-| 841 | mr16b11 | Road To Lab | après la fin | voisin |  | Prestige Points × 1650 |  |
-| 846 | mr16b13 | Road To Lab | après la fin | voisin |  | Blue token × 10 |  |
-| 851 | mr16b15 | Road To Lab | après la fin | voisin |  | Special bar |  |
-| 856 | mr16b17 | Road To Lab | après la fin | voisin |  | Old pin badge |  |
-| 861 | mr16b22 | Forest Maze | après la fin | après la fin |  | Dual Smash |  |
-| 866 | mr16b24 | Forest Maze | après la fin | après la fin |  | Lightning boots |  |
-| 871 | mr16b26 | Forest Maze | après la fin | après la fin |  | Red token × 10 |  |
-| 876 | mr16b28 | Forest Maze | après la fin | après la fin |  | Pep boots |  |
-| 881 | mr16b30 | Forest Maze | après la fin | après la fin |  | Silver shield pendant |  |
-| 886 | mr16b32 | Forest Maze | après la fin | après la fin |  | Speed Plus |  |
-| 891 | mr16b34 | Forest Maze | après la fin | après la fin |  | Inazuma bracelet |  |
-| 896 | mr16b36 | Forest Maze | après la fin | après la fin |  | Dual Strike |  |
-| 901 | mr16b37 | Forest Maze | après la fin | après la fin |  | Silver power pendant |  |
-| 906 | mr16b40 | Deep Forest Cave | après la fin | après la fin |  | Maize boots |  |
-| 907 | mr16b40 | Deep Forest Cave | après la fin | après la fin |  | Forest gloves |  |
-| 908 | mr16b40 | Deep Forest Cave | après la fin | après la fin |  | F-Free March |  |
+| 816 | mr16b01 | Forest Entrance | après la fin | voisin | eve36131626 | Bikers boots |  |
+| 817 | mr16b01 | Forest Entrance | après la fin | voisin | eve36131626 | Fine veggies |  |
+| 821 | mr16b03 | Road To Lab | après la fin | voisin | eve36131626 | Road Roller |  |
+| 826 | mr16b06 | Road To Lab | après la fin | voisin | eve36131626 | Wrath boots |  |
+| 831 | mr16b07 | Road To Lab | après la fin | voisin | eve36131626 | Yellow token × 10 |  |
+| 836 | mr16b10 | Road To Lab | après la fin | voisin | eve36131626 | Lightning Sprint |  |
+| 841 | mr16b11 | Road To Lab | après la fin | voisin | eve36131626 | Prestige Points × 1650 |  |
+| 846 | mr16b13 | Road To Lab | après la fin | voisin | eve36131626 | Blue token × 10 |  |
+| 851 | mr16b15 | Road To Lab | après la fin | voisin | eve36131626 | Special bar |  |
+| 856 | mr16b17 | Road To Lab | après la fin | voisin | eve36131626 | Old pin badge |  |
+| 861 | mr16b22 | Forest Maze | après la fin | après la fin | eve36131626 | Dual Smash |  |
+| 866 | mr16b24 | Forest Maze | après la fin | après la fin | eve36131626 | Lightning boots |  |
+| 871 | mr16b26 | Forest Maze | après la fin | après la fin | eve36131626 | Red token × 10 |  |
+| 876 | mr16b28 | Forest Maze | après la fin | après la fin | eve36131626 | Pep boots |  |
+| 881 | mr16b30 | Forest Maze | après la fin | après la fin | eve36131626 | Silver shield pendant |  |
+| 886 | mr16b32 | Forest Maze | après la fin | après la fin | eve36131626 | Speed Plus |  |
+| 891 | mr16b34 | Forest Maze | après la fin | après la fin | eve36131626 | Inazuma bracelet |  |
+| 896 | mr16b36 | Forest Maze | après la fin | après la fin | eve36131626 | Dual Strike |  |
+| 901 | mr16b37 | Forest Maze | après la fin | après la fin | eve36131626 | Silver power pendant |  |
+| 906 | mr16b40 | Deep Forest Cave | après la fin | après la fin | eve36131626 | Maize boots |  |
+| 907 | mr16b40 | Deep Forest Cave | après la fin | après la fin | eve36131626 | Forest gloves |  |
+| 908 | mr16b40 | Deep Forest Cave | après la fin | après la fin | eve36131626 | F-Free March |  |
 | 911 | mr16i05 | Alius Crystal Room | ? | inconnu |  | Legendary Wolf |  |
 | 916 | mr16i06 | Alius Academy Pitch | ? | inconnu |  | Silver shield pendant |  |
 | 917 | mr16i06 | Alius Academy Pitch | ? | inconnu |  | Space boots |  |
-| 921 | mr16i07 | Laboratory Car Park | ? | inconnu |  | Friendship Points × 230 |  |
-| 922 | mr16i07 | Laboratory Car Park | ? | inconnu |  | Lucky bracelet |  |
+| 921 | mr16i07 | Laboratory Car Park | ? | inconnu | eve36155826 | Friendship Points × 230 |  |
+| 922 | mr16i07 | Laboratory Car Park | ? | inconnu | eve36155826 | Lucky bracelet |  |
 | 926 | mr16i09 | Alius Crystal Room | ? | inconnu |  | Planet Shield |  |
 | 927 | mr16i09 | Alius Crystal Room | ? | inconnu |  | Prestige Points × 3000 |  |
 | 931 | mr16i10 | Laboratory GF | ? | inconnu |  | Never Give Up |  |
@@ -1250,9 +1250,9 @@ Sources : portes `0x4021` des scripts de carte (clé = argument 22) ; scripts la
 
 | Objet | Script | Effet | Condition | Message | D'où il vient |
 |---|---|---|---|---|---|
-| Map of Osaka (31) | eve35500001 | ouvre la région 6 (carte du Japon) |  | You can now go to Osaka. | coffre 177 (mr20b06, ch. 1) |
+| Map of Osaka (31) | eve35500001 | ouvre la région 6 (carte du Japon) |  | You can now go to Osaka. | coffre 177 (mr20b06, ch. 3) |
 | Map of Naniwa Land (32) | eve35500002 | ouvre la région 6 (carte du Japon) |  | You can now go to Naniwa Land. | boutique 36 (G-Mart - Nara) |
-| Map of Nara (33) | eve35500003 | ouvre la région 2 (carte du Japon) |  | You can now go to Nara. | coffre 181 (mr02b02, ch. 1) |
+| Map of Nara (33) | eve35500003 | ouvre la région 2 (carte du Japon) |  | You can now go to Nara. | coffre 181 (mr02b02, ch. 4) |
 | Map of Okinawa (34) | eve35500004 | ouvre la région 8 (carte du Japon) |  | You can now go to Okinawa. | coffre 677 (mr21i06, ch. 5) |
 | Map of Fukuoka (35) | eve35500005 | ouvre la région 7 (carte du Japon) |  | You can now go to Fukuoka. | boutique 22 (Magic Moves - Brazilian Camp) |
 | Warriors’ Pride (36) | eve35500006 | parcours de compétition, équipe(s) 3 |  | What is this? Such fierce fervour!\nSuch eager emotion! The intense\nheat of ambition engu | ? |
@@ -1260,7 +1260,7 @@ Sources : portes `0x4021` des scripts de carte (clé = argument 22) ; scripts la
 | Royal Redux Ticket (38) | eve35500008 | parcours de compétition, équipe(s) 2 | étape ≥ 50000 | Something has changed on the\nExtra Competition Route under\nRaimon Junior High! | coffre 633 (mr12b06, ch. ?) |
 | Zeus Ticket (39) | eve35500009 | parcours de compétition, équipe(s) 3 | étape ≥ 50000 | Something has changed on the\nExtra Competition Route underneath\nRaimon Junior High! | boutique 22 (Magic Moves - Brazilian Camp) |
 | Fallen Zeus Ticket (40) | eve35500010 | parcours de compétition, équipe(s) 4 | étape ≥ 50000 | Something has changed on the\nExtra Competition Route underneath\nRaimon Junior High! | boutique 4 (Merchant - FF Stadium) |
-| Gemini Ticket (41) | eve35500011 | parcours de compétition, équipe(s) 7 | étape ≥ 50000 | Something has changed on the\nExtra Competition Route underneath\nRaimon Junior High! | coffre 132 (mr08b01, ch. 1) |
+| Gemini Ticket (41) | eve35500011 | parcours de compétition, équipe(s) 7 | étape ≥ 50000 | Something has changed on the\nExtra Competition Route underneath\nRaimon Junior High! | coffre 132 (mr08b01, ch. ?) |
 | Epsilon Ticket (42) | eve35500012 | parcours de compétition, équipe(s) 8 | étape ≥ 50000 | Something has changed on the\nExtra Competition Route underneath\nRaimon Junior High! | coffre 644 (mr13b02, ch. ?) |
 | Advanced Epsilon Ticket (43) | eve35500013 | parcours de compétition, équipe(s) 9 | étape ≥ 50000 | Something has changed on the\nExtra Competition Route underneath\nRaimon Junior High! | ? |
 | Genesis Ticket (44) | eve35500014 | parcours de compétition, équipe(s) 10 | étape ≥ 50000 | Something has changed on the\nExtra Competition Route underneath\nRaimon Junior High! | boutique 4 (Merchant - FF Stadium) |
@@ -1300,83 +1300,129 @@ Sources : portes `0x4021` des scripts de carte (clé = argument 22) ; scripts la
 | Healing herb (90) | objet clé | retire : 35130483 | ? |
 | Shadow lizard (91) | objet clé | aucun script | ? |
 | Old pin badge (96) | objet clé | donne : 32051300; compte : 35130484 | coffre 266 (mr23b01, ch. 5); coffre 413 (mr31b12, ch. 7); coffre 466 (mr32b15, ch. 8); coffre 856 (mr16b17, ch. après la fin); coffre 986 (mr16i30, ch. ?); eve32051300 (ch. 5) |
-| Red token (97) | objet clé | aucun script | coffre 1 (mr07b03, ch. 1); coffre 62 (mr02b07, ch. 1); coffre 76 (mr02b10, ch. 1); coffre 176 (mr20b06, ch. 1); coffre 236 (mr21b03, ch. 5); coffre 281 (mr29b11, ch. 5) |
-| Blue token (98) | objet clé | aucun script | coffre 43 (mr02b04, ch. 1); coffre 146 (mr20b04, ch. 1); coffre 206 (mr01i29, ch. 1); coffre 222 (mr19i05, ch. 1); coffre 301 (mr29b15, ch. 5); coffre 316 (mr24b02, ch. 6) |
-| Yellow token (99) | objet clé | aucun script | coffre 4 (mr07b03, ch. 1); coffre 86 (mr02b12, ch. 1); coffre 141 (mr20i01, ch. 1); coffre 151 (mr20b05, ch. 1); coffre 192 (mr01b07, ch. 1); coffre 211 (mr19b02, ch. 1) |
+| Red token (97) | objet clé | aucun script | coffre 1 (mr07b03, ch. 1); coffre 62 (mr02b07, ch. 1); coffre 76 (mr02b10, ch. 1); coffre 176 (mr20b06, ch. 3); coffre 236 (mr21b03, ch. 5); coffre 281 (mr29b11, ch. 5) |
+| Blue token (98) | objet clé | aucun script | coffre 43 (mr02b04, ch. 1); coffre 146 (mr20b04, ch. 2); coffre 206 (mr01i29, ch. 4); coffre 222 (mr19i05, ch. 1); coffre 301 (mr29b15, ch. 5); coffre 316 (mr24b02, ch. 8) |
+| Yellow token (99) | objet clé | aucun script | coffre 4 (mr07b03, ch. 1); coffre 86 (mr02b12, ch. 1); coffre 141 (mr20i01, ch. 1); coffre 151 (mr20b05, ch. 2); coffre 192 (mr01b07, ch. 4); coffre 211 (mr19b02, ch. 1) |
 
 ## Carte générale
 
-Source : script `eve35010100` (un cas `0x600D` par point, `0x4019` = carte d'arrivée), C22. Point p → région (p − 1) // 21. Ouverture : drapeau `0x4054 (1, k, k)` hors fonctions de débogage, k = n° de région au Japon, 200 + n° à Liocott (**hypothèse**, cohérente avec les chapitres). « Ouverte par » : objet utilisé depuis le sac (C20) ou scène annexe (`eve36…`, sans texte : suite d'un match ? à voir en jeu).
+Source : script `eve35010100` (un cas `0x600D` par point, `0x4019` = carte d'arrivée), C22. Point p → région (p − 1) // 21. **Chaque point s'ouvre à part** : `0x4054 (p, p, x)`, souvent par une petite fonction du script (C87). Chapitre = celui où le point est ouvert pour de bon. « Ouvert par » : objet utilisé depuis le sac (C20) ou capitaine battu (`eve36…`, parcours « Exhibition Route »).
 
-| Région | Points | Cartes d'arrivée | Lieux | Drapeau | Chapitre (histoire) | Ouverte par |
-|---|---|---|---|---|---|---|
-| 1 | 22, 23, 24, 25, 26, 27, 28, 29, 30, 31 | mr01b07, mr02b02, mr02b04, mr02b05, mr02b07, mr02b08, mr02b15, mr03b01, mr07b03, mr08b01 | Hidden Hill, Inazuma Hospital, Inazuma Station, Mark’s Street | 1 | 1 |  |
-| 2 | 43, 44, 45 | mr09b01, mr09b03, mr09b05 | Deer Park, Nara - East | 2 |  | Map of Nara |
-| 3 | 64, 65, 66 | mr10b01, mr10b03, mr10b05 | Alpine - School, Hokkaido - City, Northern Ridge | 3 |  | eve36153226 |
-| 4 | 85, 86 | mr11b02, mr11b03 | Cloister Divinity, Kyoto - City | 4 |  | eve36150126 |
-| 5 | 106, 107 | mr12b03, mr12b06 | Docks, Ehime - City | 5 |  | eve36131526 |
-| 6 | 127, 128 | mr13b01, mr13b04 | Entrance, Osaka - City | 6 |  | Map of Osaka, Map of Naniwa Land |
-| 7 | 148, 149 | mr14b01, mr14b02 | Fauxshore, Fukuoka - City | 7 |  | Map of Fukuoka |
-| 8 | 169, 170 | mr15b01, mr15b03 | Mary Times, Okinawa - City | 8 |  | Map of Okinawa |
-| 9 | 190, 191, 192, 193 | mr20b01, mr20b04, mr20b05, mr20b06 | FF Stadium Entrance, Football Federation Building, Near Hobbes’s Hut, Tokyo International Airport | 9 | 1 |  |
-| 10 | 224 | mr34b01 | Mt Magnitude Entrance | 10 |  | eve36131626, eve36155826 |
-| 11 | 232, 233 | mr22b01, mr22b02 | Dormitory, Shopping Area | 211 | 5 |  |
-| 12 | 253, 254 | mr23b01, mr23b02 | Empty Plot, Fountain Street | 212 | 5 |  |
-| 13 | 274, 275, 276 | mr24b01, mr24b02, mr24b04 | Football Pitch, Main Street, Park | 213 | 6 |  |
-| 14 | 295, 296, 297 | mr25b01, mr25b02, mr25b03 | Main Street, Statue Square, Y-Junction | 214 | 6 |  |
-| 15 | 316, 317, 318 | mr26b01, mr26b02, mr26b03 | Entrance, Scrapyard, Station | 215 | 7 |  |
-| 16 | 337, 338, 339 | mr27b01, mr27b02, mr27b03 | Back Alley, Main Street, Side Street | 216 | 9 |  |
-| 17 | 358, 359 | mr28b01, mr28b02 | Entrance, Gathering Place | 217 | 10 |  |
-| 18 | 379, 380, 381 | mr29b04, mr29b05, mr29b11 | Hydra Stadium Entrance, Port Hydra, Route to Stadium | 218 | 5 |  |
-| 19 | 400, 401, 402 | mr30b05, mr30b06, mr30b11 | Port Wildcat, Route to Stadium, Wildcat Stadium Entrance | 219 | 6 |  |
-| 20 | 421, 422, 423 | mr31b05, mr31b06, mr31b11 | Peacock Stadium Entrance, Port Peacock, Route to Stadium | 220 | 7 |  |
-| 21 | 442, 443 | mr32b07, mr32i01 | Condor Stadium, Port Condor | 221 | 8 |  |
-| 22 | 463, 464, 465 | mr33b07, mr33b08, mr33b13 | Port Turtle, Route to Stadium, Turtle Stadium Entrance | 222 | 9 |  |
-| 23 | 484, 485, 486, 487, 488 | mr21b01, mr21b02, mr21b03, mr21b04, mr21b05 | Central Park, Liocott Airport, Liocott Hospital, Port Liocott | 223 | 5 |  |
-| 24 | 505, 506 | mr16b01, mr16i07, mr99i03 | Forest Entrance, Inazuma Bus, Laboratory Car Park | 224 |  | ? |
+| Région | Point | Cartes d'arrivée | Lieu | Chapitre (histoire) | Ouvert par |
+|---|---|---|---|---|---|
+| 1 | 22 | mr07b03 | Raimon Gate | 1 |  |
+| 1 | 23 | mr02b02 | Tower | 4 |  |
+| 1 | 24 | mr02b04 | River Bank | 1 |  |
+| 1 | 25 | mr02b08 | Shopping Area | 1 |  |
+| 1 | 26 | mr02b05 | Mark’s Street | 1 |  |
+| 1 | 27 | mr02b07 | Inazuma Station |  | eve36112526 |
+| 1 | 28 | mr03b01 | Royal Academy |  | eve36135626 |
+| 1 | 29 | mr08b01 | Umbrella Junior High |  | eve36112626 |
+| 1 | 30 | mr01b07 | Inazuma Hospital | 4 |  |
+| 1 | 31 | mr02b15 | Hidden Hill | 2 |  |
+| 2 | 43 | mr09b03 | Nara - East |  | Map of Nara |
+| 2 | 44 | mr09b01 | Deer Park |  | Map of Nara |
+| 2 | 45 | mr09b05 |  |  | ? |
+| 3 | 64 | mr10b03 | Hokkaido - City |  | eve36153226 |
+| 3 | 65 | mr10b01 | Alpine - School |  | eve36153226 |
+| 3 | 66 | mr10b05 | Northern Ridge |  | eve36153226 |
+| 4 | 85 | mr11b03 | Kyoto - City |  | eve36150126 |
+| 4 | 86 | mr11b02 | Cloister Divinity |  | eve36150126 |
+| 5 | 106 | mr12b03 | Ehime - City |  | eve36131526 |
+| 5 | 107 | mr12b06 | Docks |  | eve36131526 |
+| 6 | 127 | mr13b04 | Osaka - City |  | Map of Osaka |
+| 6 | 128 | mr13b01 | Entrance |  | Map of Naniwa Land |
+| 7 | 148 | mr14b02 | Fukuoka - City |  | Map of Fukuoka |
+| 7 | 149 | mr14b01 | Fauxshore |  | Map of Fukuoka |
+| 8 | 169 | mr15b03 | Okinawa - City |  | Map of Okinawa |
+| 8 | 170 | mr15b01 | Mary Times |  | Map of Okinawa |
+| 9 | 190 | mr20b06 | Near Hobbes’s Hut | 3 |  |
+| 9 | 191 | mr20b04 | FF Stadium Entrance | 2 |  |
+| 9 | 192 | mr20b01 | Tokyo International Airport | 1 |  |
+| 9 | 193 | mr20b05 | Football Federation Building | 2 |  |
+| 10 | 224 | mr34b01 | Mt Magnitude Entrance | après la fin |  |
+| 11 | 232 | mr22b01 | Shopping Area | 5 |  |
+| 11 | 233 | mr22b02 | Dormitory | 5 |  |
+| 12 | 253 | mr23b01 | Fountain Street | 5 |  |
+| 12 | 254 | mr23b02 | Empty Plot | 5 |  |
+| 13 | 274 | mr24b01 | Main Street | 8 |  |
+| 13 | 275 | mr24b02 | Park | 8 |  |
+| 13 | 276 | mr24b04 | Football Pitch | 8 |  |
+| 14 | 295 | mr25b03 | Y-Junction | 6 |  |
+| 14 | 296 | mr25b01 | Main Street | 6 |  |
+| 14 | 297 | mr25b02 | Statue Square | 6 |  |
+| 15 | 316 | mr26b01 | Entrance | 7 |  |
+| 15 | 317 | mr26b02 | Station | 7 |  |
+| 15 | 318 | mr26b03 | Scrapyard | 7 |  |
+| 16 | 337 | mr27b01 | Main Street | 9 |  |
+| 16 | 338 | mr27b02 | Back Alley | 9 |  |
+| 16 | 339 | mr27b03 | Side Street | 9 |  |
+| 17 | 358 | mr28b01 | Entrance | 10 |  |
+| 17 | 359 | mr28b02 | Gathering Place | 10 |  |
+| 18 | 379 | mr29b05 | Port Hydra | 5 |  |
+| 18 | 380 | mr29b11 | Route to Stadium | 5 |  |
+| 18 | 381 | mr29b04 | Hydra Stadium Entrance | 5 |  |
+| 19 | 400 | mr30b06 | Port Wildcat | 6 |  |
+| 19 | 401 | mr30b11 | Route to Stadium | 6 |  |
+| 19 | 402 | mr30b05 | Wildcat Stadium Entrance | 6 |  |
+| 20 | 421 | mr31b06 | Port Peacock | 7 |  |
+| 20 | 422 | mr31b11 | Route to Stadium | 7 |  |
+| 20 | 423 | mr31b05 | Peacock Stadium Entrance | 7 |  |
+| 21 | 442 | mr32b07 | Port Condor | 8 |  |
+| 21 | 443 | mr32i01 | Condor Stadium | 8 |  |
+| 22 | 463 | mr33b08 | Port Turtle | 9 |  |
+| 22 | 464 | mr33b13 | Route to Stadium | 9 |  |
+| 22 | 465 | mr33b07 | Turtle Stadium Entrance | 9 |  |
+| 23 | 484 | mr21b01 | Liocott Airport | 5 |  |
+| 23 | 485 | mr21b03 | Port Liocott | 5 |  |
+| 23 | 486 | mr21b04 | Central Park | 5 |  |
+| 23 | 487 | mr21b05 | Liocott Hospital | 7 |  |
+| 23 | 488 | mr21b02 | Titanic Stadium | 5 |  |
+| 24 | 505 | mr16i07 | Laboratory Car Park |  | eve36155826 |
+| 24 | 506 | mr16b01, mr99i03 | Forest Entrance |  | eve36131626 |
 
 ## Cartes
 
-Source : paquet `mr` (`mrXXyYY.mbld`, C17) ; nom du lieu = texte du repère de mini-carte `0x4037` des scripts `eve` ; sorties `0x4027` et portes `0x4021` (24 arguments, clé = argument 22). Chapitre : par le graphe d'abord (« graphe : région r » = atteinte sans clé depuis une arrivée d'une région ouverte par l'histoire, C23), sinon par les citations (C19). « Exige » : ce qui ouvre la région quand l'histoire ne l'ouvre pas.
+Source : paquet `mr` (`mrXXyYY.mbld`, C17) ; nom du lieu = texte du repère de mini-carte `0x4037` des scripts `eve` ; sorties `0x4027` et portes `0x4021` (24 arguments, clé = argument 22). Chapitre : par le graphe d'abord (« graphe : point p » = atteinte sans clé depuis un point de la carte générale ouvert par l'histoire, C23, C87), sinon par les citations (C19). « Exige » : ce qui ouvre ce point quand l'histoire ne l'ouvre pas.
 
 | Carte | Lieu | Chapitre | Source | Exige | Mène à |
 |---|---|---|---|---|---|
-| mr01b07 | Inazuma Hospital | 1 | graphe : région 1 |  | mr01i29 |
+| mr01b07 | Inazuma Hospital | 4 | graphe : point 30 |  | mr01i29 |
 | mr01i19 | Gym | 2 | région |  | mr19b02 |
-| mr01i27 | Hospital 2F | 1 | graphe : région 1 |  | mr07i03 |
-| mr01i29 | Hospital Reception | 1 | graphe : région 1 |  | mr01b07, mr07i03 |
-| mr02b02 | Tower | 1 | graphe : région 1 |  | mr01i02, mr02b13, mr02i11 |
-| mr02b03 | River Bank Pitch | 1 | graphe : région 1 |  | mr02b04 |
-| mr02b04 | River Bank | 1 | graphe : région 1 |  | mr02b03 |
-| mr02b05 | Mark’s Street | 1 | graphe : région 1 |  | mr02i12 |
-| mr02b07 | Inazuma Station | 1 | graphe : région 1 |  | mr02i13, mr02i14, mr04b01, mr06b01 |
-| mr02b08 | Shopping Area | 1 | graphe : région 1 |  | mr02b09, mr02b11, mr02i01, mr02i02, mr02i03, mr02i04, mr02i08 |
-| mr02b09 | Shopping Arcade | 1 | graphe : région 1 |  | mr02b07, mr02b08, mr02b10, mr02i05, mr02i06, mr02i07 |
-| mr02b10 | Warehouse Area | 1 | graphe : région 1 |  | mr02b09 |
-| mr02b11 | Entertainment Alley | 1 | graphe : région 1 |  | mr02b08, mr02b12 |
-| mr02b12 | Shopping Area Pitch | 1 | graphe : région 1 |  | mr02b11 |
-| mr02b13 | Tower Top | 1 | graphe : région 1 |  | mr02b02 |
-| mr02b15 | Hidden Hill | 1 | graphe : région 1 |  |  |
-| mr02i01 | G-Mart | 1 | graphe : région 1 |  | mr02b08 |
-| mr02i02 | Kool Kit | 1 | graphe : région 1 |  | mr02b08 |
-| mr02i03 | Chemist | 1 | graphe : région 1 |  | mr02b08 |
-| mr02i04 | Model Shop | 1 | graphe : région 1 |  | mr02b08 |
-| mr02i05 | Rai Rai Noodles | 1 | graphe : région 1 |  | mr02b09 |
-| mr02i06 | Game Shop | 1 | graphe : région 1 |  | mr02b09 |
-| mr02i07 | Kool Kit | 1 | graphe : région 1 |  | mr02b09 |
-| mr02i08 | Maid Café | 1 | graphe : région 1 |  | mr02b08 |
-| mr02i11 | Tower Hut | 1 | graphe : région 1 |  | mr02b02 |
-| mr02i12 | Mark’s House | 1 | graphe : région 1 |  | mr02b05, mr07i02 |
-| mr02i13 | G-Mart | 1 | graphe : région 1 |  | mr02b07 |
-| mr02i14 | Chemist | 1 | graphe : région 1 |  | mr02b07 |
-| mr03b01 | Royal Academy | 1 | graphe : région 1 |  | mr03i01 |
-| mr03i01 | Royal Academy Gate | 1 | graphe : région 1 |  | mr03b01 |
-| mr07b03 | Raimon Gate | 1 | graphe : région 1 |  | mr19b01, mr19b02, mr19i01, mr19i03 |
+| mr01i27 | Hospital 2F | 4 | graphe : point 30 |  | mr07i03 |
+| mr01i29 | Hospital Reception | 4 | graphe : point 30 |  | mr01b07, mr07i03 |
+| mr02b02 | Tower | 4 | graphe : point 23 |  | mr01i02, mr02b13, mr02i11 |
+| mr02b03 | River Bank Pitch | 1 | graphe : point 24 |  | mr02b04 |
+| mr02b04 | River Bank | 1 | graphe : point 24 |  | mr02b03 |
+| mr02b05 | Mark’s Street | 1 | graphe : point 26 |  | mr02i12 |
+| mr02b07 | Inazuma Station | 1 | graphe : point 25 |  | mr02i13, mr02i14, mr04b01, mr06b01 |
+| mr02b08 | Shopping Area | 1 | graphe : point 25 |  | mr02b09, mr02b11, mr02i01, mr02i02, mr02i03, mr02i04, mr02i08 |
+| mr02b09 | Shopping Arcade | 1 | graphe : point 25 |  | mr02b07, mr02b08, mr02b10, mr02i05, mr02i06, mr02i07 |
+| mr02b10 | Warehouse Area | 1 | graphe : point 25 |  | mr02b09 |
+| mr02b11 | Entertainment Alley | 1 | graphe : point 25 |  | mr02b08, mr02b12 |
+| mr02b12 | Shopping Area Pitch | 1 | graphe : point 25 |  | mr02b11 |
+| mr02b13 | Tower Top | 4 | graphe : point 23 |  | mr02b02 |
+| mr02b15 | Hidden Hill | 2 | graphe : point 31 |  |  |
+| mr02i01 | G-Mart | 1 | graphe : point 25 |  | mr02b08 |
+| mr02i02 | Kool Kit | 1 | graphe : point 25 |  | mr02b08 |
+| mr02i03 | Chemist | 1 | graphe : point 25 |  | mr02b08 |
+| mr02i04 | Model Shop | 1 | graphe : point 25 |  | mr02b08 |
+| mr02i05 | Rai Rai Noodles | 1 | graphe : point 25 |  | mr02b09 |
+| mr02i06 | Game Shop | 1 | graphe : point 25 |  | mr02b09 |
+| mr02i07 | Kool Kit | 1 | graphe : point 25 |  | mr02b09 |
+| mr02i08 | Maid Café | 1 | graphe : point 25 |  | mr02b08 |
+| mr02i11 | Tower Hut | 4 | graphe : point 23 |  | mr02b02 |
+| mr02i12 | Mark’s House | 1 | graphe : point 26 |  | mr02b05, mr07i02 |
+| mr02i13 | G-Mart | 1 | graphe : point 25 |  | mr02b07 |
+| mr02i14 | Chemist | 1 | graphe : point 25 |  | mr02b07 |
+| mr03b01 | Royal Academy | ? | inconnu | eve36135626 | mr03i01 |
+| mr03i01 | Royal Academy Gate | ? | inconnu | eve36135626 | mr03b01 |
+| mr07b03 | Raimon Gate | 1 | graphe : point 22 |  | mr19b01, mr19b02, mr19i01, mr19i03 |
 | mr07i01 | Governor’s Bunker | 1 | région |  | mr19i08 |
-| mr07i02 | Mark’s Room | 1 | graphe : région 1 |  | mr02i12 |
-| mr07i03 | Hospital 1F | 1 | graphe : région 1 |  | mr01i27, mr01i29 |
+| mr07i02 | Mark’s Room | 1 | graphe : point 26 |  | mr02i12 |
+| mr07i03 | Hospital 1F | 4 | graphe : point 30 |  | mr01i27, mr01i29 |
 | mr07i06 | Outside Bunker | 1 | région |  | mr07i01, mr19i08 |
-| mr08b01 | Umbrella Junior High | 1 | graphe : région 1 |  | mr00b01 |
+| mr08b01 | Umbrella Junior High | ? | inconnu | eve36112626 | mr00b01 |
 | mr09b01 | Deer Park | 5 | région | Map of Nara | mr09b02, mr09b04 |
 | mr09b02 | Deer Park - Statue | 5 | cité | Map of Nara | mr09b01 |
 | mr09b03 | Nara - East | 5 | région | Map of Nara | mr09b04, mr09i01, mr09i03 |
@@ -1399,14 +1445,14 @@ Source : paquet `mr` (`mrXXyYY.mbld`, C17) ; nom du lieu = texte du repère de m
 | mr12b06 | Docks | ? | inconnu | eve36131526 |  |
 | mr12i01 | Magic Moves | ? | inconnu | eve36131526 | mr12b03 |
 | mr12i02 | G-Mart | ? | inconnu | eve36131526 | mr12b03 |
-| mr13b01 | Entrance | ? | inconnu | Map of Osaka, Map of Naniwa Land | mr13b02 |
-| mr13b02 | Naniwa Land Plaza | ? | inconnu | Map of Osaka, Map of Naniwa Land | mr13b01 |
-| mr13b04 | Osaka - City | ? | inconnu | Map of Osaka, Map of Naniwa Land | mr13b05, mr13i02 |
-| mr13b05 | Shopping Area | ? | inconnu | Map of Osaka, Map of Naniwa Land | mr13b04, mr13i01, mr13i03, mr13i04 |
-| mr13i01 | Magic Moves | ? | inconnu | Map of Osaka, Map of Naniwa Land | mr13b05 |
-| mr13i02 | G-Mart | ? | inconnu | Map of Osaka, Map of Naniwa Land | mr13b04 |
-| mr13i03 | Kool Kit | ? | inconnu | Map of Osaka, Map of Naniwa Land | mr13b05 |
-| mr13i04 | Pancake Café | ? | inconnu | Map of Osaka, Map of Naniwa Land | mr13b05 |
+| mr13b01 | Entrance | ? | inconnu | Map of Naniwa Land | mr13b02 |
+| mr13b02 | Naniwa Land Plaza | ? | inconnu | Map of Naniwa Land | mr13b01 |
+| mr13b04 | Osaka - City | ? | inconnu | Map of Osaka | mr13b05, mr13i02 |
+| mr13b05 | Shopping Area | ? | inconnu | Map of Osaka | mr13b04, mr13i01, mr13i03, mr13i04 |
+| mr13i01 | Magic Moves | ? | inconnu | Map of Osaka | mr13b05 |
+| mr13i02 | G-Mart | ? | inconnu | Map of Osaka | mr13b04 |
+| mr13i03 | Kool Kit | ? | inconnu | Map of Osaka | mr13b05 |
+| mr13i04 | Pancake Café | ? | inconnu | Map of Osaka | mr13b05 |
 | mr14b01 | Fauxshore | ? | inconnu | Map of Fukuoka |  |
 | mr14b02 | Fukuoka - City | ? | inconnu | Map of Fukuoka | mr14i01, mr14i03 |
 | mr14i01 | Magic Moves | ? | inconnu | Map of Fukuoka | mr14b02 |
@@ -1419,49 +1465,49 @@ Source : paquet `mr` (`mrXXyYY.mbld`, C17) ; nom du lieu = texte du repère de m
 | mr15i03 | Kool Kit | ? | inconnu | Map of Okinawa | mr15b03 |
 | mr15i05 | Lighthouse GF | ? | inconnu |  | mr15b03, mr15b04, mr15i06 |
 | mr15i06 | Lighthouse Hut | ? | inconnu |  | mr15i05 |
-| mr16b01 | Forest Entrance | après la fin | voisin |  | mr16b02, mr16b19, mr16b20 |
-| mr16b02 | Road To Lab | après la fin | voisin |  | mr16b01, mr16b03, mr16b04 |
-| mr16b03 | Road To Lab | après la fin | voisin |  | mr16b02, mr16b04 |
-| mr16b04 | Road To Lab | après la fin | voisin |  | mr16b02, mr16b03, mr16b05, mr16b07, mr16b12 |
-| mr16b05 | Road To Lab | après la fin | voisin |  | mr16b04, mr16b06, mr16b08 |
-| mr16b06 | Road To Lab | après la fin | voisin |  | mr16b05 |
-| mr16b07 | Road To Lab | après la fin | voisin |  | mr16b04 |
-| mr16b08 | Road To Lab | après la fin | voisin |  | mr16b05, mr16b09 |
-| mr16b09 | Road To Lab | après la fin | voisin |  | mr16b08, mr16b10, mr16b11 |
-| mr16b10 | Road To Lab | après la fin | voisin |  | mr16b09 |
-| mr16b11 | Road To Lab | après la fin | voisin |  | mr16b09, mr16b12, mr16b14, mr16b15 |
-| mr16b12 | Road To Lab | après la fin | voisin |  | mr16b04, mr16b11, mr16b13 |
-| mr16b13 | Road To Lab | après la fin | voisin |  | mr16b12 |
-| mr16b14 | Road To Lab | après la fin | voisin |  | mr16b11 |
-| mr16b15 | Road To Lab | après la fin | voisin |  | mr16b11, mr16b16 |
-| mr16b16 | Road To Lab | après la fin | voisin |  | mr16b15, mr16b17, mr16b18, mr16b19 |
-| mr16b17 | Road To Lab | après la fin | voisin |  | mr16b16 |
-| mr16b18 | Road To Lab | après la fin | voisin |  | mr16b16 |
-| mr16b19 | Road To Lab | après la fin | voisin |  | mr16b01, mr16b16 |
-| mr16b20 | Forest Maze | après la fin | après la fin |  | mr16b01, mr16b21, mr16b23 |
-| mr16b21 | Forest Maze | après la fin | après la fin |  | mr16b20, mr16b22 |
-| mr16b22 | Forest Maze | après la fin | après la fin |  | mr16b21 |
-| mr16b23 | Forest Maze | après la fin | après la fin |  | mr16b20, mr16b23, mr16b25 |
-| mr16b24 | Forest Maze | après la fin | après la fin |  | mr16b25 |
-| mr16b25 | Forest Maze | après la fin | après la fin |  | mr16b23, mr16b24, mr16b26 |
-| mr16b26 | Forest Maze | après la fin | après la fin |  | mr16b25, mr16b26, mr16b27 |
-| mr16b27 | Forest Maze | après la fin | après la fin |  | mr16b26, mr16b29 |
-| mr16b28 | Forest Maze | après la fin | après la fin |  | mr16b29 |
-| mr16b29 | Forest Maze | après la fin | après la fin |  | mr16b27, mr16b28, mr16b30, mr16b31 |
-| mr16b30 | Forest Maze | après la fin | après la fin |  | mr16b29, mr16b30 |
-| mr16b31 | Forest Maze | après la fin | après la fin |  | mr16b29, mr16b32, mr16b33 |
-| mr16b32 | Forest Maze | après la fin | après la fin |  | mr16b31 |
-| mr16b33 | Forest Maze | après la fin | après la fin |  | mr16b31, mr16b33, mr16b34 |
-| mr16b34 | Forest Maze | après la fin | après la fin |  | mr16b33, mr16b35 |
-| mr16b35 | Forest Maze | après la fin | après la fin |  | mr16b34, mr16b35, mr16b36, mr16b37 |
-| mr16b36 | Forest Maze | après la fin | après la fin |  | mr16b35 |
-| mr16b37 | Forest Maze | après la fin | après la fin |  | mr16b35, mr16b37, mr16b38 |
-| mr16b38 | Forest Maze | après la fin | après la fin |  | mr16b37, mr16b38, mr16b39 |
-| mr16b39 | Forest Maze | après la fin | après la fin |  | mr16b38, mr16b40 |
-| mr16b40 | Deep Forest Cave | après la fin | après la fin |  | mr16b39 |
+| mr16b01 | Forest Entrance | après la fin | voisin | eve36131626 | mr16b02, mr16b19, mr16b20 |
+| mr16b02 | Road To Lab | après la fin | voisin | eve36131626 | mr16b01, mr16b03, mr16b04 |
+| mr16b03 | Road To Lab | après la fin | voisin | eve36131626 | mr16b02, mr16b04 |
+| mr16b04 | Road To Lab | après la fin | voisin | eve36131626 | mr16b02, mr16b03, mr16b05, mr16b07, mr16b12 |
+| mr16b05 | Road To Lab | après la fin | voisin | eve36131626 | mr16b04, mr16b06, mr16b08 |
+| mr16b06 | Road To Lab | après la fin | voisin | eve36131626 | mr16b05 |
+| mr16b07 | Road To Lab | après la fin | voisin | eve36131626 | mr16b04 |
+| mr16b08 | Road To Lab | après la fin | voisin | eve36131626 | mr16b05, mr16b09 |
+| mr16b09 | Road To Lab | après la fin | voisin | eve36131626 | mr16b08, mr16b10, mr16b11 |
+| mr16b10 | Road To Lab | après la fin | voisin | eve36131626 | mr16b09 |
+| mr16b11 | Road To Lab | après la fin | voisin | eve36131626 | mr16b09, mr16b12, mr16b14, mr16b15 |
+| mr16b12 | Road To Lab | après la fin | voisin | eve36131626 | mr16b04, mr16b11, mr16b13 |
+| mr16b13 | Road To Lab | après la fin | voisin | eve36131626 | mr16b12 |
+| mr16b14 | Road To Lab | après la fin | voisin | eve36131626 | mr16b11 |
+| mr16b15 | Road To Lab | après la fin | voisin | eve36131626 | mr16b11, mr16b16 |
+| mr16b16 | Road To Lab | après la fin | voisin | eve36131626 | mr16b15, mr16b17, mr16b18, mr16b19 |
+| mr16b17 | Road To Lab | après la fin | voisin | eve36131626 | mr16b16 |
+| mr16b18 | Road To Lab | après la fin | voisin | eve36131626 | mr16b16 |
+| mr16b19 | Road To Lab | après la fin | voisin | eve36131626 | mr16b01, mr16b16 |
+| mr16b20 | Forest Maze | après la fin | après la fin | eve36131626 | mr16b01, mr16b21, mr16b23 |
+| mr16b21 | Forest Maze | après la fin | après la fin | eve36131626 | mr16b20, mr16b22 |
+| mr16b22 | Forest Maze | après la fin | après la fin | eve36131626 | mr16b21 |
+| mr16b23 | Forest Maze | après la fin | après la fin | eve36131626 | mr16b20, mr16b23, mr16b25 |
+| mr16b24 | Forest Maze | après la fin | après la fin | eve36131626 | mr16b25 |
+| mr16b25 | Forest Maze | après la fin | après la fin | eve36131626 | mr16b23, mr16b24, mr16b26 |
+| mr16b26 | Forest Maze | après la fin | après la fin | eve36131626 | mr16b25, mr16b26, mr16b27 |
+| mr16b27 | Forest Maze | après la fin | après la fin | eve36131626 | mr16b26, mr16b29 |
+| mr16b28 | Forest Maze | après la fin | après la fin | eve36131626 | mr16b29 |
+| mr16b29 | Forest Maze | après la fin | après la fin | eve36131626 | mr16b27, mr16b28, mr16b30, mr16b31 |
+| mr16b30 | Forest Maze | après la fin | après la fin | eve36131626 | mr16b29, mr16b30 |
+| mr16b31 | Forest Maze | après la fin | après la fin | eve36131626 | mr16b29, mr16b32, mr16b33 |
+| mr16b32 | Forest Maze | après la fin | après la fin | eve36131626 | mr16b31 |
+| mr16b33 | Forest Maze | après la fin | après la fin | eve36131626 | mr16b31, mr16b33, mr16b34 |
+| mr16b34 | Forest Maze | après la fin | après la fin | eve36131626 | mr16b33, mr16b35 |
+| mr16b35 | Forest Maze | après la fin | après la fin | eve36131626 | mr16b34, mr16b35, mr16b36, mr16b37 |
+| mr16b36 | Forest Maze | après la fin | après la fin | eve36131626 | mr16b35 |
+| mr16b37 | Forest Maze | après la fin | après la fin | eve36131626 | mr16b35, mr16b37, mr16b38 |
+| mr16b38 | Forest Maze | après la fin | après la fin | eve36131626 | mr16b37, mr16b38, mr16b39 |
+| mr16b39 | Forest Maze | après la fin | après la fin | eve36131626 | mr16b38, mr16b40 |
+| mr16b40 | Deep Forest Cave | après la fin | après la fin | eve36131626 | mr16b39 |
 | mr16i05 | Alius Crystal Room | ? | inconnu |  | mr16i09, mr16i20 |
 | mr16i06 | Alius Academy Pitch | ? | inconnu |  | mr16i33 |
-| mr16i07 | Laboratory Car Park | ? | inconnu |  | mr16i10 (clé 80) |
+| mr16i07 | Laboratory Car Park | ? | inconnu | eve36155826 | mr16i10 (clé 80) |
 | mr16i09 | Alius Crystal Room | ? | inconnu |  | mr16i05 |
 | mr16i10 | Laboratory GF | ? | inconnu |  | mr16i07, mr16i11, mr16i12, mr16i13 |
 | mr16i11 | Laboratory GF | ? | inconnu |  | mr16i10 |
@@ -1510,168 +1556,168 @@ Source : paquet `mr` (`mrXXyYY.mbld`, C17) ; nom du lieu = texte du repère de m
 | mr17d92 | New Training Facility | ? | inconnu |  | mr17d92, mr17d94 |
 | mr17d93 | New Training Facility | ? | inconnu |  |  |
 | mr17d94 | New Training Facility | ? | inconnu |  |  |
-| mr19b01 | Raimon Club Room | 1 | graphe : région 1 |  | mr07b03, mr19i03, mr19i08 |
-| mr19b02 | Raimon Gym | 1 | graphe : région 1 |  | mr01i19 (clé 78), mr07b03, mr19b03 (clé 79) |
+| mr19b01 | Raimon Club Room | 1 | graphe : point 22 |  | mr07b03, mr19i03, mr19i08 |
+| mr19b02 | Raimon Gym | 1 | graphe : point 22 |  | mr01i19 (clé 78), mr07b03, mr19b03 (clé 79) |
 | mr19b03 | Sweet Shop Area | 2 | région |  | mr19b02, mr19i06 |
-| mr19i01 | Main Building GF | 1 | graphe : région 1 |  | mr07b03, mr19i02 |
-| mr19i02 | Main Building 1F | 1 | graphe : région 1 |  | mr19i01, mr19i04 |
-| mr19i03 | Dormitory GF | 1 | graphe : région 1 |  | mr07b03, mr19b01, mr19i05 |
-| mr19i04 | Main Building 2F | 1 | graphe : région 1 |  | mr19i02 |
-| mr19i05 | Dormitory 1F | 1 | graphe : région 1 |  | mr19i03 |
+| mr19i01 | Main Building GF | 1 | graphe : point 22 |  | mr07b03, mr19i02 |
+| mr19i02 | Main Building 1F | 1 | graphe : point 22 |  | mr19i01, mr19i04 |
+| mr19i03 | Dormitory GF | 1 | graphe : point 22 |  | mr07b03, mr19b01, mr19i05 |
+| mr19i04 | Main Building 2F | 1 | graphe : point 22 |  | mr19i02 |
+| mr19i05 | Dormitory 1F | 1 | graphe : point 22 |  | mr19i03 |
 | mr19i06 | Sweet Shop | 2 | région |  | mr19b03 |
 | mr19i07 | Storage Room | 2 | région |  | mr19i08 |
-| mr19i08 | Club Room | 1 | graphe : région 1 |  | mr19b01, mr19i07 (clé 77) |
-| mr20b01 | Tokyo International Airport | 1 | graphe : région 9 |  | mr20i01 |
+| mr19i08 | Club Room | 1 | graphe : point 22 |  | mr19b01, mr19i07 (clé 77) |
+| mr20b01 | Tokyo International Airport | 1 | graphe : point 192 |  | mr20i01 |
 | mr20b02 | Hobbes’s Hut | 3 | cité |  | mr20i02 |
-| mr20b03 | Hobbes’s Hut | 1 | graphe : région 9 |  | mr20b06, mr20i02 |
-| mr20b04 | FF Stadium Entrance | 1 | graphe : région 9 |  | mr20i03 |
-| mr20b05 | Football Federation Building | 1 | graphe : région 9 |  | mr20i05 |
-| mr20b06 | Near Hobbes’s Hut | 1 | graphe : région 9 |  | mr20b03 |
-| mr20i01 | Tokyo International Airport | 1 | graphe : région 9 |  | mr20b01 |
-| mr20i02 | Hobbes’s Hut Interior | 1 | graphe : région 9 |  | mr20b03 |
-| mr20i03 | FF Stadium Hall | 1 | graphe : région 9 |  | mr20b04, mr20i04 |
-| mr20i04 | FF Stadium | 1 | graphe : région 9 |  | mr20i03 |
-| mr20i05 | Football Federation Lobby | 1 | graphe : région 9 |  | mr20b05, mr20i06 |
-| mr20i06 | Football Federation Archives | 1 | graphe : région 9 |  | mr20i05 |
+| mr20b03 | Hobbes’s Hut | 3 | graphe : point 190 |  | mr20b06, mr20i02 |
+| mr20b04 | FF Stadium Entrance | 2 | graphe : point 191 |  | mr20i03 |
+| mr20b05 | Football Federation Building | 2 | graphe : point 193 |  | mr20i05 |
+| mr20b06 | Near Hobbes’s Hut | 3 | graphe : point 190 |  | mr20b03 |
+| mr20i01 | Tokyo International Airport | 1 | graphe : point 192 |  | mr20b01 |
+| mr20i02 | Hobbes’s Hut Interior | 3 | graphe : point 190 |  | mr20b03 |
+| mr20i03 | FF Stadium Hall | 2 | graphe : point 191 |  | mr20b04, mr20i04 |
+| mr20i04 | FF Stadium | 2 | graphe : point 191 |  | mr20i03 |
+| mr20i05 | Football Federation Lobby | 2 | graphe : point 193 |  | mr20b05, mr20i06 |
+| mr20i06 | Football Federation Archives | 2 | graphe : point 193 |  | mr20i05 |
 | mr20i07 | FFI Hall | 2 | cité |  | mr20b05, mr20i06 |
-| mr21b01 | Liocott Airport | 5 | graphe : région 23 |  | mr21i06 |
-| mr21b02 | Titanic Stadium | 5 | graphe : région 23 |  | mr21i01 |
-| mr21b03 | Port Liocott | 5 | graphe : région 23 |  |  |
-| mr21b04 | Central Park | 5 | graphe : région 23 |  | mr21i10 |
-| mr21b05 | Liocott Hospital | 5 | graphe : région 23 |  | mr21i04 |
-| mr21i01 | Titanic Stadium Hall | 5 | graphe : région 23 |  | mr21b02, mr21i02, mr21i03, mr21i07, mr21i08 |
-| mr21i02 | T Stadium Locker Room | 5 | graphe : région 23 |  | mr21i01 |
-| mr21i03 | Titanic Stadium | 5 | graphe : région 23 |  | mr21i01 |
-| mr21i04 | Liocott Hospital | 5 | graphe : région 23 |  | mr21b05, mr21i05 |
-| mr21i05 | Liocott Hospital | 5 | graphe : région 23 |  | mr21i04 |
-| mr21i06 | Liocott Airport | 5 | graphe : région 23 |  | mr21b01 |
-| mr21i07 | T Stadium Locker Room | 5 | graphe : région 23 |  | mr21i01 |
-| mr21i08 | T Stadium Locker Room | 5 | graphe : région 23 |  | mr21i01 |
-| mr21i10 | New Training Facility | 5 | graphe : région 23 |  | mr21b04 |
-| mr22b01 | Shopping Area | 5 | graphe : région 11 |  | mr22b02, mr22i01, mr22i02, mr22i05 |
-| mr22b02 | Dormitory | 5 | graphe : région 11 |  | mr22b01 |
-| mr22i01 | Magic Moves & Kool Kit | 5 | graphe : région 11 |  | mr22b01 |
-| mr22i02 | G-Mart | 5 | graphe : région 11 |  | mr22b01 |
+| mr21b01 | Liocott Airport | 5 | graphe : point 484 |  | mr21i06 |
+| mr21b02 | Titanic Stadium | 5 | graphe : point 488 |  | mr21i01 |
+| mr21b03 | Port Liocott | 5 | graphe : point 485 |  |  |
+| mr21b04 | Central Park | 5 | graphe : point 486 |  | mr21i10 |
+| mr21b05 | Liocott Hospital | 7 | graphe : point 487 |  | mr21i04 |
+| mr21i01 | Titanic Stadium Hall | 5 | graphe : point 488 |  | mr21b02, mr21i02, mr21i03, mr21i07, mr21i08 |
+| mr21i02 | T Stadium Locker Room | 5 | graphe : point 488 |  | mr21i01 |
+| mr21i03 | Titanic Stadium | 5 | graphe : point 488 |  | mr21i01 |
+| mr21i04 | Liocott Hospital | 7 | graphe : point 487 |  | mr21b05, mr21i05 |
+| mr21i05 | Liocott Hospital | 7 | graphe : point 487 |  | mr21i04 |
+| mr21i06 | Liocott Airport | 5 | graphe : point 484 |  | mr21b01 |
+| mr21i07 | T Stadium Locker Room | 5 | graphe : point 488 |  | mr21i01 |
+| mr21i08 | T Stadium Locker Room | 5 | graphe : point 488 |  | mr21i01 |
+| mr21i10 | New Training Facility | 5 | graphe : point 486 |  | mr21b04 |
+| mr22b01 | Shopping Area | 5 | graphe : point 233 |  | mr22b02, mr22i01, mr22i02, mr22i05 |
+| mr22b02 | Dormitory | 5 | graphe : point 233 |  | mr22b01 |
+| mr22i01 | Magic Moves & Kool Kit | 5 | graphe : point 233 |  | mr22b01 |
+| mr22i02 | G-Mart | 5 | graphe : point 233 |  | mr22b01 |
 | mr22i03 | Dormitory GF | 5 | cité |  | mr22b02, mr22i04 |
 | mr22i04 | Dormitory 1F | 6 | cité |  | mr22i03 |
-| mr22i05 | Training Facility Reception | 5 | graphe : région 11 |  | mr22b01 |
-| mr23b01 | Fountain Street | 5 | graphe : région 12 |  | mr23b02, mr23i01 |
-| mr23b02 | Empty Plot | 5 | graphe : région 12 |  | mr23b01, mr23i02 |
-| mr23i01 | Magic Moves & Kool Kit | 5 | graphe : région 12 |  | mr23b01 |
-| mr23i02 | G-Mart | 5 | graphe : région 12 |  | mr23b02 |
-| mr24b01 | Main Street | 6 | graphe : région 13 |  | mr24b02, mr24i02, mr24i03 |
-| mr24b02 | Park | 6 | graphe : région 13 |  | mr24b01, mr24i01 |
-| mr24b04 | Football Pitch | 6 | graphe : région 13 |  |  |
-| mr24i01 | Magic Moves | 6 | graphe : région 13 |  | mr24b02 |
-| mr24i02 | Kool Kit | 6 | graphe : région 13 |  | mr24b01 |
-| mr24i03 | G-Mart | 6 | graphe : région 13 |  | mr24b01 |
-| mr25b01 | Main Street | 6 | graphe : région 14 |  | mr25b02, mr25b03, mr25i01, mr25i03 |
-| mr25b02 | Statue Square | 6 | graphe : région 14 |  | mr25b01 |
-| mr25b03 | Y-Junction | 6 | graphe : région 14 |  | mr25b01, mr25i02 |
-| mr25i01 | Magic Moves | 6 | graphe : région 14 |  | mr25b01 |
-| mr25i02 | Kool Kit | 6 | graphe : région 14 |  | mr25b03 |
-| mr25i03 | G-Mart | 6 | graphe : région 14 |  | mr25b01 |
-| mr26b01 | Entrance | 7 | graphe : région 15 |  | mr26b02, mr26b03, mr26i03 |
-| mr26b02 | Station | 7 | graphe : région 15 |  | mr26b01, mr26i01 |
-| mr26b03 | Scrapyard | 7 | graphe : région 15 |  | mr26b01, mr26i02 |
-| mr26i01 | Magic Moves | 7 | graphe : région 15 |  | mr26b02 |
-| mr26i02 | Kool Kit | 7 | graphe : région 15 |  | mr26b03 |
-| mr26i03 | G-Mart | 7 | graphe : région 15 |  | mr26b01 |
-| mr27b01 | Main Street | 9 | graphe : région 16 |  | mr27b02, mr27b03, mr27i03, mr88b01 |
-| mr27b02 | Back Alley | 9 | graphe : région 16 |  | mr27b01, mr27i02 |
-| mr27b03 | Side Street | 9 | graphe : région 16 |  | mr27b01, mr27i01 |
-| mr27i01 | Magic Moves | 9 | graphe : région 16 |  | mr27b03 |
-| mr27i02 | Kool Kit | 9 | graphe : région 16 |  | mr27b02 |
-| mr27i03 | G-Mart | 9 | graphe : région 16 |  | mr27b01 |
-| mr28b01 | Entrance | 10 | graphe : région 17 |  | mr28b02, mr28i02 |
-| mr28b02 | Gathering Place | 10 | graphe : région 17 |  | mr28b01, mr28i01 |
-| mr28i01 | Kool Kit | 10 | graphe : région 17 |  | mr28b02 |
-| mr28i02 | G-Mart | 10 | graphe : région 17 |  | mr28b01 |
-| mr29b04 | Hydra Stadium Entrance | 5 | graphe : région 18 |  | mr29b15, mr29i01 |
-| mr29b05 | Port Hydra | 5 | graphe : région 18 |  | mr29b11 |
-| mr29b11 | Route to Stadium | 5 | graphe : région 18 |  | mr29b05, mr29b12 |
-| mr29b12 | Route to Stadium | 5 | graphe : région 18 |  | mr29b11, mr29b13 |
-| mr29b13 | Route to Stadium | 5 | graphe : région 18 |  | mr29b12, mr29b14, mr29b15 |
-| mr29b14 | Route to Stadium | 5 | graphe : région 18 |  | mr29b13 |
-| mr29b15 | Route to Stadium | 5 | graphe : région 18 |  | mr29b04, mr29b13 |
-| mr29i01 | Hydra Stadium | 5 | graphe : région 18 |  | mr29b04 |
-| mr30b05 | Wildcat Stadium Entrance | 6 | graphe : région 19 |  | mr30b16, mr30i01 |
-| mr30b06 | Port Wildcat | 6 | graphe : région 19 |  | mr30b11 |
-| mr30b11 | Route to Stadium | 6 | graphe : région 19 |  | mr30b06, mr30b12, mr30b13 |
-| mr30b12 | Route to Stadium | 6 | graphe : région 19 |  | mr30b11, mr30b13 |
-| mr30b13 | Route to Stadium | 6 | graphe : région 19 |  | mr30b11, mr30b12, mr30b14, mr30b15 |
-| mr30b14 | Route to Stadium | 6 | graphe : région 19 |  | mr30b13 |
-| mr30b15 | Route to Stadium | 6 | graphe : région 19 |  | mr30b13, mr30b16 |
-| mr30b16 | Route to Stadium | 6 | graphe : région 19 |  | mr30b05, mr30b15 |
-| mr30i01 | Wildcat Stadium | 6 | graphe : région 19 |  | mr30b05 |
-| mr31b05 | Peacock Stadium Entrance | 7 | graphe : région 20 |  | mr31b16, mr31i01 |
-| mr31b06 | Port Peacock | 7 | graphe : région 20 |  | mr31b11 |
-| mr31b11 | Route to Stadium | 7 | graphe : région 20 |  | mr31b06, mr31b12 |
-| mr31b12 | Route to Stadium | 7 | graphe : région 20 |  | mr31b11, mr31b13 |
-| mr31b13 | Route to Stadium | 7 | graphe : région 20 |  | mr31b12, mr31b14 |
-| mr31b14 | Route to Stadium | 7 | graphe : région 20 |  | mr31b13, mr31b15 |
-| mr31b15 | Route to Stadium | 7 | graphe : région 20 |  | mr31b14, mr31b16 |
-| mr31b16 | Route to Stadium | 7 | graphe : région 20 |  | mr31b15 |
-| mr31i01 | Peacock Stadium | 7 | graphe : région 20 |  | mr31b05 |
-| mr32b06 | Condor Stadium Entrance | 8 | graphe : région 21 |  | mr32b07, mr32b11 |
-| mr32b07 | Port Condor | 8 | graphe : région 21 |  | mr32b06 |
-| mr32b11 | Condor Tower GF | 8 | graphe : région 21 |  | mr32b06, mr32b12 |
-| mr32b12 | Condor Tower 1F | 8 | graphe : région 21 |  | mr32b11, mr32b13 |
-| mr32b13 | Condor Tower 2F | 8 | graphe : région 21 |  | mr32b12, mr32b14, mr32b15 |
-| mr32b14 | Condor Tower 3F | 8 | graphe : région 21 |  | mr32b13, mr32b15 |
-| mr32b15 | Condor Tower 4F | 8 | graphe : région 21 |  | mr32b13, mr32b14, mr32b16 |
-| mr32b16 | Condor Tower 5F | 8 | graphe : région 21 |  | mr32b15, mr32b17 |
-| mr32b17 | Condor Tower 6F | 8 | graphe : région 21 |  | mr32b16, mr32i01 |
-| mr32i01 | Condor Stadium | 8 | graphe : région 21 |  | mr32b17 |
-| mr33b07 | Turtle Stadium Entrance | 9 | graphe : région 22 |  | mr33i01 |
-| mr33b08 | Port Turtle | 9 | graphe : région 22 |  | mr33b13 |
-| mr33b11 | Route to Stadium | 9 | graphe : région 22 |  | mr33b12, mr33b15 |
-| mr33b12 | Route to Stadium | 9 | graphe : région 22 |  | mr33b11, mr33b13, mr33b15 |
-| mr33b13 | Route to Stadium | 9 | graphe : région 22 |  | mr33b08, mr33b12, mr33b14 |
-| mr33b14 | Route to Stadium | 9 | graphe : région 22 |  | mr33b13, mr33b16 |
-| mr33b15 | Route to Stadium | 9 | graphe : région 22 |  | mr33b11, mr33b12, mr33b16, mr33b17 |
-| mr33b16 | Route to Stadium | 9 | graphe : région 22 |  | mr33b14, mr33b15 |
-| mr33b17 | Route to Stadium | 9 | graphe : région 22 |  | mr33b15, mr33b18 |
-| mr33b18 | Route to Stadium | 9 | graphe : région 22 |  | mr33b17, mr33b19 |
-| mr33b19 | Route to Stadium | 9 | graphe : région 22 |  | mr33b18, mr33b20 |
-| mr33b20 | Route to Stadium | 9 | graphe : région 22 |  | mr33b19 |
-| mr33i01 | Turtle Stadium | 9 | graphe : région 22 |  | mr33b07 |
-| mr34b01 | Mt Magnitude Entrance | après la fin | voisin | eve36131626, eve36155826 | mr34b11 |
-| mr34b11 | Mt Magnitude | après la fin | voisin | eve36131626, eve36155826 | mr34b01, mr34b12 |
-| mr34b12 | Mt Magnitude | après la fin | voisin | eve36131626, eve36155826 | mr34b11, mr34b13 |
-| mr34b13 | Mt Magnitude | après la fin | voisin | eve36131626, eve36155826 | mr34b12, mr34b14, mr34b15 |
-| mr34b14 | Mt Magnitude | après la fin | voisin | eve36131626, eve36155826 | mr34b13 |
-| mr34b15 | Mt Magnitude | après la fin | voisin | eve36131626, eve36155826 | mr34b13, mr34b16 |
-| mr34b16 | Mt Magnitude | après la fin | voisin | eve36131626, eve36155826 | mr34b15, mr34b17, mr34b19 |
-| mr34b17 | Mt Magnitude | après la fin | voisin | eve36131626, eve36155826 | mr34b16, mr34b18 |
-| mr34b18 | Mt Magnitude | après la fin | voisin | eve36131626, eve36155826 | mr34b17, mr88i11 |
-| mr34b19 | Mt Magnitude | après la fin | voisin | eve36131626, eve36155826 | mr34b16, mr34b20 |
-| mr34b20 | Mt Magnitude | après la fin | voisin | eve36131626, eve36155826 | mr34b19, mr88i10 |
+| mr22i05 | Training Facility Reception | 5 | graphe : point 233 |  | mr22b01 |
+| mr23b01 | Fountain Street | 5 | graphe : point 253 |  | mr23b02, mr23i01 |
+| mr23b02 | Empty Plot | 5 | graphe : point 253 |  | mr23b01, mr23i02 |
+| mr23i01 | Magic Moves & Kool Kit | 5 | graphe : point 253 |  | mr23b01 |
+| mr23i02 | G-Mart | 5 | graphe : point 253 |  | mr23b02 |
+| mr24b01 | Main Street | 8 | graphe : point 274 |  | mr24b02, mr24i02, mr24i03 |
+| mr24b02 | Park | 8 | graphe : point 274 |  | mr24b01, mr24i01 |
+| mr24b04 | Football Pitch | 8 | graphe : point 276 |  |  |
+| mr24i01 | Magic Moves | 8 | graphe : point 274 |  | mr24b02 |
+| mr24i02 | Kool Kit | 8 | graphe : point 274 |  | mr24b01 |
+| mr24i03 | G-Mart | 8 | graphe : point 274 |  | mr24b01 |
+| mr25b01 | Main Street | 6 | graphe : point 295 |  | mr25b02, mr25b03, mr25i01, mr25i03 |
+| mr25b02 | Statue Square | 6 | graphe : point 295 |  | mr25b01 |
+| mr25b03 | Y-Junction | 6 | graphe : point 295 |  | mr25b01, mr25i02 |
+| mr25i01 | Magic Moves | 6 | graphe : point 295 |  | mr25b01 |
+| mr25i02 | Kool Kit | 6 | graphe : point 295 |  | mr25b03 |
+| mr25i03 | G-Mart | 6 | graphe : point 295 |  | mr25b01 |
+| mr26b01 | Entrance | 7 | graphe : point 316 |  | mr26b02, mr26b03, mr26i03 |
+| mr26b02 | Station | 7 | graphe : point 316 |  | mr26b01, mr26i01 |
+| mr26b03 | Scrapyard | 7 | graphe : point 316 |  | mr26b01, mr26i02 |
+| mr26i01 | Magic Moves | 7 | graphe : point 316 |  | mr26b02 |
+| mr26i02 | Kool Kit | 7 | graphe : point 316 |  | mr26b03 |
+| mr26i03 | G-Mart | 7 | graphe : point 316 |  | mr26b01 |
+| mr27b01 | Main Street | 9 | graphe : point 337 |  | mr27b02, mr27b03, mr27i03, mr88b01 |
+| mr27b02 | Back Alley | 9 | graphe : point 337 |  | mr27b01, mr27i02 |
+| mr27b03 | Side Street | 9 | graphe : point 337 |  | mr27b01, mr27i01 |
+| mr27i01 | Magic Moves | 9 | graphe : point 337 |  | mr27b03 |
+| mr27i02 | Kool Kit | 9 | graphe : point 337 |  | mr27b02 |
+| mr27i03 | G-Mart | 9 | graphe : point 337 |  | mr27b01 |
+| mr28b01 | Entrance | 10 | graphe : point 358 |  | mr28b02, mr28i02 |
+| mr28b02 | Gathering Place | 10 | graphe : point 358 |  | mr28b01, mr28i01 |
+| mr28i01 | Kool Kit | 10 | graphe : point 358 |  | mr28b02 |
+| mr28i02 | G-Mart | 10 | graphe : point 358 |  | mr28b01 |
+| mr29b04 | Hydra Stadium Entrance | 5 | graphe : point 379 |  | mr29b15, mr29i01 |
+| mr29b05 | Port Hydra | 5 | graphe : point 379 |  | mr29b11 |
+| mr29b11 | Route to Stadium | 5 | graphe : point 379 |  | mr29b05, mr29b12 |
+| mr29b12 | Route to Stadium | 5 | graphe : point 379 |  | mr29b11, mr29b13 |
+| mr29b13 | Route to Stadium | 5 | graphe : point 379 |  | mr29b12, mr29b14, mr29b15 |
+| mr29b14 | Route to Stadium | 5 | graphe : point 379 |  | mr29b13 |
+| mr29b15 | Route to Stadium | 5 | graphe : point 379 |  | mr29b04, mr29b13 |
+| mr29i01 | Hydra Stadium | 5 | graphe : point 379 |  | mr29b04 |
+| mr30b05 | Wildcat Stadium Entrance | 6 | graphe : point 400 |  | mr30b16, mr30i01 |
+| mr30b06 | Port Wildcat | 6 | graphe : point 400 |  | mr30b11 |
+| mr30b11 | Route to Stadium | 6 | graphe : point 400 |  | mr30b06, mr30b12, mr30b13 |
+| mr30b12 | Route to Stadium | 6 | graphe : point 400 |  | mr30b11, mr30b13 |
+| mr30b13 | Route to Stadium | 6 | graphe : point 400 |  | mr30b11, mr30b12, mr30b14, mr30b15 |
+| mr30b14 | Route to Stadium | 6 | graphe : point 400 |  | mr30b13 |
+| mr30b15 | Route to Stadium | 6 | graphe : point 400 |  | mr30b13, mr30b16 |
+| mr30b16 | Route to Stadium | 6 | graphe : point 400 |  | mr30b05, mr30b15 |
+| mr30i01 | Wildcat Stadium | 6 | graphe : point 400 |  | mr30b05 |
+| mr31b05 | Peacock Stadium Entrance | 7 | graphe : point 423 |  | mr31b16, mr31i01 |
+| mr31b06 | Port Peacock | 7 | graphe : point 421 |  | mr31b11 |
+| mr31b11 | Route to Stadium | 7 | graphe : point 421 |  | mr31b06, mr31b12 |
+| mr31b12 | Route to Stadium | 7 | graphe : point 421 |  | mr31b11, mr31b13 |
+| mr31b13 | Route to Stadium | 7 | graphe : point 421 |  | mr31b12, mr31b14 |
+| mr31b14 | Route to Stadium | 7 | graphe : point 421 |  | mr31b13, mr31b15 |
+| mr31b15 | Route to Stadium | 7 | graphe : point 421 |  | mr31b14, mr31b16 |
+| mr31b16 | Route to Stadium | 7 | graphe : point 421 |  | mr31b15 |
+| mr31i01 | Peacock Stadium | 7 | graphe : point 423 |  | mr31b05 |
+| mr32b06 | Condor Stadium Entrance | 8 | graphe : point 442 |  | mr32b07, mr32b11 |
+| mr32b07 | Port Condor | 8 | graphe : point 442 |  | mr32b06 |
+| mr32b11 | Condor Tower GF | 8 | graphe : point 442 |  | mr32b06, mr32b12 |
+| mr32b12 | Condor Tower 1F | 8 | graphe : point 442 |  | mr32b11, mr32b13 |
+| mr32b13 | Condor Tower 2F | 8 | graphe : point 442 |  | mr32b12, mr32b14, mr32b15 |
+| mr32b14 | Condor Tower 3F | 8 | graphe : point 442 |  | mr32b13, mr32b15 |
+| mr32b15 | Condor Tower 4F | 8 | graphe : point 442 |  | mr32b13, mr32b14, mr32b16 |
+| mr32b16 | Condor Tower 5F | 8 | graphe : point 442 |  | mr32b15, mr32b17 |
+| mr32b17 | Condor Tower 6F | 8 | graphe : point 442 |  | mr32b16, mr32i01 |
+| mr32i01 | Condor Stadium | 8 | graphe : point 442 |  | mr32b17 |
+| mr33b07 | Turtle Stadium Entrance | 9 | graphe : point 465 |  | mr33i01 |
+| mr33b08 | Port Turtle | 9 | graphe : point 463 |  | mr33b13 |
+| mr33b11 | Route to Stadium | 9 | graphe : point 463 |  | mr33b12, mr33b15 |
+| mr33b12 | Route to Stadium | 9 | graphe : point 463 |  | mr33b11, mr33b13, mr33b15 |
+| mr33b13 | Route to Stadium | 9 | graphe : point 463 |  | mr33b08, mr33b12, mr33b14 |
+| mr33b14 | Route to Stadium | 9 | graphe : point 463 |  | mr33b13, mr33b16 |
+| mr33b15 | Route to Stadium | 9 | graphe : point 463 |  | mr33b11, mr33b12, mr33b16, mr33b17 |
+| mr33b16 | Route to Stadium | 9 | graphe : point 463 |  | mr33b14, mr33b15 |
+| mr33b17 | Route to Stadium | 9 | graphe : point 463 |  | mr33b15, mr33b18 |
+| mr33b18 | Route to Stadium | 9 | graphe : point 463 |  | mr33b17, mr33b19 |
+| mr33b19 | Route to Stadium | 9 | graphe : point 463 |  | mr33b18, mr33b20 |
+| mr33b20 | Route to Stadium | 9 | graphe : point 463 |  | mr33b19 |
+| mr33i01 | Turtle Stadium | 9 | graphe : point 465 |  | mr33b07 |
+| mr34b01 | Mt Magnitude Entrance | après la fin | graphe : point 224 |  | mr34b11 |
+| mr34b11 | Mt Magnitude | après la fin | graphe : point 224 |  | mr34b01, mr34b12 |
+| mr34b12 | Mt Magnitude | après la fin | graphe : point 224 |  | mr34b11, mr34b13 |
+| mr34b13 | Mt Magnitude | après la fin | graphe : point 224 |  | mr34b12, mr34b14, mr34b15 |
+| mr34b14 | Mt Magnitude | après la fin | graphe : point 224 |  | mr34b13 |
+| mr34b15 | Mt Magnitude | après la fin | graphe : point 224 |  | mr34b13, mr34b16 |
+| mr34b16 | Mt Magnitude | après la fin | graphe : point 224 |  | mr34b15, mr34b17, mr34b19 |
+| mr34b17 | Mt Magnitude | après la fin | graphe : point 224 |  | mr34b16, mr34b18 |
+| mr34b18 | Mt Magnitude | après la fin | graphe : point 224 |  | mr34b17, mr88i11 |
+| mr34b19 | Mt Magnitude | après la fin | graphe : point 224 |  | mr34b16, mr34b20 |
+| mr34b20 | Mt Magnitude | après la fin | graphe : point 224 |  | mr34b19, mr88i10 |
 | mr34b21 | Mt Magnitude | après la fin | voisin |  | mr34b15, mr34i01 |
 | mr34i01 | Legendary Land | après la fin | cité |  | mr34b21 |
 | mr35b01 | Ogre Stadium Entrance | après la fin | cité |  | mr35b12, mr35i02 |
 | mr35b11 | Underground Passage | après la fin | voisin |  | mr35b12, mr88b40 |
 | mr35b12 | Sewer | après la fin | voisin |  | mr35b01, mr35b11 |
 | mr35i01 |  | ? | inconnu |  | mr35b01 |
-| mr88b01 | Zoolan’s Mansion | 9 | graphe : région 16 |  | mr27b01, mr88i01 |
+| mr88b01 | Zoolan’s Mansion | 9 | graphe : point 337 |  | mr27b01, mr88i01 |
 | mr88b02 | ??? | 1 | cité |  | mr88b03 |
 | mr88b03 | ??? | 10 | cité |  | mr88b02 |
 | mr88b40 | Future - Residential Area | après la fin | voisin |  | mr35b11, mr88b41 |
 | mr88b41 | Future - Street | 1 | vu en jeu |  | mr88b40, mr88b42 |
 | mr88b42 | Future - Laboratory | après la fin | voisin |  | mr88b41 |
 | mr88b51 | New River Bank | prologue | cité |  |  |
-| mr88i01 | Mansion Hallway | 9 | graphe : région 16 |  | mr88b01, mr88i08, mr88i09 |
-| mr88i02 | Mansion Side Room | 9 | graphe : région 16 |  | mr88i09 |
-| mr88i08 | Mansion Hallway | 9 | graphe : région 16 |  | mr88i01 |
-| mr88i09 | Mansion Hallway | 9 | graphe : région 16 |  | mr88i01, mr88i02 |
-| mr88i10 | Celestial Garden | après la fin | cité | eve36131626, eve36155826 | mr34b20 |
-| mr88i11 | Demonic Gate | après la fin | cité | eve36131626, eve36155826 | mr34b18 |
+| mr88i01 | Mansion Hallway | 9 | graphe : point 337 |  | mr88b01, mr88i08, mr88i09 |
+| mr88i02 | Mansion Side Room | 9 | graphe : point 337 |  | mr88i09 |
+| mr88i08 | Mansion Hallway | 9 | graphe : point 337 |  | mr88i01 |
+| mr88i09 | Mansion Hallway | 9 | graphe : point 337 |  | mr88i01, mr88i02 |
+| mr88i10 | Celestial Garden | après la fin | graphe : point 224 |  | mr34b20 |
+| mr88i11 | Demonic Gate | après la fin | graphe : point 224 |  | mr34b18 |
 | mr88i21 | Training Facility | 1 | cité |  | mr21b04 |
 | mr88i22 | Revolutionaries’ Forum | 4 | cité |  | mr21b04 |
 | mr88i23 | Prof. Killard’s Lab | après la fin | cité |  | mr88b42 |
 | mr88i24 | Canon’s House | ? | inconnu |  | mr88b40 |
 | mr88i99 | Italy - Hospital | 8 | cité |  |  |
-| mr99i03 | Inazuma Bus | 4 | cité |  | mr00b01 |
+| mr99i03 | Inazuma Bus | 4 | cité | eve36131626 | mr00b01 |
 
 ## Boutiques
 
