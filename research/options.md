@@ -1,7 +1,7 @@
 # Options du monde (#16)
 
-La liste est celle d'IE1 / IE2, mêmes noms (D21, validée par l'utilisateur le 2026-12-12). Ce tableau dit où en est
-chacune ; les détails de chaque option sont **à valider** au moment de son issue.
+La liste est celle d'IE1 / IE2, mêmes noms (D21). **Liste finale de la première version validée par l'utilisateur le
+2026-12-22** (D47). Ce tableau dit où en est chacune.
 
 | Option / fonction | État | Ce qu'il faut pour IE3 |
 |---|---|---|
@@ -15,6 +15,6 @@ chacune ; les détails de chaque option sont **à valider** au moment de son iss
 | `friendly_match_extra_teams` | fait (D41), essayé avec le client (C94) | – |
 | `challenge_wins` | fait (D36), essayé avec le client (C94) | – |
 | `recruits` + `special_recruits` | fait (D37, D40), essayé avec le client (C94) | un capitaine recruté pas vu |
-| Coffres et boutiques qui annoncent l'objet | codé (D38), pas encore essayé avec le client | ouvrir un coffre en jeu (C86) ; boutiques : liste dans le journal du client |
-| Fin d'après-jeu (`goal: team_ogre`) | codée (#89), pas vue en jeu | battre Team Ogre au ch. 11, *Team Ogre Attacks!* seulement (C90, D43) |
-| `story_techniques` | laissée de côté (D46) | à refaire si l'utilisateur la demande |
+| Coffres et boutiques qui annoncent l'objet | fait (D38), essayé avec le client (C94) | boutiques : liste dans le journal du client |
+| Fin d'après-jeu (`goal: team_ogre`) | fait (#89), jouée jusqu'à l'objectif avec le client (C94) | *Team Ogre Attacks!* seulement (C90, D43) |
+| `story_techniques` | laissée de côté (D46, D47) | à refaire si l'utilisateur la demande |

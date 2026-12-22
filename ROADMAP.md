@@ -15,14 +15,13 @@ tested, not with a date.
 
 ## Scope of v1.0
 
-Not decided yet. The feasibility study (milestone M1) proposes it and the owner validates it. The aim is **the same
-features as the first two worlds**: chests, story matches, chapter ends and story gifts as locations; key items as
+Validated by the owner: **the same features as the first two worlds**: chests, story matches, chapter ends and story gifts as locations; key items as
 progression; goals (end of the story, a chosen chapter, post-game routes); Progressive Chapters, friendly matches and
 grades, challenge wins, recruits, shop checks, experience multiplier, DeathLink; chests and shops that name the
 Archipelago item; a `.apie3` launch file; a PopTracker pack.
 
-Open questions for M1: does BizHawk's 3DS core run the game with readable, stable memory and a working Lua remote
-(#18), and how is the Level-5 `archive_op.fa` read (#4)? *Lightning Bolt* and *Bomb Blast* may be added later.
+The three European games are supported: *Team Ogre Attacks!*, *Lightning Bolt* and *Bomb Blast*. The techniques given by
+the story are left out of this version.
 
 ## Milestones
 
