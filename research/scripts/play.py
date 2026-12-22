@@ -293,8 +293,8 @@ def main_map_exits() -> dict[str, list[tuple[float, float]]]:
     return out
 
 
-BUS_STEP = 30_000
-"""À partir de cette étape, le passage vers la carte générale propose aussi le bus de l'équipe (vu à 30200)."""
+BUS_STEP = 21_850
+"""À partir de cette étape, le passage vers la carte générale propose aussi le bus de l’équipe (vu à 21850)."""
 
 
 DEAD_EXITS = {("mr01b07", (23.5, 5.0)), ("mr22b02", (8.840087890625, -17.080078125)), ("mr22b02", (35.5, -17.080078125))}
