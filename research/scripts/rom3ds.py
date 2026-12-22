@@ -20,20 +20,25 @@ from typing import Self
 
 from ctr import Cartridge
 from level5 import ArchiveFile, b123_header_size, read_b123
-from paths import ROMS
+from paths import RESEARCH_DIR, ROMS
 from ssd import read_pack, read_raw_pack
 
 ARCHIVE = "/archive_op.fa"
 GAME = "inazuma3_ogre/data_iz"
 LANGS = ("en", "fr", "de")
+OTHER_RELEASES = {"bomb": ("ie3_bomb_eu.3ds", "/archive_bp.fa"), "bolt": ("ie3_bolt_eu.3ds", "/archive_sp.fa")}
+"""*Bomb Blast* et *Lightning Bolt* : copie de Claude, archive. Leurs données sont dans `inazuma3/` (C91)."""
+OTHER_GAME = "inazuma3/data_iz"
+OTHER_PACKS = {"mr": "mr_sb", "mrobj": "mrobj_sb"}
 
 
 class Game:
     """La cartouche 3DS et son archive ; `get("logic/item.dat", "en")` lit `en/inazuma3_ogre/data_iz/logic/item.dat`."""
 
-    def __init__(self, path: Path | str = ROMS["ogre3ds"]) -> None:
+    def __init__(self, path: Path | str = ROMS["ogre3ds"], archive: str = ARCHIVE) -> None:
         self.cart = Cartridge(path)
-        self._archive = self.cart.files()[ARCHIVE]
+        self.archive = archive
+        self._archive = self.cart.files()[archive]
 
     def close(self) -> None:
         self.cart.close()
@@ -46,8 +51,8 @@ class Game:
 
     @cached_property
     def files(self) -> dict[str, ArchiveFile]:
-        start = self.cart.read_file(ARCHIVE, 0, 0x48)
-        return read_b123(self.cart.read_file(ARCHIVE, 0, b123_header_size(start)))
+        start = self.cart.read_file(self.archive, 0, 0x48)
+        return read_b123(self.cart.read_file(self.archive, 0, b123_header_size(start)))
 
     def raw(self, path: str) -> bytes:
         """Un fichier de l'archive, par son chemin complet."""
@@ -66,6 +71,21 @@ class Game:
             return read_pack(header, body)
         except TypeError:  # « This isn't a LZ10-compressed file. »
             return read_raw_pack(header, body)
+
+
+class OtherGame(Game):
+    """*Bomb Blast* (`bomb`) ou *Lightning Bolt* (`bolt`), lus avec les chemins de *Team Ogre Attacks!* :
+    `extract_rom_data.Rom` marche tel quel."""
+
+    def __init__(self, release: str) -> None:
+        name, archive = OTHER_RELEASES[release]
+        super().__init__(RESEARCH_DIR / name, archive)
+
+    def raw(self, path: str) -> bytes:
+        path = path.replace(GAME, OTHER_GAME)
+        for name, other in OTHER_PACKS.items():
+            path = path.replace(f"script/{name}.pk", f"script/{other}.pk")
+        return super().raw(path)
 
 
 def main(argv: list[str]) -> None:

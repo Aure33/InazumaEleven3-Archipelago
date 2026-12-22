@@ -5,6 +5,8 @@ This file lists the notable changes to the world. Versions follow `world_version
 
 ## Unreleased
 
+- *Bomb Blast* and *Lightning Bolt*: the client now knows their own chests, shops and captains. Before, the wrong item
+  could be taken back from 61 chests, and 8 chests and some shop goods could never be checked. Not tried in game yet.
 - Option **Goal**: `team_ogre` asks for the match against Team Ogre after the story, only in *Team Ogre Attacks!*. The
   default stays the end of a chapter. Not tried in game yet.
 - PopTracker pack: each chest is now at its place on the map of its room. The maps are grey boxes in the released pack;

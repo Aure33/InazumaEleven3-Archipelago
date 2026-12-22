@@ -13,7 +13,7 @@ from collections.abc import Collection
 from typing import NamedTuple
 
 from . import ram
-from .location_data import CHEST_POSITIONS, CHESTS
+from .location_data import CHESTS
 
 NEAR = 8.0
 """The text is set from this distance on, in map units: more than a second of walking before the chest can be opened."""
@@ -22,8 +22,6 @@ LINE = 34
 GROUND = 1.18
 """Height of the point the camera aims at (C30)."""
 
-CHEST_PLACES = {data.number: (data.map, *CHEST_POSITIONS[data.number]) for data in CHESTS
-                if data.number in CHEST_POSITIONS}
 CHEST_CHAPTERS = {data.number: data.chapter for data in CHESTS}
 
 
@@ -49,13 +47,14 @@ def player_position(eye: bytes, view: bytes) -> tuple[float, float] | None:
 
 
 def chest_in_reach(map_code: str, position: tuple[float, float], opened: bytes, chapter: int,
-                   chests: Collection[int]) -> int | None:
-    """The nearest closed chest of `chests` on this map, there since this chapter or before, within NEAR."""
+                   chests: Collection[int], places: dict[int, tuple[str, float, float]]) -> int | None:
+    """The nearest closed chest of `chests` on this map, there since this chapter or before, within NEAR; `places` are
+    those of the release (releases.py)."""
     best, nearest = None, NEAR
     for number in chests:
-        if number not in CHEST_PLACES or CHEST_CHAPTERS[number] > chapter or opened[number // 8] >> (number % 8) & 1:
+        if number not in places or CHEST_CHAPTERS[number] > chapter or opened[number // 8] >> (number % 8) & 1:
             continue
-        room, x, z = CHEST_PLACES[number]
+        room, x, z = places[number]
         distance = math.dist((x, z), position)
         if room == map_code and distance < nearest:
             best, nearest = number, distance

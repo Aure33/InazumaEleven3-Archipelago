@@ -7,8 +7,8 @@
 The contents of the treasure chests, the story matches, the chapter completions and the gifts of the story are
 checks. The original items of the chests are shuffled into the multiworld, as are the White boots, Big Bang, Jet
 Stream and the pendant given by the story (the game gives them, then the client takes them back: keep it running).
-The quest items given by the story, and the Inazuma National kit, stay with you. The world is made for the European 3DS release *Team Ogre Attacks!*;
-*Bomb Blast* and *Lightning Bolt* are planned (they share the same game program).
+The quest items given by the story, and the Inazuma National kit, stay with you. The world is for the European 3DS releases: *Team Ogre
+Attacks!*, *Bomb Blast* and *Lightning Bolt*.
 
 Chests that only appear after the end of the story, or in regions whose opening is not understood yet, are not
 locations yet.
@@ -49,6 +49,16 @@ While the client is connected, a chest says which item it really holds and for w
   middle of chapter 3 on): choose a player, pay in Friendship Points, then find the player on the map. The players the
   story gives you do not count. **Special Recruits** adds a check for each of three captains: Dolph Hensen, Bilal Kalil
   and Changsu Choi, recruited from their team with the machine of the dormitory.
+
+## Does it matter which release I play?
+
+No: *Team Ogre Attacks!*, *Bomb Blast* and *Lightning Bolt* have the same checks, and the client recognises yours. The names
+of the checks come from *Team Ogre Attacks!*, so with the other two:
+
+- a chest or a shop good may be named after another item than the one you see. In a shop, the client lists the goods to buy
+  under the names your game shows;
+- 8 chests do not exist: their checks are sent by themselves during their chapter;
+- the goal **team_ogre** cannot be reached.
 
 ## What is the goal?
 
