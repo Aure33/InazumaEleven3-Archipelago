@@ -24,6 +24,10 @@ FRIENDLY_ID_BASE = 8_000
 locations are 100 (grade A) and 200 (grade S) further."""
 CHALLENGE_ID_BASE = 7_000
 """A challenge wins tier's location ID is CHALLENGE_ID_BASE + the number of wins."""
+RECRUIT_ID_BASE = 7_300
+"""A recruit tier's location ID is RECRUIT_ID_BASE + its number of players, as in the first two games."""
+SPECIAL_RECRUIT_ID_BASE = 30_000
+"""A special recruit's location ID is SPECIAL_RECRUIT_ID_BASE + the player's number."""
 SHOP_ID_BASE = 12_000
 """A shop good's location ID is SHOP_ID_BASE + 10 x its shop number + its rank, cheapest first."""
 LAST_CHAPTER = 10
@@ -125,6 +129,53 @@ def included_challenges(goal: int, tiers: int) -> dict[str, int]:
     return dict(list(CHALLENGES.items())[:tiers]) if goal >= CHALLENGE_CHAPTER else {}
 
 
+STORY_ROSTER = frozenset({1, 2, 3, 5, 9, 10, 11, 22, 23, 133, 1017, 1170, 1182, 1204, 1223, 1274, 1719, 1720, 1721,
+                          1722, 1723, 1724, 2129})
+"""Player records the story itself brings to the team: the 22 of chapter 1 and Direm Ederi (chapter 3) (C85)."""
+RECRUIT_TIERS = {1: 4, 2: 4, 3: 4, 5: 4, 8: 4, 10: 4, 15: 7, 20: 8, 25: 10, 30: 10}
+"""Players recruited -> chapter. The Connection System opens in chapter 3 with Direm; the chapters come from the players
+its map holds by then without any team level, and whose meeting place is open (D37, D40)."""
+RECRUITS_FOR_SURE = 20
+"""More players than this take capsules or beaten teams, not read as exactly: nothing needed is placed there."""
+RECRUITS: dict[str, int] = {f"Recruit {players} Player{'s' if players > 1 else ''}": players for players in RECRUIT_TIERS}
+
+
+def players_recruited(roster: bytes) -> int:
+    """Players who joined the team, the story's own left out."""
+    story = sum(1 << record for record in STORY_ROSTER)
+    return (int.from_bytes(roster, "little") & ~story).bit_count()
+
+
+def included_recruits(goal: int, tiers: int) -> dict[str, int]:
+    """Name -> chapter of the first `tiers` tiers, those reachable before the goal."""
+    return {name: RECRUIT_TIERS[players] for name, players in list(RECRUITS.items())[:tiers]
+            if RECRUIT_TIERS[players] <= goal}
+
+
+class SpecialRecruit(NamedTuple):
+    player: int
+    record: int
+    """The player's record, his bit in the roster table."""
+    chapter: int
+
+
+SPECIAL_RECRUITS: dict[str, SpecialRecruit] = {
+    "Recruit Dolph Hensen": SpecialRecruit(3029, 1742, 6),
+    "Recruit Bilal Kalil": SpecialRecruit(3043, 1752, 6),
+    "Recruit Changsu Choi": SpecialRecruit(3070, 1775, 6),
+}
+"""The captains of Big Waves, Desert Lions and Fire Dragon, objectives of the Connection Map. Their teams can be recruited
+from chapter 5 on; same chapter as their friendly matches (D37)."""
+
+
+def in_roster(roster: bytes, record: int) -> bool:
+    return record // 8 < len(roster) and roster[record // 8] >> (record % 8) & 1 == 1
+
+
+def included_special_recruits(goal: int, wanted: bool) -> dict[str, SpecialRecruit]:
+    return {name: data for name, data in SPECIAL_RECRUITS.items() if wanted and data.chapter <= goal}
+
+
 LOCATION_NAME_TO_ID: dict[str, int] = {
     **{data.name: CHEST_ID_BASE + data.number for data in CHESTS},
     **{chapter_name(chapter): CHAPTER_ID_BASE + chapter for chapter in range(1, LAST_CHAPTER)},
@@ -132,6 +183,8 @@ LOCATION_NAME_TO_ID: dict[str, int] = {
     **{data.name: GIFT_ID_BASE + data.number for data in STORY_GIFTS},
     **FRIENDLY_IDS,
     **{name: CHALLENGE_ID_BASE + wins for name, wins in CHALLENGES.items()},
+    **{name: RECRUIT_ID_BASE + players for name, players in RECRUITS.items()},
+    **{name: SPECIAL_RECRUIT_ID_BASE + data.player for name, data in SPECIAL_RECRUITS.items()},
     **{name: shop_location_id(good) for name, good in SHOP_GOODS.items()},
 }
 
@@ -143,6 +196,8 @@ LOCATION_NAME_GROUPS: dict[str, set[str]] = {
     "Friendly Matches": {name for name, check in FRIENDLY_CHECKS.items() if not check.grade},
     "Friendly Match Grades": {name for name, check in FRIENDLY_CHECKS.items() if check.grade},
     "Challenges": set(CHALLENGES),
+    "Recruits": set(RECRUITS),
+    "Special Recruits": set(SPECIAL_RECRUITS),
     "Shops": set(SHOP_GOODS),
 }
 
@@ -197,6 +252,10 @@ def create_all_locations(world: InazumaEleven3World) -> None:
         add(name, check.chapter, LOCATION_NAME_TO_ID[name])
     for name in included_challenges(goal, world.options.challenge_wins.value):
         add(name, CHALLENGE_CHAPTER, LOCATION_NAME_TO_ID[name])
+    for name, chapter in included_recruits(goal, world.options.recruits.value).items():
+        add(name, chapter, LOCATION_NAME_TO_ID[name])
+    for name, data in included_special_recruits(goal, bool(world.options.special_recruits)).items():
+        add(name, data.chapter, LOCATION_NAME_TO_ID[name])
     for name, good in included_shop_goods(goal, world.options.shop_checks.value).items():
         add(name, good.chapter, LOCATION_NAME_TO_ID[name])
     for chapter in included_chapter_ends(goal):
