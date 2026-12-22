@@ -29,8 +29,31 @@ Parcours 0 :
 | 12 | Queen’s Knights | **après la fin** (`32110100`) |
 | 13 à 18 | The Empire, Unicorn, Orpheus, The Kingdom, Little Gigantes, Team Zoolan | après la fin, en battant la précédente (hypothèse) |
 
-Parcours 1 : Farm, Otaku, Shuriken, Umbrella, Mary Times, Wild (cases 1 à 6) ; Brainwashing, Alpine, Occult, Cloister
-Divinity, Royal Academy, Fauxshore, Kirkwood (cases 9 à 15). Cartes et chapitres des capitaines : à lire.
+Parcours 1, « Exhibition Route » (C88) : chaque capitaine attend sur sa carte dès l'étape 21100 et accepte sans condition ; le
+battre inscrit son équipe au parcours et ouvre parfois un endroit de la carte générale (C87). Un robot devant la salle du
+club de Raimon (`mr19b01`) montre l'avancée et permet de rejouer.
+
+| Case | Équipe | Carte du capitaine | Pour y aller | Le battre ouvre |
+|---|---|---|---|---|
+| 1 | Farm | `mr02b12` | – | |
+| 2 | Otaku | `mr13b02` Naniwa Land | *Map of Naniwa Land* | gare d'Inazuma |
+| 3 | Shuriken | `mr02b07` | à pied | Umbrella |
+| 4 | Umbrella | `mr08b01` | battre Shuriken | |
+| 5 | Mary Times | `mr15b01` | *Map of Okinawa* | Ehime |
+| 6 | Wild | `mr12b03` | battre Mary Times | |
+| 9 | Brainwashing | `mr20b05` | – | Hokkaido |
+| 10 | Alpine | `mr10b01` | battre Brainwashing | |
+| 11 | Occult | `mr09b02` | *Map of Nara* | Kyoto |
+| 12 | Cloister Divinity | `mr11b02` | battre Occult | Royal Academy |
+| 13 | Royal Academy | `mr03i01` | battre Cloister | |
+| 14 | Fauxshore | `mr14b01` | *Map of Fukuoka* | forêt du Fuji |
+| 15 | Kirkwood | `mr16b40` | battre Fauxshore | laboratoire |
+
+Le parcours 2 se joue auprès du robot sous Raimon (`mr07i01`, dès 21100). Récompenses utiles : *Gym key* (parcours 0, après Adv.
+Neo National), *Laboratory key* (parcours 1, après Kirkwood).
+
+Cases du parcours 1 : Farm, Otaku, Shuriken, Umbrella, Mary Times, Wild (cases 1 à 6) ; Brainwashing, Alpine, Occult, Cloister
+Divinity, Royal Academy, Fauxshore, Kirkwood (cases 9 à 15).
 
 Parcours 2 : Team D (case 1, scène `32061730`, ch. 6), puis, avec le ticket de l'équipe : Royal Academy Rdx. (2), Zeus (3),
 Fallen Zeus (4), Gemini Storm (7), Epsilon (8), Advanced Epsilon (9), The Genesis (10), Team Ogre (11, ticket utile à

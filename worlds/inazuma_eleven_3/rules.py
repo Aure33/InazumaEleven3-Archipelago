@@ -33,9 +33,12 @@ def set_all_rules(world: InazumaEleven3World) -> None:
         if good.region_maps:
             world.set_rule(location, HasAny(*good.region_maps))
     for name, check in included_friendlies(world.options.goal_chapter.value, bool(world.options.friendly_matches),
-                                           world.options.friendly_match_grades.value).items():
+                                           world.options.friendly_match_grades.value,
+                                           bool(world.options.friendly_match_extra_teams)).items():
         if friendly_holds_nothing_needed(check):
             world.get_location(name).item_rule = lambda item: not item.advancement
+        if check.team.region_map:
+            world.set_rule(world.get_location(name), Has(check.team.region_map))
     for name in included_recruits(world.options.goal_chapter.value, world.options.recruits.value):
         if RECRUITS[name] > RECRUITS_FOR_SURE:
             world.get_location(name).item_rule = lambda item: not item.advancement

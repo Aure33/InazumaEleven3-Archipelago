@@ -20,7 +20,7 @@ MATCH_ID_BASE = 5_000
 GIFT_ID_BASE = 6_000
 """A story gift's location ID is GIFT_ID_BASE + its number (location_data.GiftData)."""
 FRIENDLY_ID_BASE = 8_000
-"""A friendly match win's location ID is FRIENDLY_ID_BASE + the team's place on the Extra Competition Route; its grade
+"""A friendly match win's location ID is FRIENDLY_ID_BASE + 30 x route + the team's place on it; its grade
 locations are 100 (grade A) and 200 (grade S) further."""
 CHALLENGE_ID_BASE = 7_000
 """A challenge wins tier's location ID is CHALLENGE_ID_BASE + the number of wins."""
@@ -73,39 +73,69 @@ def included_shop_goods(goal: int, checks: int) -> dict[str, ShopGood]:
     return {name: good for name, good in SHOP_GOODS.items() if good.rank < checks and good.chapter <= goal}
 
 
-class FriendlyCheck(NamedTuple):
+class FriendlyTeam(NamedTuple):
     place: int
-    """Place of the team on the Extra Competition Route, whose record is at ram.COMPETITION_ROUTE + 2 x place."""
+    """Place of the team on its route, whose record is at ram.COMPETITION_ROUTE + 0x58 x route + 2 x place."""
     chapter: int
-    """The chapter after the one where the story puts the team on the route."""
+    """The chapter after the one where the team can first be met."""
+    route: int = 0
+    """0 the Extra Competition Route, 1 the Exhibition Route (captains), 2 the Mystery Competition Route."""
+    region_map: str = ""
+    """Region map needed to reach the captain, or an earlier captain who opens the way."""
+
+
+class FriendlyCheck(NamedTuple):
+    team: FriendlyTeam
     grade: int
     """Least grade value the game must keep for this team: 0 for a plain win."""
 
 
-FRIENDLY_TEAMS = {"All-Girls": (1, 3), "Neo National": (2, 5), "Big Waves": (6, 6), "Desert Lions": (7, 6),
-                  "Fire Dragon": (8, 6)}
-"""Team -> (place, chapter). The last two open by beating the one before (research/matchs_amicaux.md, C82)."""
+FRIENDLY_TEAMS: dict[str, FriendlyTeam] = {
+    "All-Girls": FriendlyTeam(1, 3),
+    "Neo National": FriendlyTeam(2, 5),
+    "Big Waves": FriendlyTeam(6, 6),
+    # These two open by beating the one before (research/matchs_amicaux.md, C82).
+    "Desert Lions": FriendlyTeam(7, 6),
+    "Fire Dragon": FriendlyTeam(8, 6),
+    # Option friendly_match_extra_teams: the captains wait on the map from story step 21100 on (C88). Umbrella, Wild,
+    # Alpine, Cloister, Royal Academy and Kirkwood are behind another captain, hence one chapter more.
+    "Farm": FriendlyTeam(1, 3, 1),
+    "Otaku": FriendlyTeam(2, 3, 1, "Map of Naniwa Land"),
+    "Shuriken": FriendlyTeam(3, 3, 1),
+    "Umbrella": FriendlyTeam(4, 4, 1),
+    "Mary Times": FriendlyTeam(5, 3, 1, "Map of Okinawa"),
+    "Wild": FriendlyTeam(6, 4, 1, "Map of Okinawa"),
+    "Brainwashing": FriendlyTeam(9, 3, 1),
+    "Alpine": FriendlyTeam(10, 4, 1),
+    "Occult": FriendlyTeam(11, 3, 1, "Map of Nara"),
+    "Cloister Divinity": FriendlyTeam(12, 4, 1, "Map of Nara"),
+    "Royal Academy": FriendlyTeam(13, 4, 1, "Map of Nara"),
+    "Fauxshore": FriendlyTeam(14, 3, 1, "Map of Fukuoka"),
+    "Kirkwood": FriendlyTeam(15, 4, 1, "Map of Fukuoka"),
+    "Team D": FriendlyTeam(1, 7, 2),
+}
 FRIENDLY_GRADES = (("", 0, 0), (" (Grade A)", 8, 100), (" (Grade S)", 12, 200))
 """(end of the location name, least grade value, ID offset), in the order of the option's choices."""
 FRIENDLY_CHECKS: dict[str, FriendlyCheck] = {
-    f"Friendly Match - {team}{suffix}": FriendlyCheck(place, chapter, grade)
-    for team, (place, chapter) in FRIENDLY_TEAMS.items() for suffix, grade, _ in FRIENDLY_GRADES
+    f"Friendly Match - {name}{suffix}": FriendlyCheck(team, grade)
+    for name, team in FRIENDLY_TEAMS.items() for suffix, grade, _ in FRIENDLY_GRADES
 }
 FRIENDLY_IDS: dict[str, int] = {
-    f"Friendly Match - {team}{suffix}": FRIENDLY_ID_BASE + offset + place
-    for team, (place, _) in FRIENDLY_TEAMS.items() for suffix, _, offset in FRIENDLY_GRADES
+    f"Friendly Match - {name}{suffix}": FRIENDLY_ID_BASE + offset + 30 * team.route + team.place
+    for name, team in FRIENDLY_TEAMS.items() for suffix, _, offset in FRIENDLY_GRADES
 }
 
 
-def included_friendlies(goal: int, matches: bool, grades: int) -> dict[str, FriendlyCheck]:
+def included_friendlies(goal: int, matches: bool, grades: int, extra_teams: bool = False) -> dict[str, FriendlyCheck]:
     """The friendly match locations; `grades` is the value of the option (0 to 2)."""
     allowed = {grade for _, grade, _ in FRIENDLY_GRADES[:grades + 1]} if matches else set()
-    return {name: check for name, check in FRIENDLY_CHECKS.items() if check.chapter <= goal and check.grade in allowed}
+    return {name: check for name, check in FRIENDLY_CHECKS.items()
+            if check.team.chapter <= goal and check.grade in allowed and (extra_teams or not check.team.route)}
 
 
 def friendly_holds_nothing_needed(check: FriendlyCheck) -> bool:
-    """Grade S takes a 5-0: nobody should wait for it."""
-    return check.grade == FRIENDLY_GRADES[-1][1]
+    """Grade S takes a 5-0, and the extra teams are side matches of any strength: nobody should wait for them."""
+    return check.team.route > 0 or check.grade == FRIENDLY_GRADES[-1][1]
 
 
 CHALLENGE_WIN_TIERS = (1, 3, 5, 10, 15, 20, 25, 30, 40, 50)
@@ -248,8 +278,9 @@ def create_all_locations(world: InazumaEleven3World) -> None:
     for data in included_gifts(goal):
         add(data.name, data.chapter, LOCATION_NAME_TO_ID[data.name])
     for name, check in included_friendlies(goal, bool(world.options.friendly_matches),
-                                           world.options.friendly_match_grades.value).items():
-        add(name, check.chapter, LOCATION_NAME_TO_ID[name])
+                                           world.options.friendly_match_grades.value,
+                                           bool(world.options.friendly_match_extra_teams)).items():
+        add(name, check.team.chapter, LOCATION_NAME_TO_ID[name])
     for name in included_challenges(goal, world.options.challenge_wins.value):
         add(name, CHALLENGE_CHAPTER, LOCATION_NAME_TO_ID[name])
     for name, chapter in included_recruits(goal, world.options.recruits.value).items():
