@@ -35,6 +35,6 @@ jobs:
           2. Fill in `Inazuma_Eleven_3.yaml` and generate your multiworld.
           3. Follow the [setup guide](https://github.com/${{ github.repository }}/blob/main/worlds/inazuma_eleven_3/docs/setup_en.md).
           4. Optional tracker: put `inazuma_eleven_3_poptracker.zip` in the `packs` folder of PopTracker (the room cards
-             show grey boxes; build the pack yourself to get the game's minimaps, see the README).
+             show grey boxes; the setup guide says how to add the maps from your own ROM).
           NOTES
           gh release create "$GITHUB_REF_NAME" dist/* --repo "$GITHUB_REPOSITORY" --title "v$VERSION" --notes-file notes.md
