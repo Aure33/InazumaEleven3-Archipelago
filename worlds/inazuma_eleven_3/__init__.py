@@ -87,4 +87,5 @@ class InazumaEleven3World(World):
                 "shop_checks": self.options.shop_checks.value,
                 "friendly_matches": self.options.friendly_matches.value,
                 "friendly_match_grades": (self.options.friendly_match_grades.value
-                                          if self.options.friendly_matches else 0)}
+                                          if self.options.friendly_matches else 0),
+                "challenge_wins": len(locations.included_challenges(goal, self.options.challenge_wins.value))}

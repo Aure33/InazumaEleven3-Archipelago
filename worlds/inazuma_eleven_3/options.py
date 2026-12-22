@@ -82,6 +82,20 @@ class FriendlyMatchGrades(Choice):
     default = 0
 
 
+class ChallengeWins(Range):
+    """
+    Winning challenges (the mini-matches met at random while walking around) sends checks at 1, 3, 5, 10, 15, 20, 25,
+    30, 40 and 50 wins. This sets how many of these tiers are locations: 0 for none, 10 for all of them (up to 50
+    wins). The story's challenges do not count (if one is lost and the story goes on anyway, it costs one challenge
+    more). No tier with the goal at chapter 1.
+    """
+
+    display_name = "Challenge Wins"
+    range_start = 0
+    range_end = 10
+    default = 0
+
+
 @dataclass
 class InazumaEleven3Options(PerGameCommonOptions):
     goal_chapter: GoalChapter
@@ -90,3 +104,4 @@ class InazumaEleven3Options(PerGameCommonOptions):
     shop_checks: ShopChecks
     friendly_matches: FriendlyMatches
     friendly_match_grades: FriendlyMatchGrades
+    challenge_wins: ChallengeWins

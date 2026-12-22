@@ -35,6 +35,9 @@ locations yet.
   Competition Route sends a check. Talk to Mr Firewill, near the entrance of the Raimon dormitory; from chapter 5 on,
   go back to Japan. Desert Lions and Fire Dragon open by beating the team before them. **Friendly Match Grades** adds
   checks for grade A (win by 3 goals or more) and S (win by 5 or more without conceding).
+- **Challenge Wins**: winning challenges (the mini-matches met at random while walking around) sends checks at 1, 3, 5,
+  10, 15, 20, 25, 30, 40 and 50 wins; the option sets how many of these tiers are in your game. The game keeps the count
+  in your save, so wins made while the client was closed count too. The story's challenges are left out.
 
 ## What is the goal?
 

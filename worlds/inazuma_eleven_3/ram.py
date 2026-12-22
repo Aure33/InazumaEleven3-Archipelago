@@ -35,6 +35,9 @@ FRIENDSHIP_POINTS = 0x72E7F34
 EXP_GAIN_CODE = 0x6FD9F2C
 """The instruction of the "gain experience" routine that copies the gain (module ina_main3ogre.cro, loaded at FCRAM
 0x6FCE000, offset 0xBF2C; C36). Replaced by the option exp_multiplier (experience.py)."""
+CHALLENGE_WINS = 0x72E7FB0
+"""u32, kept in the save: challenges (mini-matches) won, the story's included. Played, lost and fled are at -4, +4 and
++8 (C84)."""
 COMPETITION_ROUTE = 0x72E8718
 """The Extra Competition Route: one u16 per place, wins << 5 | best grade (4 B, 8 A, 12 S). 0x58 bytes per route,
 kept in the save (C81, C82)."""
