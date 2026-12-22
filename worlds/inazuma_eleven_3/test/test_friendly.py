@@ -94,3 +94,12 @@ class TestExtraTeamsWithoutMatches(WorldContents, InazumaEleven3TestBase):
     def test_contents(self) -> None:
         self.check_locations_and_pool()
         self.assertEqual(0, self.world.fill_slot_data()["friendly_match_extra_teams"])
+
+
+class TestExtraTeamsShortGoal(WorldContents, InazumaEleven3TestBase):
+    """A captain's region map is in the pool even when no included chest needs it (test_all_state_can_reach_everything)."""
+    options = {"friendly_matches": True, "friendly_match_extra_teams": True, "goal_chapter": 3}
+
+    def test_contents(self) -> None:
+        self.check_locations_and_pool()
+        self.assertTrue(self.get_items_by_name("Map of Nara"))
