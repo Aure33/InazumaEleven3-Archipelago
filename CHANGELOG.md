@@ -5,6 +5,7 @@ This file lists the notable changes to the world. Versions follow `world_version
 
 ## Unreleased
 
+- Five more **story matches** are checks: Neo National, Team D, The Empire, Team Ogre (chapter 8) and Team Zoolan.
 - Option **Progressive Chapters** (on by default): a new chapter waits for one more Progressive Chapter item. Chapters
   2 to 10 wait. All nine waiting points tried in game with the client.
 - **Story gifts** are checks (11 of them, up to chapter 10). The White boots, Big Bang, Jet Stream and the pendant of

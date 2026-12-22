@@ -128,6 +128,20 @@ def read_scene(number: int, chapter: int, code: list[Instruction], texts: dict[i
                  [s for s in calls["scene"] if s != number])
 
 
+def step_after(scene: Scene, by_number: dict[int, Scene]) -> int | None:
+    """Étape réglée après une scène : par elle-même, sinon par la plus proche des scènes qu'elle appelle."""
+    queue, seen = [scene], {scene.number}
+    while queue:
+        current = queue.pop(0)
+        if current.steps:
+            return max(current.steps)
+        for number in current.scenes:
+            if number in by_number and number not in seen:
+                seen.add(number)
+                queue.append(by_number[number])
+    return None
+
+
 def read_opponents(data: bytes) -> dict[int, int]:
     """N° de fiche de games.dat → n° de l'équipe adverse (fiches non vides)."""
     out = {}

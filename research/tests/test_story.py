@@ -6,7 +6,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 
 from ssd import Instruction
-from story_steps import flag_label, local_roles, read_opponents, read_scene
+from story_steps import Scene, flag_label, local_roles, read_opponents, read_scene, step_after
 
 
 def test_local_functions_carry_the_step_and_the_match() -> None:
@@ -25,3 +25,15 @@ def test_opponents_and_flags() -> None:
     data = bytes(48) + struct.pack("<H", 16).ljust(48, b"\0") + bytes(48) + struct.pack("<H", 29).ljust(48, b"\0")
     assert read_opponents(data) == {1: 16, 3: 29}
     assert flag_label(2) == "région 2" and flag_label(211) == "région 11" and flag_label(40) == "drapeau 40"
+
+
+def test_step_after_follows_the_scenes_a_match_calls() -> None:
+    def scene(number: int, steps: list[int], scenes: list[int]) -> Scene:
+        return Scene(number, 10, steps, [], [], [], scenes)
+
+    # le match 15 : sa scène en appelle une autre, qui appelle celle qui règle l'étape ; une boucle ne bloque pas
+    known = {s.number: s for s in (scene(800, [], [850]), scene(850, [], [800, 870]), scene(870, [100900], []),
+                                   scene(900, [], [999]), scene(950, [101000], [870]))}
+    assert step_after(known[800], known) == 100900
+    assert step_after(known[950], known) == 101000
+    assert step_after(known[900], known) is None

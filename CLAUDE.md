@@ -124,7 +124,7 @@ Premier regard sur les ROM : [research/etude_rom.md](research/etude_rom.md). Dé
     reprise à l'étape 110200 (état `ogre_ch11_01_110200`) ; dons du ch. 10 lus en mémoire. Vraie fin essayée avec le
     client, objectif envoyé (C79) : #14 fini.
   - **À faire ensuite** : reste de #16 (une issue par option, #45 à #51, état dans
-    [research/options.md](research/options.md)), fin de #10 (défis), les cinq matchs de l'histoire qui ne sont pas des lieux (C79), puis
+    [research/options.md](research/options.md)), fin de #10 (défis), essai réel des cinq matchs ajoutés (#77, C80), puis
     M6–M8.
 
 ## Gestion de projet
