@@ -20,7 +20,8 @@ class WorldContents:
                     | {data.name for data in included_gifts(goal)})
         expected |= set(included_shop_goods(goal, self.world.options.shop_checks.value))
         expected |= set(included_friendlies(goal, bool(self.world.options.friendly_matches),
-                                            self.world.options.friendly_match_grades.value))
+                                            self.world.options.friendly_match_grades.value,
+                                            bool(self.world.options.friendly_match_extra_teams)))
         expected |= set(included_challenges(goal, self.world.options.challenge_wins.value))
         expected |= set(included_recruits(goal, self.world.options.recruits.value))
         expected |= set(included_special_recruits(goal, bool(self.world.options.special_recruits)))

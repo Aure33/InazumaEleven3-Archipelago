@@ -38,6 +38,9 @@ While the client is connected, a chest says which item it really holds and for w
   Competition Route sends a check. Talk to Mr Firewill, near the entrance of the Raimon dormitory; from chapter 5 on,
   go back to Japan. Desert Lions and Fire Dragon open by beating the team before them. **Friendly Match Grades** adds
   checks for grade A (win by 3 goals or more) and S (win by 5 or more without conceding).
+- **Friendly Match Extra Teams**: with Friendly Matches, 14 more teams send checks. The 13 captains of the Exhibition
+  Route wait on the map from chapter 2 on; some need a region map, or a win against another captain. Team D is on the
+  Mystery Competition Route, under Raimon Junior High. Nothing needed to go on is placed there.
 - **Challenge Wins**: winning challenges (the mini-matches met at random while walking around) sends checks at 1, 3, 5,
   10, 15, 20, 25, 30, 40 and 50 wins; the option sets how many of these tiers are in your game. The game keeps the count
   in your save, so wins made while the client was closed count too. The story's challenges are left out.

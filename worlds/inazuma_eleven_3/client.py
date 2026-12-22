@@ -73,7 +73,7 @@ class Snapshot(NamedTuple):
     points: dict[str, int]
     counter: int
     route: bytes = b""
-    """Records of the Extra Competition Route (ram.COMPETITION_ROUTE)."""
+    """Records of the competition routes (ram.COMPETITION_ROUTE)."""
     challenge_wins: int = 0
     """The game's counter of challenges won, story challenges included (ram.CHALLENGE_WINS)."""
     roster: bytes = b""
@@ -117,7 +117,8 @@ SPECIAL_RECRUIT_RECORDS = {LOCATION_NAME_TO_ID[name]: data.record for name, data
 
 def friendly_done(route: bytes, check: FriendlyCheck) -> bool:
     """At least one win against the team, with the grade the location asks for."""
-    record = int.from_bytes(route[2 * check.place:2 * check.place + 2], "little")
+    start = ram.COMPETITION_ROUTE_SIZE * check.team.route + 2 * check.team.place
+    record = int.from_bytes(route[start:start + 2], "little")
     return record >> 5 >= 1 and record & 31 >= check.grade
 
 
@@ -255,7 +256,7 @@ class InazumaEleven3Client(BizHawkClient):
             (ram.INVENTORY, ram.INVENTORY_SIZE, ram.FCRAM),
             (ram.PRESTIGE_POINTS, 8, ram.FCRAM),
             (ram.RECEIVED_ITEMS_COUNTER, 2, ram.FCRAM),
-            (ram.COMPETITION_ROUTE, ram.COMPETITION_ROUTE_SIZE, ram.FCRAM),
+            (ram.COMPETITION_ROUTE, ram.COMPETITION_ROUTE_SIZE * ram.COMPETITION_ROUTES, ram.FCRAM),
             (ram.CHALLENGE_WINS, 4, ram.FCRAM),
             (ram.ROSTER, ram.ROSTER_SIZE, ram.FCRAM),
         ])
