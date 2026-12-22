@@ -120,8 +120,11 @@ Premier regard sur les ROM : [research/etude_rom.md](research/etude_rom.md). Dé
     chapitre 9 fini (match 16 contre The Kingdom, score écrit ; étape 90700 sautée) et **attente du chapitre 10 à l'étape 100200**
     (C75) : les neuf attentes sont codées. État `ogre_ch10_02_100300`. Toutes essayées avec le
     client (C76), option **activée par défaut** (D19).
+  - **Histoire finie, 2026-12-22** (#14, C77) : chapitre 10 joué jusqu'au générique (matchs 40, 41, 42, 15, 17 et 25), partie
+    reprise à l'étape 110200 (état `ogre_ch11_01_110200`) ; dons du ch. 10 lus en mémoire. Reste pour #14 : la vraie fin
+    avec le client.
   - **À faire ensuite** : reste de #16 (une issue par option, #45 à #51, état dans
-    [research/options.md](research/options.md)), fin de #10 (score adverse, défis), #14 (histoire entière), puis
+    [research/options.md](research/options.md)), fin de #10 (défis), #14 (vraie fin avec le client), puis
     M6–M8.
 
 ## Gestion de projet
