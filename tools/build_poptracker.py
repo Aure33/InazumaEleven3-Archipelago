@@ -301,7 +301,7 @@ def build() -> None:
     for chapter, names in matches.items():
         for index, name in enumerate(names):
             locations.append(location(name, chapter, [[]], "story", story_spot(chapter, 0, index)))
-    for chapter in range(1, LAST_CHAPTER):  # a chapter's end is a location only when the goal comes after it
+    for chapter in range(1, LAST_CHAPTER + 1):  # a chapter's end is a location only when the goal comes after it
         locations.append(location(chapter_name(chapter), chapter, [[]], "story", story_spot(chapter, 1, 0),
                                   goal=chapter + 1))
     gifts: dict[int, list[str]] = defaultdict(list)
@@ -366,7 +366,7 @@ def build() -> None:
         mapping[LOCATION_NAME_TO_ID[entry["name"]]] = f"@{entry['name']}/Item"
     expected = {LOCATION_NAME_TO_ID[data.name] for data in CHESTS}
     expected |= {LOCATION_NAME_TO_ID[m.name] for m in STORY_MATCHES}
-    expected |= {LOCATION_NAME_TO_ID[chapter_name(c)] for c in range(1, LAST_CHAPTER)}
+    expected |= {LOCATION_NAME_TO_ID[chapter_name(c)] for c in range(1, LAST_CHAPTER + 1)}
     expected |= {LOCATION_NAME_TO_ID[gift.name] for gift in STORY_GIFTS}
     expected |= {LOCATION_NAME_TO_ID[name] for name in SHOP_GOODS}
     expected |= set(FRIENDLY_IDS.values())
@@ -392,8 +392,8 @@ def build() -> None:
     items += [
         {"name": "Story chapter reached", "type": "consumable", "codes": "chapter", "img": "images/items/chapter.png",
          "min_quantity": 1, "max_quantity": LAST_CHAPTER, "initial_quantity": 1},
-        {"name": "Goal chapter", "type": "consumable", "codes": "goalch", "img": "images/items/switch.png",
-         "max_quantity": LAST_CHAPTER, "initial_quantity": LAST_CHAPTER},
+        {"name": "Goal chapter (11: Team Ogre, after the story)", "type": "consumable", "codes": "goalch", "img": "images/items/switch.png",
+         "max_quantity": LAST_CHAPTER + 1, "initial_quantity": LAST_CHAPTER},
         {"name": "Shop checks per shop (option shop_checks)", "type": "consumable", "codes": "shopn",
          "img": "images/items/shopchecks.png", "max_quantity": ShopChecks.range_end, "initial_quantity": 0},
         {"name": "Friendly matches (0 off, 1 wins, 2 grade A, 3 grade S)", "type": "consumable", "codes": "friendlyn",
@@ -474,7 +474,7 @@ function onClear(slot_data)
         local section = Tracker:FindObjectForCode(path)
         if section then section.AvailableChestCount = section.ChestCount end
     end
-    if slot_data["goal_chapter"] ~= nil then set_count("goalch", slot_data["goal_chapter"]) end
+    if slot_data["goal_chapter"] ~= nil then set_count("goalch", slot_data["goal_chapter"] + (slot_data["goal"] or 0)) end
     set_count("shopn", slot_data["shop_checks"] or 0)
     local friendly = 0
     if (slot_data["friendly_matches"] or 0) ~= 0 then friendly = 1 + (slot_data["friendly_match_grades"] or 0) end

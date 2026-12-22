@@ -13,10 +13,10 @@ class WorldContents:
     """Checks shared by the goal chapters (mixed into a test base)."""
 
     def check_locations_and_pool(self) -> None:
-        goal = self.world.options.goal_chapter.value
+        goal = self.world.last_chapter
         names = {location.name for location in self.multiworld.get_locations(self.player) if location.address}
         expected = ({data.name for data in included_chests(goal)} | {data.name for data in included_matches(goal)}
-                    | {f"Chapter {chapter} Complete" for chapter in included_chapter_ends(goal)}
+                    | {f"Chapter {chapter} Complete" for chapter in included_chapter_ends(goal, bool(self.world.options.goal))}
                     | {data.name for data in included_gifts(goal)})
         expected |= set(included_shop_goods(goal, self.world.options.shop_checks.value))
         expected |= set(included_friendlies(goal, bool(self.world.options.friendly_matches),
@@ -139,6 +139,17 @@ class TestWithoutProgressiveChapters(WorldContents, InazumaEleven3TestBase):
     def test_contents(self) -> None:
         self.check_locations_and_pool()
         self.assertFalse(self.get_items_by_name(PROGRESSIVE_CHAPTER))
+
+
+class TestGoalTeamOgre(WorldContents, InazumaEleven3TestBase):
+    options = {"goal": "team_ogre", "goal_chapter": 3}
+
+    def test_contents(self) -> None:
+        self.check_locations_and_pool()  # the whole story, whatever Goal Chapter says
+        names = {location.name for location in self.multiworld.get_locations(self.player)}
+        self.assertIn("Chapter 10 Complete", names)
+        slot_data = self.world.fill_slot_data()
+        self.assertEqual((1, 10), (slot_data["goal"], slot_data["goal_chapter"]))
 
 
 class TestShopChecks(WorldContents, InazumaEleven3TestBase):

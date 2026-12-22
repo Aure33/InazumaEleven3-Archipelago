@@ -1,11 +1,12 @@
+from types import SimpleNamespace
 from unittest import TestCase
 
 from worlds.LauncherComponents import components
 
 from .. import ram
 from ..chapters import QUIET_STEPS, items_needed, reachable_chapter, step_to_write
-from ..client import (CHEST_CONTENTS, DOOR_KEY_IDS, SHOP_LOCATIONS, SHUFFLED_GIFTS, STORY_STEPS, Snapshot, bought,
-                      chest_opened, done_locations, gift_take_backs, in_game, key_quantities, newly_opened, received_writes, release_of,
+from ..client import (CHEST_CONTENTS, DOOR_KEY_IDS, SHOP_LOCATIONS, SHUFFLED_GIFTS, STORY_STEPS, InazumaEleven3Client, Snapshot, bought,
+                      chest_opened, done_locations, gift_take_backs, goal_reached, in_game, key_quantities, newly_opened, received_writes, release_of,
                       tracker_keys, chapter_of)
 from ..experience import EXP_WORDS, exp_word, needs_patch
 from ..items import ITEM_NAME_TO_ID, PROGRESSIVE_CHAPTER
@@ -27,6 +28,27 @@ class TestClient(TestCase):
         self.assertEqual("Bomb Blast", release_of(ram.CODE_SIGNATURE, bytes.fromhex("0400a0e3")))
         self.assertIsNone(release_of(bytes(8), version))
         self.assertIsNone(release_of(ram.CODE_SIGNATURE, bytes.fromhex("0600a0e3")))
+
+    def test_goal(self) -> None:
+        chapter = {"goal": 0, "goal_chapter": 10, "goal_story_step": 110000}
+        self.assertFalse(goal_reached(snapshot(109900), chapter))
+        self.assertTrue(goal_reached(snapshot(110000), chapter))
+        self.assertTrue(goal_reached(snapshot(110000), {"goal_story_step": 110000}))  # a seed made before the option
+        self.assertFalse(goal_reached(snapshot(110000), None))
+        ogre = chapter | {"goal": 1}
+        self.assertFalse(goal_reached(snapshot(110200)._replace(after_story=15), ogre))
+        self.assertTrue(goal_reached(snapshot(110200)._replace(after_story=31), ogre))
+
+    def test_goal_missing_from_the_other_releases(self) -> None:
+        client = InazumaEleven3Client()
+        client.release = "Bomb Blast"
+        ctx = SimpleNamespace(slot_data={"goal": 1})
+        with self.assertLogs("Client", "WARNING"):
+            client.warn_of_goal(ctx)
+        with self.assertNoLogs("Client", "WARNING"):  # said once
+            client.warn_of_goal(ctx)
+            client.goal_warned, client.release = False, "Team Ogre Attacks!"
+            client.warn_of_goal(ctx)
 
     def test_tracker_values(self) -> None:
         self.assertEqual(1, chapter_of(10040))

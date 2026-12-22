@@ -5,6 +5,8 @@ This file lists the notable changes to the world. Versions follow `world_version
 
 ## Unreleased
 
+- Option **Goal**: `team_ogre` asks for the match against Team Ogre after the story, only in *Team Ogre Attacks!*. The
+  default stays the end of a chapter. Not tried in game yet.
 - PopTracker pack: each chest is now at its place on the map of its room. The maps are grey boxes in the released pack;
   the new Launcher tool **Inazuma Eleven 3 PopTracker maps** adds them from your own ROM.
 - Option **Friendly Match Extra Teams** (off by default): with Friendly Matches, the 13 captains of the Exhibition Route

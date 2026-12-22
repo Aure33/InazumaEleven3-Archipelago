@@ -52,4 +52,12 @@ While the client is connected, a chest says which item it really holds and for w
 
 ## What is the goal?
 
-The end of the chapter set by **Goal Chapter** (10, the default, is the whole story: beat Little Gigantes).
+The option **Goal** chooses it:
+
+- **chapter** (default): the end of the chapter set by **Goal Chapter** (10, the default, is the whole story: beat Little
+  Gigantes).
+- **team_ogre**: beat Team Ogre once the story is over. Only with *Team Ogre Attacks!*: the other two releases do not have
+  this match, and the client warns you. After the credits, talk to the person in the Central Park of Liocott Island who
+  found a strange telephone. Then, in the future (use Canon's communicator from the bag to go there and back): go to
+  Canon's house, in the residential area north of the street; talk to Professor Killard in his laboratory; go back to
+  Canon's house for the tunnel key; and take the underground passage to Ogre Stadium.

@@ -15,7 +15,7 @@ if TYPE_CHECKING:
 
 
 def set_all_rules(world: InazumaEleven3World) -> None:
-    for data in included_chests(world.options.goal_chapter.value):
+    for data in included_chests(world.last_chapter):
         rules = []
         if data.keys:
             # A chest behind a locked door: the game checks the key in the bag (research/decisions.md, C21).
@@ -26,25 +26,25 @@ def set_all_rules(world: InazumaEleven3World) -> None:
         if rules:
             rule = rules[0] if len(rules) == 1 else rules[0] & rules[1]
             world.set_rule(world.get_location(data.name), rule)
-    for name, good in included_shop_goods(world.options.goal_chapter.value, world.options.shop_checks.value).items():
+    for name, good in included_shop_goods(world.last_chapter, world.options.shop_checks.value).items():
         location = world.get_location(name)
         # Nothing needed to go on is placed in a shop: when each good goes on sale is not verified.
         location.item_rule = lambda item: not item.advancement
         if good.region_maps:
             world.set_rule(location, HasAny(*good.region_maps))
-    for name, check in included_friendlies(world.options.goal_chapter.value, bool(world.options.friendly_matches),
+    for name, check in included_friendlies(world.last_chapter, bool(world.options.friendly_matches),
                                            world.options.friendly_match_grades.value,
                                            bool(world.options.friendly_match_extra_teams)).items():
         if friendly_holds_nothing_needed(check):
             world.get_location(name).item_rule = lambda item: not item.advancement
         if check.team.region_map:
             world.set_rule(world.get_location(name), Has(check.team.region_map))
-    for name in included_recruits(world.options.goal_chapter.value, world.options.recruits.value):
+    for name in included_recruits(world.last_chapter, world.options.recruits.value):
         if RECRUITS[name] > RECRUITS_FOR_SURE:
             world.get_location(name).item_rule = lambda item: not item.advancement
     if world.options.progressive_chapters:
         for chapter in QUIET_STEPS:
-            if chapter <= world.options.goal_chapter.value:
+            if chapter <= world.last_chapter:
                 entrance = f"{chapter_region(chapter - 1)} -> {chapter_region(chapter)}"
                 world.set_rule(world.get_entrance(entrance), Has(PROGRESSIVE_CHAPTER, items_needed(chapter)))
     world.set_completion_rule(Has(VICTORY))
