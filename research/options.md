@@ -17,4 +17,4 @@ chacune ; les détails de chaque option sont **à valider** au moment de son iss
 | `recruits` + `special_recruits` | codé (D37, D40), pas encore essayé avec le client | un joueur recruté à voir en jeu (C85) |
 | Coffres et boutiques qui annoncent l'objet | codé (D38), pas encore essayé avec le client | ouvrir un coffre en jeu (C86) ; boutiques : liste dans le journal du client |
 | Fin d'après-jeu (`goal: team_ogre`) | codée (#89), pas vue en jeu | battre Team Ogre au ch. 11, *Team Ogre Attacks!* seulement (C90, D43) |
-| `story_techniques` | proposé : ne pas la faire (D46) | décision de l'utilisateur |
+| `story_techniques` | laissée de côté (D46) | à refaire si l'utilisateur la demande |
