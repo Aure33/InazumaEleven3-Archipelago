@@ -40,6 +40,8 @@ def ie_yaml(name: str, rng: random.Random) -> str:
             f"  challenge_wins: {rng.choice([0, 10, rng.randint(0, 10)])}\n"
             f"  recruits: {rng.choice([0, 10, rng.randint(0, 10)])}\n"
             f"  special_recruits: {rng.choice(['true', 'false'])}\n"
+            f"  death_link: {rng.choice(['true', 'false'])}\n"
+            f"  death_link_penalty: {rng.choice(['points', 'title_screen'])}\n"
             f"  accessibility: {rng.choice(['full', 'minimal'])}\n"
             f"  progression_balancing: {rng.randint(0, 99)}\n")
 

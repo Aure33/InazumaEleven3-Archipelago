@@ -139,6 +139,7 @@ Premier regard sur les ROM : [research/etude_rom.md](research/etude_rom.md). Dé
   - **Mini-cartes du pack PopTracker faites** (#15, C89, D42 ; `minimaps.py`, `minimap_tool.py`) ; reste à voir le pack ouvert.
   - **#89 codé** (C90, D43) : option `goal: team_ogre` (quête d'après la fin, *Team Ogre Attacks!* seulement) ; essai réel à faire.
   - **#91 codé** (C91, D44) : *Bomb Blast* et *Lightning Bolt* ont d'autres coffres, boutiques et capitaines ; le client suit la cartouche (`releases.py`) ; essai réel à faire.
+  - **#47 codé** (C92, D45) : DeathLink (`death.py`, options `death_link` et `death_link_penalty`, `tools/friend.py`) ; essai réel à deux joueurs à faire.
   - **À faire ensuite** : reste de #16 (une issue par option, #49 à #51, état dans
     [research/options.md](research/options.md)), fin de #10 (défis), puis M6–M8.
 
