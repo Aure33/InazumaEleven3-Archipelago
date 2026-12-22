@@ -34,8 +34,16 @@ from PIL import Image, ImageDraw, ImageFont
 from worlds.inazuma_eleven_3.client import tracker_keys
 from worlds.inazuma_eleven_3.items import GAME_NAME, ITEM_NAME_TO_ID, PROGRESSION_ITEMS
 from worlds.inazuma_eleven_3.location_data import CHESTS, SHOPS, STORY_GIFTS, STORY_MATCHES, ChestData
-from worlds.inazuma_eleven_3.locations import (FRIENDLY_CHECKS, FRIENDLY_GRADES, FRIENDLY_IDS, FRIENDLY_TEAMS, LAST_CHAPTER,
-                                               LOCATION_NAME_TO_ID, SHOP_GOODS, chapter_name)
+from worlds.inazuma_eleven_3.locations import (
+    FRIENDLY_CHECKS,
+    FRIENDLY_GRADES,
+    FRIENDLY_IDS,
+    FRIENDLY_TEAMS,
+    LAST_CHAPTER,
+    LOCATION_NAME_TO_ID,
+    SHOP_GOODS,
+    chapter_name,
+)
 from worlds.inazuma_eleven_3.options import ShopChecks
 
 OUT = REPO / "build/poptracker/inazuma_eleven_3"
