@@ -18,6 +18,7 @@ from worlds._bizhawk.client import BizHawkClient
 
 from . import ram
 from .chapters import reachable_chapter, step_to_write
+from .chest_text import WORDS, chest_in_reach, message, player_position, pointer_bytes
 from .experience import exp_word, needs_patch
 from .items import GAME_NAME, ITEM_NAME_TO_ID, PROGRESSIVE_CHAPTER
 from .location_data import CHESTS, ITEMS, POINTS, STORY_GIFTS, STORY_MATCHES, GiftData
@@ -221,6 +222,12 @@ class InazumaEleven3Client(BizHawkClient):
         self.gift_floors: dict[int, int] = {}
         """Item of a story gift not given yet -> the quantity the bag would hold without it (gift_take_backs)."""
         self.sent_to_tracker: dict[str, object] = {}
+        self.scouted: dict | None = None
+        """The context's scouted items when they were asked for: a disconnection replaces that dictionary."""
+        self.chest_text_seen: tuple | None = None
+        """What the chest message was last chosen from: nothing is changed while the player stands still."""
+        self.shop_told: str = ""
+        """The shop room whose checks were listed since the player came in."""
 
     async def validate_rom(self, ctx: BizHawkClientContext) -> bool:
         try:
@@ -233,6 +240,7 @@ class InazumaEleven3Client(BizHawkClient):
             return False
         logger.info(f"Inazuma Eleven 3: {release}")
         self.previous, self.pending, self.sent_to_tracker, self.gift_floors = None, [], {}, {}
+        self.scouted, self.chest_text_seen, self.shop_told = None, None, ""
         ctx.game = self.game
         ctx.items_handling = 0b111  # every item comes from the server, own world included (chests are taken back)
         ctx.want_slot_data = True
@@ -260,6 +268,7 @@ class InazumaEleven3Client(BizHawkClient):
         if ctx.server is None or ctx.server.socket.closed or ctx.slot is None:
             return
         try:
+            await self.scout(ctx)
             snapshot = await self.read_snapshot(ctx)
             if not in_game(snapshot.map_code):
                 self.previous, self.pending, self.gift_floors = None, [], {}
@@ -268,6 +277,9 @@ class InazumaEleven3Client(BizHawkClient):
             if new_checks:
                 ctx.locations_checked |= new_checks
                 await ctx.check_locations(new_checks)
+                await self.tell_found_items(ctx, new_checks)
+            await self.set_chest_text(ctx, snapshot)
+            self.tell_shop(ctx, snapshot)
             await self.set_exp_multiplier(ctx)
             await self.send_to_tracker(ctx, snapshot)
             snapshot = await self.take_back_original_items(ctx, snapshot)
@@ -284,6 +296,76 @@ class InazumaEleven3Client(BizHawkClient):
             self.previous = snapshot
         except bizhawk.RequestFailedError:
             pass
+
+    async def scout(self, ctx: BizHawkClientContext) -> None:
+        """Ask once per connection what every location of the slot holds, to say it to the player (no hint is made)."""
+        if self.scouted is not ctx.locations_info and ctx.server_locations:
+            await ctx.send_msgs([{"cmd": "LocationScouts", "create_as_hint": 0,
+                                  "locations": sorted(ctx.server_locations)}])
+            self.scouted = ctx.locations_info
+
+    async def tell_found_items(self, ctx: BizHawkClientContext, location_ids: Collection[int]) -> None:
+        """Say in BizHawk what each new check held and for whom. Nothing is said of a check made before the answer of
+        scout."""
+        for location_id in sorted(location_ids):
+            found = ctx.locations_info.get(location_id)
+            if found is None:
+                continue
+            name = ctx.item_names.lookup_in_slot(found.item, found.player)
+            await bizhawk.display_message(ctx.bizhawk_ctx, f"Found your {name}" if found.player == ctx.slot
+                                          else f"Sent {name} to {ctx.player_names[found.player]}")
+
+    def tell_shop(self, ctx: BizHawkClientContext, snapshot: Snapshot) -> None:
+        """List in the client, once per visit, what the goods still to buy in this shop send: the game reads their names
+        from its files each time the list opens, so they cannot be changed there (research/decisions.md, C47, D38)."""
+        room = snapshot.map_code.rstrip(b"\0").decode("ascii", "replace")
+        if room == self.shop_told:
+            return
+        if not ctx.locations_info:
+            return  # the answer of scout is on its way
+        self.shop_told = room
+        done = ctx.checked_locations | ctx.locations_checked
+        for location_id in sorted(ctx.server_locations - done):
+            good, found = SHOP_LOCATIONS.get(location_id), ctx.locations_info.get(location_id)
+            if good is None or good.map != room or found is None:
+                continue
+            logger.info(f"{ITEM_NAMES.get(good.item, good.item)}: buy it for "
+                        f"{ctx.item_names.lookup_in_slot(found.item, found.player)} "
+                        f"({ctx.player_names[found.player]})")
+
+    async def set_chest_text(self, ctx: BizHawkClientContext, snapshot: Snapshot) -> None:
+        """Near a closed chest, the game's reward messages say what the chest really holds (chest_text.py)."""
+        eye, view, busy, *tables = await bizhawk.read(ctx.bizhawk_ctx, [
+            (ram.CAMERA_EYE, 12, ram.FCRAM), (ram.CAMERA_VIEW, 48, ram.FCRAM), (ram.SCENE_BUSY, 4, ram.FCRAM),
+            *((text.pointers, 4 * len(text.originals), ram.FCRAM) for text in ram.CHEST_TEXTS)])
+        position = player_position(eye, view)
+        if any(busy) or position is None:  # a message may be on the screen: leave it as it is
+            return
+        if any(table not in (pointer_bytes(text, True), pointer_bytes(text, False))
+               for text, table in zip(ram.CHEST_TEXTS, tables)):  # not the code we know
+            return
+        # The message is made when the chest opens: while the player stands still, it is left as it is.
+        seen = (snapshot.map_code, position, len(ctx.locations_info))
+        if seen == self.chest_text_seen:
+            return
+        chests = {location - CHEST_ID_BASE for location in ctx.server_locations
+                  if location - CHEST_ID_BASE in CHEST_CONTENTS}
+        number = chest_in_reach(snapshot.map_code.rstrip(b"\0").decode("ascii", "replace"), position, snapshot.chests,
+                                chapter_of(snapshot.story_step), chests)
+        found = None if number is None else ctx.locations_info.get(CHEST_ID_BASE + number)
+        writes = []
+        for words, text, table in zip(WORDS, ram.CHEST_TEXTS, tables):
+            wanted = pointer_bytes(text, found is not None)
+            if found is not None:
+                other = None if ctx.slot_concerns_self(found.player) else ctx.player_names[found.player]
+                writes.append((text.buffer, message(words, ctx.item_names.lookup_in_slot(found.item, found.player), other),
+                               ram.FCRAM))
+            if table != wanted:
+                writes.append((text.pointers, wanted, ram.FCRAM))
+        if writes and not await bizhawk.guarded_write(ctx.bizhawk_ctx, writes,
+                                                      [(ram.SCENE_BUSY, busy, ram.FCRAM)]):
+            return
+        self.chest_text_seen = seen
 
     async def set_exp_multiplier(self, ctx: BizHawkClientContext) -> None:
         """Option exp_multiplier (experience.py). Checked at every pass: a reboot puts the original code back. A seed
@@ -388,6 +470,7 @@ class InazumaEleven3Client(BizHawkClient):
             spent -= good.price  # one purchase pays for one check
             ctx.locations_checked.add(location_id)
             await ctx.check_locations({location_id})
+            await self.tell_found_items(ctx, {location_id})
         return snapshot._replace(inventory=bytes(inventory))
 
     async def give_items(self, ctx: BizHawkClientContext, snapshot: Snapshot) -> Snapshot:

@@ -9,6 +9,8 @@ This file lists the notable changes to the world. Versions follow `world_version
   Route sends checks, and grades A and S can send more. The PopTracker pack has a **Friendly** tab.
 - Option **Challenge Wins** (0 to 10 tiers, 0 by default): winning 1, 3, 5… up to 50 random challenges sends checks. The
   PopTracker pack has a **Challenges** tab.
+- A **chest** now says which Archipelago item it holds and for whom. In a **shop**, the client lists what each good still to
+  buy will send, and BizHawk shows what every check held.
 - Option **Recruits** (0 to 10 tiers, 0 by default): recruiting 1, 2, 3, 5… up to 30 players sends checks. Option
   **Special Recruits** (off by default): the captains of Big Waves, Desert Lions and Fire Dragon are checks. The
   PopTracker pack has a **Recruits** tab.

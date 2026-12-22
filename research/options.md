@@ -14,6 +14,6 @@ chacune ; les détails de chaque option sont **à valider** au moment de son iss
 | `friendly_matches` + `friendly_match_grades` | fait pour 5 équipes (D35), essayé avec le client (C83) | équipes à objet, capitaines et tickets ([matchs_amicaux.md](matchs_amicaux.md)) |
 | `challenge_wins` | codé (D36), pas encore essayé avec le client | un Défi au hasard gagné à voir en jeu (C84) |
 | `recruits` + `special_recruits` | codé (D37), pas encore essayé avec le client | un joueur recruté à voir en jeu (C85) |
-| Coffres et boutiques qui annoncent l'objet | à faire | texte « You got … » en mémoire ; noms des articles (ci-dessus) |
+| Coffres et boutiques qui annoncent l'objet | codé (D38), pas encore essayé avec le client | ouvrir un coffre en jeu (C86) ; boutiques : liste dans le journal du client |
 | Fins d'après-jeu (`goal`) | à faire | Team Ogre du chapitre 11 (D25) |
 | `story_techniques` | à voir (expérimental) | — |
