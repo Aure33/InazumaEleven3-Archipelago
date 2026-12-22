@@ -38,6 +38,10 @@ EXP_GAIN_CODE = 0x6FD9F2C
 CHALLENGE_WINS = 0x72E7FB0
 """u32, kept in the save: challenges (mini-matches) won, the story's included. Played, lost and fled are at -4, +4 and
 +8 (C84)."""
+ROSTER = 0x72E81CC
+"""1 bit per player who joined the team, kept in the save: bit i is player record i of unitbase.dat, the same records in
+the three releases (C85)."""
+ROSTER_SIZE = 323
 COMPETITION_ROUTE = 0x72E8718
 """The Extra Competition Route: one u16 per place, wins << 5 | best grade (4 B, 8 A, 12 S). 0x58 bytes per route,
 kept in the save (C81, C82)."""

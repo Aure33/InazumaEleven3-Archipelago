@@ -3,7 +3,8 @@ from collections import Counter
 from ..items import ITEM_NAME_TO_ID, PROGRESSION_ITEMS, PROGRESSIVE_CHAPTER
 from ..location_data import CHESTS, ITEMS, POINTS, STORY_GIFTS, STORY_MATCHES
 from ..locations import (LOCATION_NAME_TO_ID, included_challenges, included_chapter_ends, included_chests,
-                         included_friendlies, included_gifts, included_matches, included_shop_goods, original_contents)
+                         included_friendlies, included_gifts, included_matches, included_recruits, included_shop_goods,
+                         included_special_recruits, original_contents)
 from ..regions import chapter_region
 from . import InazumaEleven3TestBase
 
@@ -21,6 +22,8 @@ class WorldContents:
         expected |= set(included_friendlies(goal, bool(self.world.options.friendly_matches),
                                             self.world.options.friendly_match_grades.value))
         expected |= set(included_challenges(goal, self.world.options.challenge_wins.value))
+        expected |= set(included_recruits(goal, self.world.options.recruits.value))
+        expected |= set(included_special_recruits(goal, bool(self.world.options.special_recruits)))
         self.assertEqual(expected, names)
         pool = Counter(item.name for item in self.multiworld.itempool if item.player == self.player)
         self.assertEqual(len(names), sum(pool.values()))
