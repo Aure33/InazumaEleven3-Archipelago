@@ -241,7 +241,7 @@ def build() -> None:
                                   shown=(f"friendlyn:{grade_rank[check.grade] + 1}",)))
     # Challenge wins tiers: one card, a pin per tier; "challengen" is the number of tiers in the slot.
     tiers = {"00": [Pin(name, CHALLENGE_CHAPTER, rank) for rank, name in enumerate(CHALLENGES)]}
-    canvas, spots = build_board(tiers, {"00": "Wins: " + ", ".join(str(wins) for wins in CHALLENGES.values())})
+    canvas, spots = build_board(tiers, {"00": f"Challenges won, 1 to {max(CHALLENGES.values())}"})
     canvas.save(OUT / "images/maps/challenges.png")
     maps.append({"name": "challenges", "location_size": PIN, "location_border_thickness": 3,
                  "img": "images/maps/challenges.png"})
