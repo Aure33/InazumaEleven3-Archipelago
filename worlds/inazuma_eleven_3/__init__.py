@@ -84,4 +84,7 @@ class InazumaEleven3World(World):
                 # The client holds each new chapter until its Progressive Chapter item is received (chapters.py).
                 "progressive_chapters": self.options.progressive_chapters.value,
                 "exp_multiplier": self.options.exp_multiplier.value,
-                "shop_checks": self.options.shop_checks.value}
+                "shop_checks": self.options.shop_checks.value,
+                "friendly_matches": self.options.friendly_matches.value,
+                "friendly_match_grades": (self.options.friendly_match_grades.value
+                                          if self.options.friendly_matches else 0)}

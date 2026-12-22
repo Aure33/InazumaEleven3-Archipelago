@@ -1,6 +1,6 @@
 from dataclasses import dataclass
 
-from Options import Choice, DefaultOnToggle, PerGameCommonOptions, Range
+from Options import Choice, DefaultOnToggle, PerGameCommonOptions, Range, Toggle
 
 
 class GoalChapter(Range):
@@ -56,9 +56,37 @@ class ShopChecks(Range):
     default = 0
 
 
+class FriendlyMatches(Toggle):
+    """
+    Winning a friendly match of the Extra Competition Route (offered by Mr Firewill in the Raimon dormitory) sends a
+    check, against each of these 5 teams: All-Girls, Neo National, Big Waves, Desert Lions and Fire Dragon. A team's
+    check belongs to the chapter after the one that puts it on the route.
+    """
+
+    display_name = "Friendly Matches"
+
+
+class FriendlyMatchGrades(Choice):
+    """
+    With Friendly Matches, the grade of a win sends more checks. A better grade also sends the lower ones, and the game
+    keeps your best one.
+    off: no grade checks.
+    a: one more check per team for grade A (win by 3 goals or more).
+    a_and_s: also grade S (win by 5 goals or more without conceding). Nothing needed to go on is placed there.
+    """
+
+    display_name = "Friendly Match Grades"
+    option_off = 0
+    option_a = 1
+    option_a_and_s = 2
+    default = 0
+
+
 @dataclass
 class InazumaEleven3Options(PerGameCommonOptions):
     goal_chapter: GoalChapter
     progressive_chapters: ProgressiveChapters
     exp_multiplier: ExpMultiplier
     shop_checks: ShopChecks
+    friendly_matches: FriendlyMatches
+    friendly_match_grades: FriendlyMatchGrades

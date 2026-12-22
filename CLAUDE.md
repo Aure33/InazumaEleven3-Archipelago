@@ -124,7 +124,10 @@ Premier regard sur les ROM : [research/etude_rom.md](research/etude_rom.md). Dé
     reprise à l'étape 110200 (état `ogre_ch11_01_110200`) ; dons du ch. 10 lus en mémoire. Vraie fin essayée avec le
     client, objectif envoyé (C79) : #14 fini. Cinq matchs ajoutés aux lieux, Team Zoolan envoyé
     par le client (#77, C80).
-  - **À faire ensuite** : reste de #16 (une issue par option, #45 à #51, état dans
+  - **#48 fait** (C81) : parcours de compétition lus et trouvés en mémoire ([research/matchs_amicaux.md](research/matchs_amicaux.md)) ;
+    victoires et notes vues en jeu (C82), options `friendly_matches` et `friendly_match_grades` codées pour 5 équipes (D35),
+    essayées avec le vrai client (C83). `state_ram.py` lit la mémoire d'un état sauvegardé sans BizHawk.
+  - **À faire ensuite** : reste de #16 (une issue par option, #49 à #51, état dans
     [research/options.md](research/options.md)), fin de #10 (défis), puis M6–M8.
 
 ## Gestion de projet
