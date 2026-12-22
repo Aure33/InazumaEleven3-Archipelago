@@ -55,6 +55,11 @@ class InazumaEleven3World(World):
     item_name_groups = items.ITEM_NAME_GROUPS
     location_name_groups = locations.LOCATION_NAME_GROUPS
 
+    @property
+    def last_chapter(self) -> int:
+        """The last chapter with locations: Goal Chapter, or the whole story when the goal comes after it."""
+        return locations.LAST_CHAPTER if self.options.goal else self.options.goal_chapter.value
+
     def create_regions(self) -> None:
         regions.create_and_connect_regions(self)
         locations.create_all_locations(self)
@@ -63,7 +68,7 @@ class InazumaEleven3World(World):
         rules.set_all_rules(self)
 
     def create_items(self) -> None:
-        goal = self.options.goal_chapter.value
+        goal = self.last_chapter
         contents = locations.original_contents(goal)
         # Keys and region maps needed by the included chests but not found in them (bought in shops in the game).
         for data in locations.included_chests(goal):
@@ -89,9 +94,10 @@ class InazumaEleven3World(World):
                                  f"{self.multiworld.get_out_file_name_base(self.player)}{patch.patch_file_ending}"))
 
     def fill_slot_data(self) -> dict[str, Any]:
-        goal = self.options.goal_chapter.value
-        # The client will send the goal when the story step reaches goal_story_step (research/ram_map.md).
-        return {"goal_chapter": goal, "goal_story_step": locations.chapter_end_step(goal),
+        goal = self.last_chapter
+        # The client sends the goal when the story step reaches goal_story_step, or, with the goal "team_ogre", when the
+        # game marks Team Ogre as beaten (ram.py).
+        return {"goal": self.options.goal.value, "goal_chapter": goal, "goal_story_step": locations.chapter_end_step(goal),
                 # The client holds each new chapter until its Progressive Chapter item is received (chapters.py).
                 "progressive_chapters": self.options.progressive_chapters.value,
                 "exp_multiplier": self.options.exp_multiplier.value,

@@ -85,18 +85,18 @@ def main() -> int:
         errors.append(f"in locations.json, not mapped: {sorted(set(locations) - set(location_mapping.values()))}")
 
     checked = 0
-    for goal in range(1, 11):
+    for goal in range(1, 12):  # 11: the goal "team_ogre", after the story
         # (shop checks, friendly matches, grades, tiers of challenge wins and of recruits); the last one is kept for the logic below
         for shop_checks, friendly, grades, tiers in ((0, 0, 2, 0), (3, 1, 0, 3), (0, 1, 1, 0),
                                                      (ShopChecks.range_end, 1, 2, 10)):
             multiworld = setup_multiworld(InazumaEleven3World,
-                                          options={"goal_chapter": goal, "shop_checks": shop_checks,
+                                          options={"goal": int(goal > 10), "goal_chapter": min(goal, 10), "shop_checks": shop_checks,
                                                    "friendly_matches": friendly, "friendly_match_grades": grades,
                                                    "friendly_match_extra_teams": bool(tiers),
                                                    "challenge_wins": tiers, "recruits": 10 - tiers if goal % 2 else tiers,
                                                    "special_recruits": bool(tiers)})
             world_names = {location.name for location in multiworld.get_locations(1) if location.address is not None}
-            base = {"goalch": goal, "chapter": goal, "shopn": shop_checks,
+            base = {"goalch": goal, "chapter": min(goal, 10), "shopn": shop_checks,
                     "friendlyn": 1 + grades if friendly else 0,
                     "extrateams": int(bool(friendly and tiers)),
                     "challengen": multiworld.worlds[1].fill_slot_data()["challenge_wins"],
@@ -117,7 +117,7 @@ def main() -> int:
                 state.collect(multiworld.worlds[1].create_item(name), prevent_sweep=True)
             reached = {location.name for location in multiworld.get_reachable_locations(state, 1)
                        if location.address is not None}
-            counts = base | {"chapter": reachable_chapter(goal, received)} | {code_of[name]: 1 for name in keys}
+            counts = base | {"chapter": reachable_chapter(min(goal, 10), received)} | {code_of[name]: 1 for name in keys}
             available = {name for name in shown if rules_met(locations[name].get("access_rules", []), counts)}
             if reached != available:
                 errors.append(f"goal {goal}, keys {keys}, {received} chapter items: world only {sorted(reached - available)}; "

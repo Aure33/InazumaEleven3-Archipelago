@@ -3,10 +3,25 @@ from dataclasses import dataclass
 from Options import Choice, DefaultOnToggle, PerGameCommonOptions, Range, Toggle
 
 
+class Goal(Choice):
+    """
+    What wins the game.
+    chapter: the end of the chapter set by Goal Chapter (10 is the whole story: beat Little Gigantes).
+    team_ogre: for a longer game, and only with Team Ogre Attacks! (Bomb Blast and Lightning Bolt do not have this
+    match). The whole story, then the quest that starts in the Central Park of Liocott Island after it: go to the
+    future, look for Canon, and beat Team Ogre in their stadium. Goal Chapter is ignored. The quest has no checks.
+    """
+
+    display_name = "Goal"
+    option_chapter = 0
+    option_team_ogre = 1
+    default = 0
+
+
 class GoalChapter(Range):
     """
-    The chapter whose end wins the game. Only the locations up to that chapter are included. 10 is the whole story:
-    beat Little Gigantes.
+    With the goal "chapter": the chapter whose end wins the game. Only the locations up to that chapter are included.
+    10 is the whole story: beat Little Gigantes.
     """
 
     display_name = "Goal Chapter"
@@ -134,6 +149,7 @@ class SpecialRecruits(Toggle):
 
 @dataclass
 class InazumaEleven3Options(PerGameCommonOptions):
+    goal: Goal
     goal_chapter: GoalChapter
     progressive_chapters: ProgressiveChapters
     exp_multiplier: ExpMultiplier

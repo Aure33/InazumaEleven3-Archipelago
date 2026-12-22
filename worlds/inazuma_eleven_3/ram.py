@@ -17,6 +17,10 @@ RELEASES = {5: "Team Ogre Attacks!", 4: "Bomb Blast", 3: "Lightning Bolt"}
 
 STORY_STEP = 0x72D5018
 """u32, script variable 65541: chapter x 10 000 + step (C25)."""
+AFTER_STORY_QUEST = 0x72D50D0
+"""u32, script variable 65587, kept in the save: the steps done of the quest in the future after the story (C90)."""
+TEAM_OGRE_BEATEN = 16
+"""Its bit set once Team Ogre is beaten at the end of that quest, and by nothing else."""
 CURRENT_MAP = 0x72DF008
 """8 bytes: the map code ("mr88b41") and a zero; empty on the title screen (C13)."""
 OPENED_CHESTS = 0x72DEA40
