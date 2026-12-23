@@ -19,7 +19,8 @@ A received death:
 - elsewhere, depends on death_link_penalty: 20% of the Prestige and Friendship Points, rounded up (points_left), or back
   to the title screen, once no scene runs;
 - on the title screen, is dropped.
-A defeat caused by a received death sends nothing back, even if the client is restarted before the match ends.
+A defeat caused by a received death sends nothing back, even if the client is restarted before the match ends, or if a
+scene splits the match in two parts: the second part is lost at once too.
 """
 from __future__ import annotations
 
@@ -120,9 +121,14 @@ class DeathTracker:
         started = state.playing and (last is None or not last.playing or (last.result != 0 and state.result == 0))
         if started:
             # Forced before the client was restarted, or a new match.
-            self.forced = last is None and state.goals == LOST_SCORE
+            self.forced = last is None and state.goals[1] >= LOST_SCORE[1]
             self.counted = False
             self.new_match = self.lost_at is not None
+        if (state.playing and state.phase in (ram.PHASE_BEFORE_SECOND_HALF, ram.PHASE_SECOND_HALF)
+                and state.goals[1] >= LOST_SCORE[1]):
+            # A scene split the match after a first half already lost that way: the map was shown for a moment, and the
+            # game gives the score back only once the second half starts. A new match never shows these phases first.
+            self.forced = True
         if self.new_match and state.playing and state.result == 0:
             # The phase of the match just lost may still be there: wait for one that belongs to the new match.
             if state.phase in (0, ram.PHASE_FIRST_HALF):
