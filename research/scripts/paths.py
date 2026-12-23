@@ -11,7 +11,6 @@ import os
 from pathlib import Path
 
 
-
 def default_dir() -> Path:
     """Le premier C:\\Users\\<compte>\\archipelago\\ie3_research, sans écrire le nom du compte ici."""
     found = sorted(Path("/mnt/c/Users").glob("*/archipelago/ie3_research"))
