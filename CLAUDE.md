@@ -181,13 +181,16 @@ Premier regard sur les ROM : [research/etude_rom.md](research/etude_rom.md). Dé
     worlds/inazuma_eleven_3/test test/general` ;
   - `research/.venv/bin/python research/scripts/build_world_data.py --check`, `build_other_releases.py --check` et `python3 tools/mass_seeds.py --count 60` ;
   - pack PopTracker, avec le Python du clone d'Archipelago : `tools/build_poptracker.py` puis `tools/check_poptracker.py`.
-- Le dépôt GitHub est **privé**. S'il devient public un jour : aucun chemin personnel, adresse de room, nom de joueur
-  ou adresse mail dans les issues et commits.
+- Le dépôt GitHub est **public** depuis le 2026-12-23 (historique réécrit ce jour-là) : **aucun** chemin personnel, adresse
+  de room, nom de joueur ou adresse mail dans les fichiers, issues, PR et commits. Auteur des commits : l'adresse
+  `noreply` de GitHub (`git config user.email` du dépôt).
+- Dans ce fichier et les skills, `C:\Users\me` et `D:\ROMs` remplacent les vrais dossiers, notés dans
+  `CLAUDE.local.md` (hors de Git).
 
 ## Environnement
 | Élément | Emplacement |
 |---|---|
-| Ce dépôt | `~/Coding/ArchipelagoRom/InazumaEleven3-Archipelago` (WSL2 Ubuntu 24.04), GitHub `Aure33/InazumaEleven3-Archipelago` (privé) |
+| Ce dépôt | `~/Coding/ArchipelagoRom/InazumaEleven3-Archipelago` (WSL2 Ubuntu 24.04), GitHub `Aure33/InazumaEleven3-Archipelago` (public) |
 | Archipelago (sources, venv) | `~/Coding/ArchipelagoRom/Archipelago` (tag `0.6.8`, `.venv`, Python 3.12), partagé avec IE1 / IE2 : le world y sera relié par un lien symbolique (`worlds/inazuma_eleven_3`, masqué par `.git/info/exclude` du clone) |
 | Archipelago de l'utilisateur (Windows) | `C:\ProgramData\Archipelago` (`custom_worlds\`, `Players\`, `output\`) : **le sien**. N'y toucher que s'il le demande, et jamais pendant que son BizHawk Client est ouvert |
 | Archipelago de Claude (Windows) | `C:\Users\me\archipelago\Archipelago-research` : copie 0.6.8 pour les essais réels, partagée avec IE1 / IE2 ; son `host.yaml` est à Claude |
