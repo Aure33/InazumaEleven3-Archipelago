@@ -29,13 +29,10 @@ open the pack and connect it to the room. It shows the chests where they stand i
 chapter ends, and the checks of your options (**Shops**, **Friendly**, **Challenges** and **Recruits** tabs), with the
 door keys and region maps you hold. It follows the area you are in.
 
-The room maps of the released pack are grey boxes: they are images of the game, which cannot be distributed. To get
-them, add them from your own ROM (the ROM is only read, and nothing is sent anywhere):
+The rooms show their map from the game. If yours are grey boxes, you have the pack of a `dev` pre-release that was just
+rebuilt: download it again later, or add the maps from your own ROM (the ROM is only read, and nothing is sent anywhere):
 
-1. Download `inazuma_eleven_3_poptracker.zip` (do not put it in PopTracker yet).
-2. Open the Archipelago Launcher and click **Inazuma Eleven 3 PopTracker maps** (with the world installed).
-3. Pick your decrypted `.3ds` dump (any of the three games), then pick the zip.
-4. It writes `inazuma_eleven_3_poptracker_maps.zip` next to the zip. Put that one in the `packs` folder of PopTracker
+1. Open the Archipelago Launcher and click **Inazuma Eleven 3 PopTracker maps** (with the world installed).
+2. Pick your decrypted `.3ds` dump (any of the three games), then pick the zip.
+3. It writes `inazuma_eleven_3_poptracker_maps.zip` next to the zip. Put that one in the `packs` folder of PopTracker
    instead of the first, and reopen PopTracker.
-
-Do this again for each new version of the pack. Do not share the pack with the maps: it contains images of the game.

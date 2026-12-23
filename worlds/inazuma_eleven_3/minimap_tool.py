@@ -1,6 +1,7 @@
 """Add the game's minimaps to the PopTracker pack, from the player's own ROM.
 
-The pack on GitHub shows grey boxes where the maps go: the maps are images of the game, so they cannot be distributed.
+The pack of a release has the maps. One built without the ROM (by the CI, so the `dev` pre-release just after an update)
+shows grey boxes instead: this tool fills them.
 This tool reads them from the player's ROM (a decrypted .3ds dump of one of the three European cartridges) and pastes
 them on the pack's boards. The ROM is only read. Nothing from it is kept anywhere but in the pack the player gets.
 
