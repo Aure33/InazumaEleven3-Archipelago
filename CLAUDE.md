@@ -173,6 +173,8 @@ Premier regard sur les ROM : [research/etude_rom.md](research/etude_rom.md). Dé
   - pré-version `dev` reconstruite à chaque push sur `main`, dès que `worlds/inazuma_eleven_3` existe ;
   - stable = tag `vX.Y.Z` égal à `world_version` (procédure : skill `release`), **seulement quand l'utilisateur le
     demande**.
+- **Pack PopTracker avec mini-cartes** (D49, #105) : après chaque push sur `main` (la CI refait la `dev` avec des cases
+  grises) et après chaque version stable, lancer `tools/release_pack.sh dev` (ou `vX.Y.Z`). Jamais d'image dans Git.
 - Avant un commit :
   - `tools/check_no_game_files.sh` ;
   - `uvx ruff check research tools` ;

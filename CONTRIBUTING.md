@@ -65,11 +65,14 @@ GitHub does not enforce these rules. They are a convention.
 
 ## Releases
 
-- **Dev**: every push to `main` rebuilds the `dev` pre-release, made of the apworld and the YAML template. Its
-  notes are the `## Unreleased` section of `CHANGELOG.md`. Nothing is built until the world exists.
+- **Dev**: every push to `main` rebuilds the `dev` pre-release, made of the apworld, the YAML template
+  and the PopTracker pack. Its notes are the `## Unreleased` section of `CHANGELOG.md`. CI has no ROM, so its pack has
+  grey boxes: run `tools/release_pack.sh dev` afterwards when testers need the room minimaps. Nothing is built until the world exists.
 - **Stable**:
   1. Set `world_version` in `worlds/inazuma_eleven_3/archipelago.json`.
   2. Rename `## Unreleased` in `CHANGELOG.md` to `## X.Y.Z — <title>` and add a new, empty `## Unreleased` above it.
   3. Merge.
   4. Run `git tag -a vX.Y.Z -m "…" && git push origin vX.Y.Z`. The release workflow checks that the tag matches
      `world_version`, runs the tests and publishes the release.
+  5. Once the release is out, run `tools/release_pack.sh vX.Y.Z` on a PC that has the ROM: it replaces the pack of the
+     CI with the one that has the room minimaps. They are only published inside that pack, never committed.

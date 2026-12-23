@@ -3,8 +3,8 @@
 The pack has one tab per area with a card per room: its minimap from the game (top screen) with a pin on each chest,
 where it stands (tools/poptracker_pins.json, made from the ROM by `research/scripts/minimaps.py pins`), a Story tab with
 the story matches and the end of each chapter, a Shops tab with a card per shop, one tab per other option, and the
-progression items (door keys and region maps). The minimaps come from the player's own ROM: extract them first (they
-stay in build/, out of Git), or the cards get a grey box:
+progression items (door keys and region maps). The minimaps come from the ROM: extract them first (they stay in
+build/, out of Git), or the cards get a grey box:
     research/.venv/bin/python research/scripts/minimaps.py render build/tracker_assets/minimaps
 
 Logic: the same as rules.py, location by location (door keys, region maps), plus the story chapter the player has
@@ -14,8 +14,9 @@ connection of PopTracker: received items and checked locations come from the ser
 
 Run with the Python of the Archipelago clone (it imports the world):
     ~/Coding/ArchipelagoRom/Archipelago/.venv/bin/python tools/build_poptracker.py [--deploy <PopTracker packs folder>]
-Output: build/poptracker/inazuma_eleven_3/ and build/poptracker/inazuma_eleven_3.zip. Without the minimaps, nothing
-of the game goes in it: that is the pack to publish (the player adds the maps with worlds/.../minimap_tool.py).
+Output: build/poptracker/inazuma_eleven_3/ and build/poptracker/inazuma_eleven_3.zip. Without the minimaps the
+pack still works, with grey boxes (that is the one CI builds); with --require-minimaps the build fails instead.
+tools/release_pack.sh publishes the complete pack on a release.
 """
 from __future__ import annotations
 
@@ -533,6 +534,9 @@ Archipelago:AddRetrievedHandler("storage retrieved handler", onStorage)
 
 
 if __name__ == "__main__":
+    missing = sorted({data.map for data in CHESTS if not (MINIMAPS / f"{data.map}.png").exists()})
+    if "--require-minimaps" in sys.argv[1:] and missing:
+        sys.exit(f"Minimaps missing in {MINIMAPS}: {', '.join(missing)}")
     build()
     if "--deploy" in sys.argv[1:]:
         target = Path(sys.argv[sys.argv.index("--deploy") + 1]) / "inazuma_eleven_3"

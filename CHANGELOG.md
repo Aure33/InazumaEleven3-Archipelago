@@ -5,6 +5,7 @@ This file lists the notable changes to the world. Versions follow `world_version
 
 ## Unreleased
 
+- PopTracker pack: the pack to download now shows the **maps of the rooms**; there is nothing to add from your ROM.
 - Fixed: with **Death Link**, a death received in the first half of a match cut in two by a scene (the final) was sent
   back at the end of the match. The second half is now lost at once too, and nothing is sent back.
 - Fixed: with **Shop Checks**, the goods of most shops outside Inazuma were those of another shop, so buying them sent
@@ -21,8 +22,7 @@ This file lists the notable changes to the world. Versions follow `world_version
   game with *Bomb Blast*.
 - Option **Goal**: `team_ogre` asks for the match against Team Ogre after the story, only in *Team Ogre Attacks!*. The
   default stays the end of a chapter. Tried in game to the end.
-- PopTracker pack: each chest is now at its place on the map of its room. The maps are grey boxes in the released pack;
-  the new Launcher tool **Inazuma Eleven 3 PopTracker maps** adds them from your own ROM.
+- PopTracker pack: each chest is now at its place on the map of its room.
 - Option **Friendly Match Extra Teams** (off by default): with Friendly Matches, the 13 captains of the Exhibition Route
   and Team D are checks too. Tried in game with one captain.
 - Fixed: 50 chests and 6 shops were expected too early or with the wrong region map (Inazuma Hospital, Tower, Hobbes's
