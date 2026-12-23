@@ -141,6 +141,30 @@ class TestReceiveDeath(TestCase):
         self.assertEqual((False, "lose"), tracker.in_game(forced))
         self.assertFalse(any(sent(tracker, forced._replace(result=3), *[state(result=3)] * CONTROL_PASSES)))
 
+    def test_second_part_of_a_forced_loss(self) -> None:
+        """The final, seen in the game: first half lost 0-40, a scene on the map, second half, title screen (C99)."""
+        first, second = match(goals=LOST_SCORE), match(phase=4, goals=LOST_SCORE)
+        for others in (LOST_SCORE, bytes([0, 41])):  # the opponents may score again before the match ends
+            tracker = DeathTracker()
+            run(tracker, state(), match())
+            tracker.receive()
+            self.assertEqual([(False, "lose"), (False, "lose")], run(tracker, match(), first))
+            between = (first._replace(phase=2), state(phase=2, goals=LOST_SCORE, scene_running=True),
+                       match(phase=3, goals=bytes(2)))
+            self.assertFalse(any(sent(tracker, *between)))
+            self.assertEqual([(False, "lose")] * 2, run(tracker, second, second._replace(goals=others)))
+            run(tracker, match(phase=5, goals=others))
+            self.assertFalse(any(tracker.on_title_screen() for _ in range(TITLE_PASSES * 3)))
+
+    def test_new_match_after_a_forced_loss(self) -> None:
+        """The score and the phase of the match lost may stay in memory for a moment: the new match is not lost."""
+        tracker = DeathTracker()
+        run(tracker, state(), match())
+        tracker.receive()
+        run(tracker, match(), match(goals=LOST_SCORE), state(phase=5, goals=LOST_SCORE))
+        self.assertEqual([None] * 3, [action for _, action in run(
+            tracker, match(phase=5, goals=LOST_SCORE), match(phase=0), match())])
+
     def test_outside_a_match(self) -> None:
         tracker = DeathTracker()
         tracker.receive()

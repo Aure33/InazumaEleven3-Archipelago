@@ -5,6 +5,8 @@ This file lists the notable changes to the world. Versions follow `world_version
 
 ## Unreleased
 
+- Fixed: with **Death Link**, a death received in the first half of a match cut in two by a scene (the final) was sent
+  back at the end of the match. The second half is now lost at once too, and nothing is sent back.
 - Fixed: with **Shop Checks**, the goods of most shops outside Inazuma were those of another shop, so buying them sent
   nothing. Every shop now has its own goods. Generate a new seed to get this fix.
 - Fixed: the 6 chests of Raimon's **Main Building** are no longer checks, because the game keeps its door closed until the
