@@ -1,7 +1,7 @@
 """Emplacement du dossier de recherche côté Windows (vu depuis WSL) et des 3 ROM de Claude, à un seul endroit.
 
-Dossier par défaut : C:\\Users\\me\\archipelago\\ie3_research. Un autre PC : variable d'environnement
-IE3_RESEARCH_DIR (chemin WSL, ex. /mnt/c/Users/moi/ie3_research).
+Par défaut : le dossier archipelago\\ie3_research trouvé dans C:\\Users. Ailleurs : variable d'environnement
+IE3_RESEARCH_DIR (chemin WSL, ex. /mnt/c/Users/me/ie3_research).
 ROM de travail : variable IE3_ROM = ogre3ds (par défaut : le jeu 3DS européen, cible du world, D10), ou une ROM DS
 japonaise de référence (D11) : spark, bomber, ogre. Les outils DS (ndspy, rom_find, ssd) ne lisent que les ROM DS.
 """
@@ -10,7 +10,15 @@ from __future__ import annotations
 import os
 from pathlib import Path
 
-RESEARCH_DIR = Path(os.environ.get("IE3_RESEARCH_DIR", "/mnt/c/Users/me/archipelago/ie3_research"))
+
+
+def default_dir() -> Path:
+    """Le premier C:\\Users\\<compte>\\archipelago\\ie3_research, sans écrire le nom du compte ici."""
+    found = sorted(Path("/mnt/c/Users").glob("*/archipelago/ie3_research"))
+    return found[0] if found else Path("/mnt/c/Users/me/archipelago/ie3_research")
+
+
+RESEARCH_DIR = Path(os.environ.get("IE3_RESEARCH_DIR") or default_dir())
 REMOTE_DIR = RESEARCH_DIR / "remote"  # ordres, comptes rendus, captures
 DUMP_DIR = RESEARCH_DIR / "dumps"  # photos de la mémoire
 ROMS = {

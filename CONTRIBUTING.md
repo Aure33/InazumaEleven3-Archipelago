@@ -30,7 +30,7 @@ Only names and facts go into `research/`, each with its source. `.gitignore` blo
 Dependabot pull requests (monthly updates of the GitHub Actions) are the only ones without an issue: check the
 release notes of the action for breaking changes, then merge if the checks are green.
 
-The repository is private on a free plan, so GitHub cannot enforce these rules. They are a convention.
+GitHub does not enforce these rules. They are a convention.
 
 ## Board
 

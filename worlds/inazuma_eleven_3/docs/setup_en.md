@@ -7,7 +7,8 @@ Encore) with the BizHawk Client of Archipelago.
 
 - [Archipelago](https://github.com/ArchipelagoMW/Archipelago/releases) 0.6.8 or later.
 - [BizHawk](https://tasvideos.org/BizHawk/ReleaseHistory) 2.10 or later (3DS core Encore, OpenGL 4.3).
-- Your own decrypted copy of *Inazuma Eleven 3: Team Ogre Attacks!* (Europe), dumped from your cartridge.
+- Your own decrypted copy of *Inazuma Eleven 3* (Europe), dumped from your cartridge: *Team Ogre Attacks!*, *Bomb Blast*
+  or *Lightning Bolt*.
 
 ## Playing
 

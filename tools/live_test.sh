@@ -11,7 +11,7 @@
 set -euo pipefail
 
 ARCHIPELAGO="${ARCHIPELAGO:-$HOME/Coding/ArchipelagoRom/Archipelago}"
-WINDOWS_ARCHIPELAGO="${WINDOWS_ARCHIPELAGO:-/mnt/c/Users/me/archipelago/Archipelago-research}"
+WINDOWS_ARCHIPELAGO="${WINDOWS_ARCHIPELAGO:-$(compgen -G "/mnt/c/Users/*/archipelago/Archipelago-research" | head -1 || true)}"
 LIVE="${LIVE:-$HOME/.cache/ie3_live}"
 PORT=38281
 mkdir -p "$LIVE"
