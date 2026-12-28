@@ -4,7 +4,7 @@ from unittest import TestCase
 from worlds.LauncherComponents import components
 
 from .. import ram
-from ..chapters import QUIET_STEPS, items_needed, reachable_chapter, step_to_write
+from ..chapters import NEXT_SCENES, QUIET_STEPS, items_needed, open_messages, reachable_chapter, step_to_write
 from ..client import (DOOR_KEY_IDS, SHUFFLED_GIFTS, STORY_STEPS, InazumaEleven3Client, Snapshot, bought,
                       chest_opened, done_locations, gift_take_backs, goal_reached, in_game, key_quantities, newly_opened, received_writes, release_of,
                       tracker_keys, chapter_of)
@@ -91,6 +91,17 @@ class TestClient(TestCase):
         self.assertEqual((100200, 10, False), step_to_write(100199, 9, 10))
         self.assertIsNone(step_to_write(30200, 0, 2))  # past the goal chapter: nothing is locked
         self.assertIsNone(step_to_write(20200, 0, 10))  # the scene has been played: too late to hold
+
+    def test_an_open_chapter_says_where_to_go(self) -> None:
+        self.assertEqual(QUIET_STEPS.keys(), NEXT_SCENES.keys())
+        for chapter, scene in NEXT_SCENES.items():
+            for room in (scene.map, "mr02b01"):
+                shown, logged = open_messages(chapter, room)
+                self.assertLessEqual(len(shown), 45)  # BizHawk cuts what is wider than its window
+                self.assertIn(scene.action, logged)
+                self.assertEqual(scene.on_arrival and room == scene.map, "come back" in shown)
+                self.assertEqual("come back" in shown, "come back" in logged)
+        self.assertEqual("Chapter 2 open: Raimon dormitory", open_messages(2, "mr07b04")[0])
 
     def test_chapter_shown_to_the_tracker(self) -> None:
         self.assertEqual(1, reachable_chapter(2, 0))

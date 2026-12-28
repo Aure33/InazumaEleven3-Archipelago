@@ -26,8 +26,8 @@ While the client is connected, a chest says which item it really holds and for w
 
 - **Progressive Chapters** (on by default): a new chapter waits for one more Progressive Chapter item. The chapter
   starts, then its story stops until the item is received; you can walk and travel meanwhile. The client holds the story and
-  releases it: if you saved while waiting, connect it to go on. If the chapter opens while you stand where its next
-  scene happens, leave the map and come back.
+  releases it: if you saved while waiting, connect it to go on. When the chapter opens, BizHawk and the client say
+  where to go: follow them, not the task shown by the game. If you already stand there, leave the map and come back.
 - **Experience Multiplier**: the experience your players gain is multiplied (x1.25 to x5). Connect the client
   before playing: if experience was already gained since the game started, it applies after a restart.
 
