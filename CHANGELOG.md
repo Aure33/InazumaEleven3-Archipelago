@@ -5,6 +5,8 @@ This file lists the notable changes to the world. Versions follow `world_version
 
 ## Unreleased
 
+- **Shop Checks**: in a shop, each good still to buy now shows **what it sends and to whom** in place of its name, as in
+  the first two games. Works with the seeds already generated.
 - **Progressive Chapters**: when a chapter opens, BizHawk and the client now say **where the story goes on** (for chapter 2,
   the Raimon dormitory, even though the game still asks you to go to the pitch), and when you have to leave the map and
   come back. Works with the seeds already generated.

@@ -12,7 +12,7 @@ import re
 from collections.abc import Collection, Iterable
 from typing import TYPE_CHECKING, NamedTuple
 
-from NetUtils import ClientStatus
+from NetUtils import ClientStatus, NetworkItem
 import worlds._bizhawk as bizhawk
 from worlds._bizhawk.client import BizHawkClient
 
@@ -27,8 +27,10 @@ from .locations import (CHALLENGES, CHAPTER_ID_BASE, CHEST_ID_BASE, FRIENDLY_CHE
                         LOCATION_NAME_TO_ID, RECRUITS, SPECIAL_RECRUITS, FriendlyCheck,
                         chapter_end_step, in_roster, players_recruited, random_challenges_won)
 from .options import DeathLinkPenalty, Goal
-from .releases import TEAM_OGRE_ATTACKS, Contents, Release, chapter_under_way, data_of
+from .releases import TEAM_OGRE_ATTACKS, Contents, Good, Release, chapter_under_way, data_of
 from .rom import PATCH_FILE_ENDING
+from .shop_items import LANGUAGE_ITEM, SHOP_ITEMS
+from .shops import (find_table, language_of, offer_name, price_of, record_address, renamed, scramble, unscramble)
 
 if TYPE_CHECKING:
     from worlds._bizhawk.context import BizHawkClientContext
@@ -48,6 +50,9 @@ SHUFFLED_GIFTS = {LOCATION_NAME_TO_ID[data.name]: data for data in STORY_GIFTS i
 """Story gift location -> the gift, for the gifts whose item is in the pool: the client takes them back."""
 DOOR_KEY_IDS = frozenset(number for name, (number, kind) in ITEMS.items() if kind == "key" and "key" in name.lower())
 """Door keys: the doors check them in the bag, so their quantity is kept equal to the number received (IE2 D16)."""
+
+READ_LIMIT = 0x8000
+"""Most bytes read at once: the answer of BizHawk, in base64, has to stay under 64 KiB."""
 
 
 class Snapshot(NamedTuple):
@@ -223,6 +228,12 @@ class InazumaEleven3Client(BizHawkClient):
         """What the chest message was last chosen from: nothing is changed while the player stands still."""
         self.shop_told: str = ""
         """The shop room whose checks were listed since the player came in."""
+        self.item_table: int | None = None
+        """Address of the game's table of items (shops.py), once found."""
+        self.table_missing_from: str = ""
+        """The room where the table was last looked for in vain."""
+        self.renamed: set[int] = set()
+        """Goods whose name in the table may not be the game's own."""
         self.release: str | None = None
         self.data = TEAM_OGRE_ATTACKS
         self.goal_warned = False
@@ -242,6 +253,8 @@ class InazumaEleven3Client(BizHawkClient):
         self.previous, self.pending, self.sent_to_tracker, self.gift_floors = None, [], {}, {}
         self.scouted, self.chest_text_seen, self.shop_told = None, None, ""
         self.release, self.data, self.goal_warned = release, data_of(release), False
+        self.item_table, self.table_missing_from = None, ""
+        self.renamed = {good.item for good in self.data.goods.values()}  # unknown: the first pass looks at all of them
         self.death = DeathTracker()  # a new game: nothing seen yet
         ctx.game = self.game
         ctx.items_handling = 0b111  # every item comes from the server, own world included (chests are taken back)
@@ -292,6 +305,8 @@ class InazumaEleven3Client(BizHawkClient):
             snapshot = await self.take_back_original_items(ctx, snapshot)
             snapshot = await self.take_back_gifts(ctx, snapshot)
             snapshot = await self.check_shops(ctx, snapshot)
+            if (ctx.slot_data or {}).get("shop_checks", True):
+                await self.set_shop_names(ctx, snapshot)
             if not ctx.finished_game and goal_reached(snapshot, ctx.slot_data):
                 await ctx.send_msgs([{"cmd": "StatusUpdate", "status": ClientStatus.CLIENT_GOAL}])
                 ctx.finished_game = True
@@ -394,23 +409,67 @@ class InazumaEleven3Client(BizHawkClient):
             await bizhawk.display_message(ctx.bizhawk_ctx, f"Found your {name}" if found.player == ctx.slot
                                           else f"Sent {name} to {ctx.player_names[found.player]}")
 
-    def tell_shop(self, ctx: BizHawkClientContext, snapshot: Snapshot) -> None:
-        """List in the client, once per visit, what the goods still to buy in this shop send: the game reads their names
-        from its files each time the list opens, so they cannot be changed there (research/decisions.md, C47, D38)."""
+    def goods_to_check(self, ctx: BizHawkClientContext, snapshot: Snapshot) -> dict[int, tuple[Good, NetworkItem]]:
+        """Item number -> the good and what its check holds, for the goods still to buy in this room, cheapest first."""
         room = snapshot.map_code.rstrip(b"\0").decode("ascii", "replace")
-        if room == self.shop_told:
+        left = ctx.server_locations - ctx.checked_locations - ctx.locations_checked
+        goods = [(good, ctx.locations_info[location_id]) for location_id, good in self.data.goods.items()
+                 if good.map == room and location_id in left and location_id in ctx.locations_info]
+        return {good.item: (good, found) for good, found in sorted(goods, key=lambda pair: (pair[0].price, pair[0].name))}
+
+    def tell_shop(self, ctx: BizHawkClientContext, snapshot: Snapshot) -> None:
+        """List in the client, once per visit, what the goods still to buy in this shop send."""
+        room = snapshot.map_code.rstrip(b"\0").decode("ascii", "replace")
+        if room == self.shop_told or not ctx.locations_info:  # the answer of scout may be on its way
             return
-        if not ctx.locations_info:
-            return  # the answer of scout is on its way
         self.shop_told = room
-        done = ctx.checked_locations | ctx.locations_checked
-        for location_id in sorted(ctx.server_locations - done):
-            good, found = self.data.goods.get(location_id), ctx.locations_info.get(location_id)
-            if good is None or good.map != room or found is None:
-                continue
-            logger.info(f"{good.name}: buy it for "
-                        f"{ctx.item_names.lookup_in_slot(found.item, found.player)} "
+        for good, found in self.goods_to_check(ctx, snapshot).values():
+            logger.info(f"{good.name}: buy it for {ctx.item_names.lookup_in_slot(found.item, found.player)} "
                         f"({ctx.player_names[found.player]})")
+
+    async def find_item_table(self, ctx: BizHawkClientContext, room: str) -> int | None:
+        """The table of the items, looked for once per room while it is missing."""
+        if self.item_table is None and self.table_missing_from != room:
+            memory = b""
+            for start in range(0, ram.ITEM_TABLE_AREA_SIZE, READ_LIMIT):
+                memory += (await bizhawk.read(ctx.bizhawk_ctx, [
+                    (ram.ITEM_TABLE_AREA + start, READ_LIMIT, ram.FCRAM)]))[0]
+            self.item_table = find_table(memory)
+            self.table_missing_from = room if self.item_table is None else ""
+        return self.item_table
+
+    async def set_shop_names(self, ctx: BizHawkClientContext, snapshot: Snapshot) -> None:
+        """In a shop's room, name each good still to check after what it sends; elsewhere, give back its own name."""
+        offers = self.goods_to_check(ctx, snapshot)
+        items = sorted(self.renamed | offers.keys())
+        if not items:
+            return
+        room = snapshot.map_code.rstrip(b"\0").decode("ascii", "replace")
+        table = await self.find_item_table(ctx, room)
+        if table is None:
+            return
+        ogre = self.data is TEAM_OGRE_ATTACKS
+        addresses = [record_address(table, item, ogre) for item in (LANGUAGE_ITEM, *items)]
+        records = await bizhawk.read(ctx.bizhawk_ctx, [
+            (address, ram.ITEM_RECORD_SIZE, ram.FCRAM) for address in addresses])
+        language, *clear = [unscramble(record) for record in records]
+        spoken = language_of(language)
+        prices = {good.item: good.price for good in self.data.goods.values()}
+        if spoken is None or any(price_of(record) != prices[item] for item, record in zip(items, clear, strict=True)):
+            self.item_table, self.table_missing_from = None, room  # not the table we know: look again elsewhere
+            return
+        guards, writes = [(ram.CURRENT_MAP, snapshot.map_code, ram.FCRAM)], []
+        for item, address, scrambled, record in zip(items, addresses[1:], records[1:], clear, strict=True):
+            if item in offers:
+                found = offers[item][1]
+                name = offer_name(ctx.item_names.lookup_in_slot(found.item, found.player), ctx.player_names[found.player])
+            else:
+                name = SHOP_ITEMS[item][1][spoken]
+            wanted = scramble(renamed(record, name))
+            if wanted != scrambled:
+                writes.append((address, wanted, ram.FCRAM))
+        if not writes or await bizhawk.guarded_write(ctx.bizhawk_ctx, writes, guards):
+            self.renamed = set(offers)
 
     async def set_chest_text(self, ctx: BizHawkClientContext, snapshot: Snapshot) -> None:
         """Near a closed chest, the game's reward messages say what the chest really holds (chest_text.py)."""

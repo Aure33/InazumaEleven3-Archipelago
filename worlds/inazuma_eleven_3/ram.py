@@ -100,5 +100,14 @@ CHEST_TEXTS = (
     ChestText(0x78C6A9C, (0x2A4994, 0x2A49AB, 0x2A49D5, 0x295C05, 0x295C1D, 0x295C6F), 0x7A94C94, 0x29CC94, 166),
 )
 """English, French, German: all three are always in memory."""
+ITEM_TABLE_AREA, ITEM_TABLE_AREA_SIZE = 0x12A0000, 0x20000
+"""Where to look for the start of the table of the items: 0x12B3400 in Team Ogre Attacks!, 0x12B2280 in the two other
+releases (C104)."""
+ITEM_RECORD_SIZE = 44
+"""One record once unscrambled: the name, then numbers (C8, C44)."""
+ITEM_NAME_SIZE = 29
+"""Room of the name, its final zero included."""
+ITEM_PRICE = 32
+"""u16 in the record."""
 ITEM_CAP = 99
 POINTS_CAP = 999_999

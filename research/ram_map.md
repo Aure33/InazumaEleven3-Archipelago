@@ -31,6 +31,7 @@ IE1 C81)**, score et chrono, compteurs de Défis, points (motivation / amitié o
 | **Scène occupée** | FCRAM | **0x72DEA18** | u32 | ✅ | 1 pendant les scènes et dialogues de l'ouverture, 0 au contrôle de Mark et menu ouvert (photos de 2 lancements, puis `watch` sur une nouvelle partie) ; même motif qu'IE1 C71 (C26) | 2026-12-12 |
 | **Étape de scène** | FCRAM | **0x72DEA30** | u32 | ✅ | 2, 3, 4, 1 pendant les scènes, 0 au contrôle (même essai) ; aiguillage lu dans le code, 5 = appliquer le changement d'écran demandé (C93) | 2026-12-12 |
 | Partie chargée ? | FCRAM | 0x72DEA28 | u32 | 🔍 | 0 à l'écran titre, 1 après la 1re scène ; 0 juste après Continue | 2026-12-12 |
+| **Table des articles** (`item.dat`, fiches brouillées, sans celles qui n'ont pas de nom) | FCRAM | **0x12B3400** ; *Bomb Blast* et *Lightning Bolt* : 0x12B2280 | 44 par fiche | ✅ | nom récrit → affiché dans la boutique (C104) ; même place après redémarrage et en français | 2026-12-28 |
 | **Fiche d'un joueur de l'équipe**, emplacement s (0 = premier de la liste) | FCRAM | **0x12BFF80** + 0x6C × s | 0x6C par joueur | ✅ | bissection par écriture : 31 à 0x12BFF80 → « Experience 31 » au menu (C35) | 2026-12-12 |
 | — Expérience totale | FCRAM | fiche + 0x00 | u32 | ✅ | écrit 30 → 31 / 45 (menu de Mark), 7 (Nathan, emplacement 1), 9 (Kevin, 2) ; le niveau ne suit pas tout seul | 2026-12-12 |
 | — PV / PT actuels | FCRAM | fiche + 0x34 / + 0x36 | u16 chacun | 🟡 | égaux au menu sur 4 joueurs (36 / 94 Mark, 16 / 59 Nathan) ; pas écrits | 2026-12-12 |

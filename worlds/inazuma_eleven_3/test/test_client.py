@@ -206,3 +206,4 @@ class TestClient(TestCase):
         inventory[key] = 1  # bought in a shop, never received
         self.assertEqual({key: 0}, key_quantities(bytes(inventory), []))
         self.assertEqual({}, key_quantities(bytes(inventory), [key]))
+
