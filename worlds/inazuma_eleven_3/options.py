@@ -75,7 +75,7 @@ class ShopChecks(Range):
     """
     The first purchase of a shop good sends a check: this sets how many goods of each shop are checks, cheapest first
     (0 for none, 8 at most). Prices stay the same; once bought, the good is sold as usual. Nothing needed to go on is
-    placed in a shop. The shop does not yet show what a good sends.
+    placed in a shop. When you come in, BizHawk and the client list the goods to buy and what each sends.
     """
 
     display_name = "Shop Checks"

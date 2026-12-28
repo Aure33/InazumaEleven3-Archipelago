@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import logging
 import re
+import time
 from collections.abc import Collection, Iterable
 from typing import TYPE_CHECKING, NamedTuple
 
@@ -48,6 +49,10 @@ SHUFFLED_GIFTS = {LOCATION_NAME_TO_ID[data.name]: data for data in STORY_GIFTS i
 """Story gift location -> the gift, for the gifts whose item is in the pool: the client takes them back."""
 DOOR_KEY_IDS = frozenset(number for name, (number, kind) in ITEMS.items() if kind == "key" and "key" in name.lower())
 """Door keys: the doors check them in the bag, so their quantity is kept equal to the number received (IE2 D16)."""
+
+
+SHOP_LINE_SECONDS = 1.0
+"""Time between two lines of a shop's list on the screen: all at once, they would go before being read."""
 
 
 class Snapshot(NamedTuple):
@@ -194,6 +199,12 @@ def bought(price: int, spent: int, added: int) -> bool:
     return 0 < price <= spent and added > 0
 
 
+def shop_line(good: str, item: str, player: str | None) -> str:
+    """What buying `good` sends, for the screen: the start matters most, BizHawk cuts the end. `player` is None for the
+    player's own item."""
+    return f"Buy {good}: {item}" + (f" ({player})" if player else "")
+
+
 def chapter_items(ctx: BizHawkClientContext) -> int:
     """Progressive Chapter items received (option progressive_chapters)."""
     wanted = ITEM_NAME_TO_ID[PROGRESSIVE_CHAPTER]
@@ -223,6 +234,9 @@ class InazumaEleven3Client(BizHawkClient):
         """What the chest message was last chosen from: nothing is changed while the player stands still."""
         self.shop_told: str = ""
         """The shop room whose checks were listed since the player came in."""
+        self.shop_lines: list[str] = []
+        """Lines of that list still to show on the screen."""
+        self.shop_line_time = 0.0
         self.release: str | None = None
         self.data = TEAM_OGRE_ATTACKS
         self.goal_warned = False
@@ -241,6 +255,7 @@ class InazumaEleven3Client(BizHawkClient):
         logger.info(f"Inazuma Eleven 3: {release}")
         self.previous, self.pending, self.sent_to_tracker, self.gift_floors = None, [], {}, {}
         self.scouted, self.chest_text_seen, self.shop_told = None, None, ""
+        self.shop_lines = []
         self.release, self.data, self.goal_warned = release, data_of(release), False
         self.death = DeathTracker()  # a new game: nothing seen yet
         ctx.game = self.game
@@ -286,7 +301,7 @@ class InazumaEleven3Client(BizHawkClient):
                 await ctx.check_locations(new_checks)
                 await self.tell_found_items(ctx, new_checks)
             await self.set_chest_text(ctx, snapshot)
-            self.tell_shop(ctx, snapshot)
+            await self.tell_shop(ctx, snapshot)
             await self.set_exp_multiplier(ctx)
             await self.send_to_tracker(ctx, snapshot)
             snapshot = await self.take_back_original_items(ctx, snapshot)
@@ -394,23 +409,27 @@ class InazumaEleven3Client(BizHawkClient):
             await bizhawk.display_message(ctx.bizhawk_ctx, f"Found your {name}" if found.player == ctx.slot
                                           else f"Sent {name} to {ctx.player_names[found.player]}")
 
-    def tell_shop(self, ctx: BizHawkClientContext, snapshot: Snapshot) -> None:
-        """List in the client, once per visit, what the goods still to buy in this shop send: the game reads their names
-        from its files each time the list opens, so they cannot be changed there (research/decisions.md, C47, D38)."""
+    async def tell_shop(self, ctx: BizHawkClientContext, snapshot: Snapshot) -> None:
+        """List once per visit, in the client and on the screen, what the goods still to buy in this shop send, cheapest
+        first: the game reads their names from its files each time the list opens, so they cannot be changed there
+        (research/decisions.md, C47, D38)."""
         room = snapshot.map_code.rstrip(b"\0").decode("ascii", "replace")
-        if room == self.shop_told:
-            return
-        if not ctx.locations_info:
-            return  # the answer of scout is on its way
-        self.shop_told = room
-        done = ctx.checked_locations | ctx.locations_checked
-        for location_id in sorted(ctx.server_locations - done):
-            good, found = self.data.goods.get(location_id), ctx.locations_info.get(location_id)
-            if good is None or good.map != room or found is None:
-                continue
-            logger.info(f"{good.name}: buy it for "
-                        f"{ctx.item_names.lookup_in_slot(found.item, found.player)} "
-                        f"({ctx.player_names[found.player]})")
+        if room != self.shop_told:
+            self.shop_lines = []  # the player left: the rest of the list is of no use
+            if not ctx.locations_info:
+                return  # the answer of scout is on its way
+            self.shop_told = room
+            done = ctx.checked_locations | ctx.locations_checked
+            goods = [(self.data.goods[location_id], ctx.locations_info[location_id]) for location_id
+                     in ctx.server_locations - done if location_id in self.data.goods and location_id in ctx.locations_info]
+            for good, found in sorted(((good, found) for good, found in goods if good.map == room),
+                                      key=lambda pair: (pair[0].price, pair[0].name)):
+                item, player = ctx.item_names.lookup_in_slot(found.item, found.player), ctx.player_names[found.player]
+                logger.info(f"{good.name}: buy it for {item} ({player})")
+                self.shop_lines.append(shop_line(good.name, item, None if found.player == ctx.slot else player))
+        if self.shop_lines and time.monotonic() - self.shop_line_time >= SHOP_LINE_SECONDS:
+            self.shop_line_time = time.monotonic()
+            await bizhawk.display_message(ctx.bizhawk_ctx, self.shop_lines.pop(0))
 
     async def set_chest_text(self, ctx: BizHawkClientContext, snapshot: Snapshot) -> None:
         """Near a closed chest, the game's reward messages say what the chest really holds (chest_text.py)."""

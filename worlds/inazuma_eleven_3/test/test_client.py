@@ -1,5 +1,6 @@
 from types import SimpleNamespace
-from unittest import TestCase
+from unittest import IsolatedAsyncioTestCase, TestCase
+from unittest.mock import AsyncMock, patch
 
 from worlds.LauncherComponents import components
 
@@ -206,3 +207,45 @@ class TestClient(TestCase):
         inventory[key] = 1  # bought in a shop, never received
         self.assertEqual({key: 0}, key_quantities(bytes(inventory), []))
         self.assertEqual({}, key_quantities(bytes(inventory), [key]))
+
+
+class TestShopList(IsolatedAsyncioTestCase):
+    """The goods still to buy are listed once per visit, one line at a time on the screen."""
+
+    def setUp(self) -> None:
+        self.room = next(good.map for good in TEAM_OGRE_ATTACKS.goods.values())
+        self.goods = {location: good for location, good in TEAM_OGRE_ATTACKS.goods.items() if good.map == self.room}
+        self.client = InazumaEleven3Client()
+        self.ctx = SimpleNamespace(
+            bizhawk_ctx=None, slot=1, player_names={1: "Mark", 2: "Axel"}, checked_locations=set(),
+            locations_checked=set(), server_locations=set(TEAM_OGRE_ATTACKS.goods),
+            locations_info={location: SimpleNamespace(item=7, player=2 if number % 2 else 1)
+                            for number, location in enumerate(sorted(TEAM_OGRE_ATTACKS.goods))},
+            item_names=SimpleNamespace(lookup_in_slot=lambda item, player: "Lamp"))
+
+    async def visit(self, room: str, passes: int, seconds: float = 1.0) -> list[str]:
+        shown = AsyncMock()
+        with patch("worlds._bizhawk.display_message", shown), patch("worlds.inazuma_eleven_3.client.time") as clock:
+            for _ in range(passes):
+                self.now = getattr(self, "now", 100.0) + seconds
+                clock.monotonic.return_value = self.now
+                await self.client.tell_shop(self.ctx, snapshot()._replace(map_code=room.encode() + b"\0"))
+        return [call.args[1] for call in shown.await_args_list]
+
+    async def test_each_good_once_cheapest_first(self) -> None:
+        lines = await self.visit(self.room, 40)
+        self.assertEqual(len(self.goods), len(lines))
+        first = min(self.goods.values(), key=lambda good: (good.price, good.name))
+        self.assertTrue(lines[0].startswith(f"Buy {first.name}: Lamp"))
+        self.assertTrue(any(line.endswith("(Axel)") for line in lines))
+        self.assertFalse(any("Mark" in line for line in lines))
+        self.assertEqual([], await self.visit(self.room, 5))
+
+    async def test_lines_are_spaced_and_stop_at_the_door(self) -> None:
+        self.assertEqual(2, len(await self.visit(self.room, 4, 0.5)))
+        self.assertEqual([], await self.visit("mr02b01", 5))
+        self.assertEqual(len(self.goods), len(await self.visit(self.room, 40)))  # back in the shop: the list again
+
+    async def test_goods_already_bought_are_left_out(self) -> None:
+        self.ctx.checked_locations = set(self.goods)
+        self.assertEqual([], await self.visit(self.room, 5))

@@ -32,7 +32,8 @@ While the client is connected, a chest says which item it really holds and for w
   before playing: if experience was already gained since the game started, it applies after a restart.
 
 - **Shop Checks**: the first purchase of the cheapest goods of each shop sends a check (the client must be running). The
-  shop shows the usual names: the client lists what each good sends when you come in.
+  shop shows the usual names: when you come in, the goods to buy and what each sends are listed on the screen by BizHawk,
+  and in the client.
 
 - **Friendly Matches**: winning against All-Girls, Neo National, Big Waves, Desert Lions or Fire Dragon on the Extra
   Competition Route sends a check. Talk to Mr Firewill, near the entrance of the Raimon dormitory; from chapter 5 on,
