@@ -7,7 +7,7 @@ La liste est celle d'IE1 / IE2, mêmes noms (D21). **Liste finale de la premièr
 |---|---|---|
 | `goal_chapter` | fait | — |
 | `exp_multiplier` | fait, essayé (C37), vu sur un vrai match (C45) | — |
-| `shop_checks` | fait, essayé dans une boutique (C44) | renommer les articles (une écriture ne suffit pas, C47 : il faut intervenir dans le code) (boutiques dans le pack : faites) |
+| `shop_checks` | fait, essayé dans une boutique (C44) ; articles renommés (C104, D50) | — |
 | `progressive_chapters` | fait pour les ch. 2 à 10, **activé par défaut** (D19) ; les neuf attentes essayées avec le client (C59, C76) | — |
 | Dons de l'histoire (lieux) | fait (11 lieux, C56), un don essayé avec le client (C57), ceux du ch. 10 vus en jeu (C77) | — |
 | `death_link` + `death_link_penalty` | fait (#47, D45), essayé dans les deux sens avec un 2e joueur (C93) | essayé aussi sur un Défi au hasard (C94) ; 2e partie de match après une 1re perdue pas vue |

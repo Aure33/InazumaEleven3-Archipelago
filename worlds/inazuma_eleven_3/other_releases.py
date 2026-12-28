@@ -285,3 +285,6 @@ CAPTAIN_PLACES: dict[int, int] = {
     12: 13,
     13: 6,
 }
+
+ADDED_ITEMS: tuple[int, ...] = (46, 968)
+"""Items that have a name in these releases only."""
