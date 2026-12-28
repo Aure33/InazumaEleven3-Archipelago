@@ -5,6 +5,9 @@ This file lists the notable changes to the world. Versions follow `world_version
 
 ## Unreleased
 
+- **Progressive Chapters**: when a chapter opens, BizHawk and the client now say **where the story goes on** (for chapter 2,
+  the Raimon dormitory, even though the game still asks you to go to the pitch), and when you have to leave the map and
+  come back. Works with the seeds already generated.
 - PopTracker pack: the pack to download now shows the **maps of the rooms**; there is nothing to add from your ROM.
 - Fixed: with **Death Link**, a death received in the first half of a match cut in two by a scene (the final) was sent
   back at the end of the match. The second half is now lost at once too, and nothing is sent back.

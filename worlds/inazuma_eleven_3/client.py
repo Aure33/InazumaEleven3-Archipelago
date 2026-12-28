@@ -17,7 +17,7 @@ import worlds._bizhawk as bizhawk
 from worlds._bizhawk.client import BizHawkClient
 
 from . import ram
-from .chapters import reachable_chapter, step_to_write
+from .chapters import open_messages, reachable_chapter, step_to_write
 from .chest_text import WORDS, chest_in_reach, message, player_position, pointer_bytes
 from .death import DeathTracker, lose_writes, match_state, points_left, title_writes
 from .experience import exp_word, needs_patch
@@ -609,9 +609,11 @@ class InazumaEleven3Client(BizHawkClient):
         writes = [(ram.STORY_STEP, story_step.to_bytes(4, "little"), ram.FCRAM)]
         if not await bizhawk.guarded_write(ctx.bizhawk_ctx, writes, guards):
             return snapshot  # a scene is running: try again at the next pass
-        logger.info(f"Chapter {chapter} waits for a Progressive Chapter item." if locked else
-                    f"Chapter {chapter} is open: the story goes on.")
-        # Short: BizHawk cuts what is wider than its window.
-        await bizhawk.display_message(ctx.bizhawk_ctx, f"Chapter {chapter} locked: find the item" if locked
-                                      else f"Chapter {chapter} open")
+        if locked:
+            shown, logged = (f"Chapter {chapter} locked: find the item",
+                             f"Chapter {chapter} waits for a Progressive Chapter item.")
+        else:
+            shown, logged = open_messages(chapter, snapshot.map_code.rstrip(b"\0").decode("ascii", "replace"))
+        logger.info(logged)
+        await bizhawk.display_message(ctx.bizhawk_ctx, shown)
         return snapshot._replace(story_step=story_step)
