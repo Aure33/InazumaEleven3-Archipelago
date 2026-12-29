@@ -7,7 +7,8 @@ Repris de l'outil d'IE2. Seuls des noms officiels anglais et des nombres vont da
 `extract_rom_data.Rom` (coffres, cartes, carte générale, objets, C17–C23) et `story_steps.Story` (matchs, C24).
 Choix (D17–D25) : coffres de l'histoire seulement ; un coffre sans chapitre, d'après la fin, ou d'une région ouverte
 par une scène annexe n'est pas un lieu (D22, D24) ; un coffre d'une région ouverte par une carte de région l'exige
-(D23) ; un coffre derrière une porte exige sa clé.
+(D23) ; un coffre derrière une porte exige sa clé ; un coffre d'un lieu qu'un capitaine ouvre dans les trois versions
+(`captains.py`) est un lieu de l'option captain_chests (D51).
 """
 from __future__ import annotations
 
@@ -15,6 +16,7 @@ import struct
 import sys
 from collections import Counter
 
+from captains import Access, all_releases
 from extract_rom_data import AFTER_ENDING, CATEGORIES, REPO, Rom, read_map_objects
 from level5 import unscramble
 from rom3ds import Game
@@ -145,7 +147,7 @@ def kind_of(number: int, category: int) -> str:
     return KINDS.get(category, CATEGORIES.get(category, "other"))
 
 
-def build(rom: Rom, story: Story) -> str:
+def build(rom: Rom, story: Story, captains: dict[str, Access]) -> str:
     items = rom.items["en"]
     door_keys = {}
     for _, _, key, behind in rom.doors:
@@ -158,6 +160,8 @@ def build(rom: Rom, story: Story) -> str:
         if chest.content is None:
             continue
         requirement = rom.region_requirements.get(chest.maps[0], "")
+        if chest.maps[0] in captains:
+            continue  # ajoutés à la fin : les noms des autres lieux ne changent pas
         if requirement:
             maps_needed = tuple(sorted(requirement.split(", ")))
             if not all(part in region_maps for part in maps_needed):
@@ -169,6 +173,9 @@ def build(rom: Rom, story: Story) -> str:
             maps_needed, chapter = (), chest.chapter
         chests.append((chest, chapter, maps_needed, tuple(sorted(door_keys.get(chest.number, ())))))
 
+    behind_captains = [(chest, captains[chest.maps[0]].chapter, (), tuple(sorted(door_keys.get(chest.number, ()))))
+                       for chest in rom.chests.values() if chest.content is not None and chest.maps[0] in captains]
+
     gifts = gift_rows(rom, story)
     pool_numbers = {chest.content[0] for chest, *_ in chests} | set(REGION_MAPS) | set(DOOR_KEYS)
     pool_numbers |= {number for *_, numbers, _, _, shuffled in gifts if shuffled for number in numbers}
@@ -177,6 +184,12 @@ def build(rom: Rom, story: Story) -> str:
     def item_name(number: int) -> str:
         name = items[number].name
         return f"{name} ({number})" if base_names[name] > 1 else name
+
+    captain_numbers = {chest.content[0] for chest, *_ in behind_captains} - pool_numbers - POINT_ITEMS.keys()
+    taken = {items[n].name for n in pool_numbers if n in items}
+    if any(items[n].name in taken for n in captain_numbers):
+        raise SystemExit("un objet derrière un capitaine porte le nom d'un autre")
+    pool_numbers |= captain_numbers
 
     item_rows = {item_name(n): (n, kind_of(n, items[n].category)) for n in sorted(pool_numbers)
                  if n in items and n not in POINT_ITEMS}
@@ -191,7 +204,8 @@ def build(rom: Rom, story: Story) -> str:
 
     chest_rows = []
     used_names: Counter[str] = Counter()
-    for chest, chapter, maps_needed, keys in sorted(chests, key=lambda row: row[0].number):
+    for chest, chapter, maps_needed, keys in [*sorted(chests, key=lambda row: row[0].number),
+                                              *sorted(behind_captains, key=lambda row: row[0].number)]:
         number, quantity = chest.content
         content = content_name(number, quantity)
         place = rom.map_names.get(chest.maps[0], chest.maps[0])
@@ -200,7 +214,8 @@ def build(rom: Rom, story: Story) -> str:
         if used_names[name] > 1:
             name = f"{name} ({used_names[name]})"
         chest_rows.append((name, chest.number, chest.maps[0], chapter, (content, 1 if number in POINT_ITEMS else quantity),
-                           tuple(item_name(k) for k in keys), maps_needed))
+                           tuple(item_name(k) for k in keys), maps_needed,
+                           tuple(sorted(captains[chest.maps[0]].region_maps)) if chest.maps[0] in captains else None))
 
     match_rows = []
     seen_matches: set[int] = set()
@@ -253,6 +268,9 @@ def build(rom: Rom, story: Story) -> str:
         '    """Keys needed by the locked door on the way (all of them)."""',
         "    region_maps: tuple[str, ...]",
         '    """Region maps that open the chest\'s region on the Japan map (any of them); empty if the story opens it."""',
+        "    captain_maps: tuple[str, ...] | None = None",
+        '    """For a chest that only opens once a captain is beaten (option captain_chests): the region maps needed to reach',
+        '    him, all of them; the releases differ, so these are the needs of all three (research C106)."""',
         "",
         "",
         "class GiftData(NamedTuple):",
@@ -300,8 +318,9 @@ def build(rom: Rom, story: Story) -> str:
         "}",
         "",
         "CHESTS: tuple[ChestData, ...] = (",
-        *[f"    ChestData({name!r}, {number}, {code!r}, {chapter}, {contents!r}, {keys!r}, {maps!r}),"
-          for name, number, code, chapter, contents, keys, maps in chest_rows],
+        *[f"    ChestData({name!r}, {number}, {code!r}, {chapter}, {contents!r}, {keys!r}, {maps!r}"
+          + (f", {captain_maps!r})," if captain_maps is not None else "),")
+          for name, number, code, chapter, contents, keys, maps, captain_maps in chest_rows],
         ")",
         "",
         "CHEST_POSITIONS: dict[int, tuple[float, float]] = {",
@@ -331,7 +350,7 @@ def build(rom: Rom, story: Story) -> str:
 def main(argv: list[str]) -> None:
     with Game() as game:
         rom = Rom(game)
-        content = build(rom, Story(rom))
+        content = build(rom, Story(rom), all_releases(rom))
     if argv[:1] == ["--check"]:
         if not OUTPUT.exists() or OUTPUT.read_text(encoding="utf-8") != content:
             raise SystemExit(f"{OUTPUT} n'est pas à jour : relancer build_world_data.py")

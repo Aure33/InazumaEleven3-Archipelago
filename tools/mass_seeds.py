@@ -34,6 +34,7 @@ def ie_yaml(name: str, rng: random.Random) -> str:
             f"  goal_chapter: {rng.choice([10, 1, rng.randint(1, 10)])}\n"
             f"  progressive_chapters: {rng.choice(['true', 'false'])}\n"
             f"  shop_checks: {rng.choice([0, 0, 8, rng.randint(0, 8)])}\n"
+            f"  captain_chests: {rng.choice(['true', 'false'])}\n"
             f"  friendly_matches: {rng.choice(['true', 'false'])}\n"
             f"  friendly_match_grades: {rng.choice(['off', 'a', 'a_and_s'])}\n"
             f"  friendly_match_extra_teams: {rng.choice(['true', 'false'])}\n"

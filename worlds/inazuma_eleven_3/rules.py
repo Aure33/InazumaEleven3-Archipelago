@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from functools import reduce
+from operator import and_
 from typing import TYPE_CHECKING
 
 from rule_builder.rules import Has, HasAll, HasAny
@@ -15,7 +17,7 @@ if TYPE_CHECKING:
 
 
 def set_all_rules(world: InazumaEleven3World) -> None:
-    for data in included_chests(world.last_chapter):
+    for data in included_chests(world.last_chapter, bool(world.options.captain_chests)):
         rules = []
         if data.keys:
             # A chest behind a locked door: the game checks the key in the bag (research/decisions.md, C21).
@@ -23,9 +25,13 @@ def set_all_rules(world: InazumaEleven3World) -> None:
         if data.region_maps:
             # A chest in a region that only a region map opens on the Japan map (C20, C22, D24).
             rules.append(HasAny(*data.region_maps))
+        if data.captain_maps is not None:
+            # Behind a captain, a side match of any strength: nobody should wait for it (D51).
+            world.get_location(data.name).item_rule = lambda item: not item.advancement
+            if data.captain_maps:
+                rules.append(HasAll(*data.captain_maps))
         if rules:
-            rule = rules[0] if len(rules) == 1 else rules[0] & rules[1]
-            world.set_rule(world.get_location(data.name), rule)
+            world.set_rule(world.get_location(data.name), reduce(and_, rules))
     for name, good in included_shop_goods(world.last_chapter, world.options.shop_checks.value).items():
         location = world.get_location(name)
         # Nothing needed to go on is placed in a shop: when each good goes on sale is not verified.

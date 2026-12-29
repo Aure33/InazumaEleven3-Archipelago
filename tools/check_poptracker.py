@@ -91,13 +91,14 @@ def main() -> int:
                                                      (ShopChecks.range_end, 1, 2, 10)):
             multiworld = setup_multiworld(InazumaEleven3World,
                                           options={"goal": int(goal > 10), "goal_chapter": min(goal, 10), "shop_checks": shop_checks,
-                                                   "friendly_matches": friendly, "friendly_match_grades": grades,
+                                                   "captain_chests": bool(tiers), "friendly_matches": friendly,
+                                                   "friendly_match_grades": grades,
                                                    "friendly_match_extra_teams": bool(tiers),
                                                    "challenge_wins": tiers, "recruits": 10 - tiers if goal % 2 else tiers,
                                                    "special_recruits": bool(tiers)})
             world_names = {location.name for location in multiworld.get_locations(1) if location.address is not None}
             base = {"goalch": goal, "chapter": min(goal, 10), "shopn": shop_checks,
-                    "friendlyn": 1 + grades if friendly else 0,
+                    "captainchests": int(bool(tiers)), "friendlyn": 1 + grades if friendly else 0,
                     "extrateams": int(bool(friendly and tiers)),
                     "challengen": multiworld.worlds[1].fill_slot_data()["challenge_wins"],
                     "recruitn": multiworld.worlds[1].fill_slot_data()["recruits"],
