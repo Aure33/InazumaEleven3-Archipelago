@@ -147,8 +147,9 @@ Premier regard sur les ROM : [research/etude_rom.md](research/etude_rom.md). Dé
     trouvées et corrigées : entrées fermées de Raimon (#95, D48), marchandise des boutiques (#99, C98), mort renvoyée
     après une finale perdue à cause d'une mort reçue (#101, C99). **Il faut une seed neuve.**
   - **Retours d'un testeur, 2026-12-28** (#107, #108, C104, C105, D50) : le client dit où aller quand un chapitre s'ouvre ; dans une
-    boutique, chaque article porte le nom de ce qu'il envoie. Idée notée, pas décidée : une option pour les 28 coffres
-    derrière un capitaine (Hokkaido, Kyoto, Ehime, Umbrella, Royal Academy).
+    boutique, chaque article porte le nom de ce qu'il envoie. Publié dans la `dev`.
+  - **#111 codé** (2026-12-29, C106, D51) : option `captain_chests`, 31 coffres derrière un capitaine (Hokkaido, Kyoto, Ehime, gare
+    d'Inazuma, Umbrella, Royal Academy) ; **pas encore essayé en jeu**, PR en brouillon.
   - **À faire ensuite** : #17, la partie de l'utilisateur avec ses amis, puis v1.0.0 avec son accord ; #10 :
     il ne reste que des adresses que le client n'utilise pas.
 

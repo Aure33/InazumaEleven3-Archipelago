@@ -97,12 +97,13 @@ FRIENDLY_TEAMS: dict[str, FriendlyTeam] = {
     # These two open by beating the one before (research/matchs_amicaux.md, C82).
     "Desert Lions": FriendlyTeam(7, 6),
     "Fire Dragon": FriendlyTeam(8, 6),
-    # Option friendly_match_extra_teams: the captains wait on the map from story step 21100 on (C88). Umbrella, Wild,
-    # Alpine, Cloister, Royal Academy and Kirkwood are behind another captain, hence one chapter more.
+    # Option friendly_match_extra_teams: the captains wait on the map from story step 21100 on (C88). Shuriken (Inazuma
+    # Station is not reached on foot, C96), Wild, Alpine, Cloister, Royal Academy and Kirkwood are behind another captain,
+    # hence one chapter more, and Umbrella behind two.
     "Farm": FriendlyTeam(1, 3, 1),
     "Otaku": FriendlyTeam(2, 3, 1, "Map of Naniwa Land"),
-    "Shuriken": FriendlyTeam(3, 3, 1),
-    "Umbrella": FriendlyTeam(4, 4, 1),
+    "Shuriken": FriendlyTeam(3, 4, 1, "Map of Naniwa Land"),
+    "Umbrella": FriendlyTeam(4, 5, 1, "Map of Naniwa Land"),
     "Mary Times": FriendlyTeam(5, 3, 1, "Map of Okinawa"),
     "Wild": FriendlyTeam(6, 4, 1, "Map of Okinawa"),
     "Brainwashing": FriendlyTeam(9, 3, 1),
@@ -221,6 +222,7 @@ LOCATION_NAME_TO_ID: dict[str, int] = {
 
 LOCATION_NAME_GROUPS: dict[str, set[str]] = {
     "Chests": {data.name for data in CHESTS},
+    "Captain Chests": {data.name for data in CHESTS if data.captain_maps is not None},
     "Story Matches": {data.name for data in STORY_MATCHES},
     "Chapter Completions": {chapter_name(chapter) for chapter in range(1, LAST_CHAPTER + 1)},
     "Story Gifts": {data.name for data in STORY_GIFTS},
@@ -237,8 +239,9 @@ class InazumaEleven3Location(Location):
     game = GAME_NAME
 
 
-def included_chests(goal: int) -> list[ChestData]:
-    return [data for data in CHESTS if data.chapter <= goal]
+def included_chests(goal: int, captains: bool = False) -> list[ChestData]:
+    """`captains`: the option captain_chests, which adds the chests that only a win against a captain opens."""
+    return [data for data in CHESTS if data.chapter <= goal and (captains or data.captain_maps is None)]
 
 
 def included_matches(goal: int) -> list[MatchData]:
@@ -258,9 +261,9 @@ def included_chapter_ends(goal: int, after_story: bool = False) -> list[int]:
 ITEM_NAMES_BY_NUMBER = {number: name for name, (number, _) in ITEMS.items()}
 
 
-def original_contents(goal: int) -> list[str]:
+def original_contents(goal: int, captains: bool = False) -> list[str]:
     """What the original game gives at the included chests and shuffled story gifts."""
-    return ([data.contents[0] for data in included_chests(goal)]
+    return ([data.contents[0] for data in included_chests(goal, captains)]
             + [ITEM_NAMES_BY_NUMBER[number] for gift in included_gifts(goal) if gift.shuffled for number in gift.items])
 
 
@@ -268,7 +271,9 @@ def region_maps_needed(world: InazumaEleven3World) -> list[tuple[str, ...]]:
     """The region maps asked by the included locations: any one of each tuple opens the location (rules.py)."""
     options = world.options
     goal = world.last_chapter
-    needed = [data.region_maps for data in included_chests(goal)]
+    chests = included_chests(goal, bool(options.captain_chests))
+    needed = [data.region_maps for data in chests]
+    needed += [(region_map,) for data in chests for region_map in data.captain_maps or ()]
     needed += [good.region_maps for good in included_shop_goods(goal, options.shop_checks.value).values()]
     needed += [(check.team.region_map,) for check in included_friendlies(
         goal, bool(options.friendly_matches), options.friendly_match_grades.value,
@@ -285,7 +290,7 @@ def create_all_locations(world: InazumaEleven3World) -> None:
         region.locations.append(location)
         return location
 
-    for data in included_chests(goal):
+    for data in included_chests(goal, bool(world.options.captain_chests)):
         add(data.name, data.chapter, LOCATION_NAME_TO_ID[data.name])
     for data in included_matches(goal):
         add(data.name, data.chapter, LOCATION_NAME_TO_ID[data.name])

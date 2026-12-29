@@ -37,7 +37,7 @@ club de Raimon (`mr19b01`) montre l'avancée et permet de rejouer.
 |---|---|---|---|---|
 | 1 | Farm | `mr02b12` | – | |
 | 2 | Otaku | `mr13b02` Naniwa Land | *Map of Naniwa Land* | gare d'Inazuma |
-| 3 | Shuriken | `mr02b07` | à pied | Umbrella |
+| 3 | Shuriken | `mr02b07` gare | battre Otaku (C96) | Umbrella |
 | 4 | Umbrella | `mr08b01` | battre Shuriken | |
 | 5 | Mary Times | `mr15b01` | *Map of Okinawa* | Ehime |
 | 6 | Wild | `mr12b03` | battre Mary Times | |

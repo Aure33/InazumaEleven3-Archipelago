@@ -15,7 +15,8 @@ class WorldContents:
     def check_locations_and_pool(self) -> None:
         goal = self.world.last_chapter
         names = {location.name for location in self.multiworld.get_locations(self.player) if location.address}
-        expected = ({data.name for data in included_chests(goal)} | {data.name for data in included_matches(goal)}
+        captains = bool(self.world.options.captain_chests)
+        expected = ({data.name for data in included_chests(goal, captains)} | {data.name for data in included_matches(goal)}
                     | {f"Chapter {chapter} Complete" for chapter in included_chapter_ends(goal, bool(self.world.options.goal))}
                     | {data.name for data in included_gifts(goal)})
         expected |= set(included_shop_goods(goal, self.world.options.shop_checks.value))
@@ -28,8 +29,10 @@ class WorldContents:
         self.assertEqual(expected, names)
         pool = Counter(item.name for item in self.multiworld.itempool if item.player == self.player)
         self.assertEqual(len(names), sum(pool.values()))
-        self.assertGreaterEqual(pool, Counter(original_contents(goal)))
-        for data in included_chests(goal):
+        self.assertGreaterEqual(pool, Counter(original_contents(goal, captains)))
+        for data in included_chests(goal, captains):
+            for name in data.captain_maps or ():
+                self.assertGreaterEqual(pool[name], 1, data)
             for key in data.keys:
                 self.assertGreaterEqual(pool[key], 1, key)
             if data.region_maps:

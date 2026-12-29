@@ -75,7 +75,7 @@ MAPS = tuple(name for name in KEYS if name.startswith("Map of"))
 
 # One tab per area, chosen by the start of the map code (the same prefixes open the tab when following the player).
 BOARDS = (("Inazuma Town", ("mr01", "mr02")), ("Raimon and Schools", ("mr03", "mr07", "mr08", "mr19")),
-          ("Japan", ("mr09", "mr13", "mr14", "mr15")), ("Tokyo", ("mr20",)),
+          ("Japan", ("mr09", "mr10", "mr11", "mr12", "mr13", "mr14", "mr15")), ("Tokyo", ("mr20",)),
           ("Liocott", ("mr21", "mr22", "mr23", "mr24", "mr25", "mr26", "mr27", "mr28")),
           ("Stadium Ports", ("mr29", "mr30", "mr31", "mr32", "mr33")), ("Other", ("mr88",)))
 COLUMNS, CARD_W, TITLE_H, GAP, PIN, PINS_PER_ROW, ROW_H = 3, 360, 30, 14, 20, 12, 28
@@ -263,8 +263,9 @@ def location(name: str, chapter: int, rules: list[list[str]], map_name: str, spo
 
 
 def chest_rules(data: ChestData) -> list[list[str]]:
-    """The keys of its door (all of them) and, in a region that a map opens, any one of those maps (rules.py)."""
-    keys = [KEYS[key][0] for key in data.keys]
+    """The keys of its door (all of them), the region maps needed to reach the captain who opens the place (all of them) and,
+    in a region that a map opens, any one of those maps (rules.py)."""
+    keys = [KEYS[key][0] for key in (*data.keys, *(data.captain_maps or ()))]
     if not data.region_maps:
         return [keys]
     return [[*keys, KEYS[region_map][0]] for region_map in data.region_maps]
@@ -291,7 +292,8 @@ def build() -> None:
                      "img": f"images/maps/{map_id(title)}.png"})
         for room in rooms_by_board[title].values():
             for data in room:
-                locations.append(location(data.name, data.chapter, chest_rules(data), map_id(title), spots[data.name]))
+                locations.append(location(data.name, data.chapter, chest_rules(data), map_id(title), spots[data.name],
+                                          shown=("captainchests:1",) if data.captain_maps is not None else ()))
 
     (OUT / "images/maps/minimap_slots.json").write_text(json.dumps({"version": 1, "slots": SLOTS}), encoding="utf-8")
     story_board().save(OUT / "images/maps/story.png")
@@ -378,6 +380,7 @@ def build() -> None:
         item_icon(colour, label).save(OUT / f"images/items/{code}.png")
     item_icon((200, 160, 60), "Ch", 24).save(OUT / "images/items/chapter.png")
     item_icon((60, 130, 90), "Sh", 24).save(OUT / "images/items/shopchecks.png")
+    item_icon((130, 90, 50), "CC", 24).save(OUT / "images/items/captainchests.png")
     item_icon((60, 90, 170), "Fr", 24).save(OUT / "images/items/friendly.png")
     item_icon((40, 60, 120), "Fr+", 22).save(OUT / "images/items/extrateams.png")
     item_icon((170, 80, 50), "Wi", 24).save(OUT / "images/items/challenges.png")
@@ -397,6 +400,8 @@ def build() -> None:
          "max_quantity": LAST_CHAPTER + 1, "initial_quantity": LAST_CHAPTER},
         {"name": "Shop checks per shop (option shop_checks)", "type": "consumable", "codes": "shopn",
          "img": "images/items/shopchecks.png", "max_quantity": ShopChecks.range_end, "initial_quantity": 0},
+        {"name": "Chests behind a captain (option captain_chests)", "type": "consumable", "codes": "captainchests",
+         "img": "images/items/captainchests.png", "max_quantity": 1, "initial_quantity": 0},
         {"name": "Friendly matches (0 off, 1 wins, 2 grade A, 3 grade S)", "type": "consumable", "codes": "friendlyn",
          "img": "images/items/friendly.png", "max_quantity": len(FRIENDLY_GRADES), "initial_quantity": 0},
         {"name": "Extra teams (option friendly_match_extra_teams)", "type": "consumable", "codes": "extrateams",
@@ -417,7 +422,7 @@ def build() -> None:
     tabs.append({"title": "Friendly", "content": {"type": "map", "maps": ["friendly"]}})
     tabs.append({"title": "Challenges", "content": {"type": "map", "maps": ["challenges"]}})
     tabs.append({"title": "Recruits", "content": {"type": "map", "maps": ["recruits"]}})
-    grid = [["chapter", *(code for code, _, _ in KEYS.values()), "shopn", "friendlyn", "extrateams", "challengen", "recruitn",
+    grid = [["chapter", *(code for code, _, _ in KEYS.values()), "shopn", "captainchests", "friendlyn", "extrateams", "challengen", "recruitn",
              "captains", "followmap"]]
     files = {
         "manifest.json": {
@@ -477,6 +482,7 @@ function onClear(slot_data)
     end
     if slot_data["goal_chapter"] ~= nil then set_count("goalch", slot_data["goal_chapter"] + (slot_data["goal"] or 0)) end
     set_count("shopn", slot_data["shop_checks"] or 0)
+    set_count("captainchests", slot_data["captain_chests"] or 0)
     local friendly = 0
     if (slot_data["friendly_matches"] or 0) ~= 0 then friendly = 1 + (slot_data["friendly_match_grades"] or 0) end
     set_count("friendlyn", friendly)

@@ -69,9 +69,10 @@ class InazumaEleven3World(World):
 
     def create_items(self) -> None:
         goal = self.last_chapter
-        contents = locations.original_contents(goal)
+        captains = bool(self.options.captain_chests)
+        contents = locations.original_contents(goal, captains)
         # Keys needed by the included chests but not found in them (bought in shops in the game).
-        for data in locations.included_chests(goal):
+        for data in locations.included_chests(goal, captains):
             for key in data.keys:
                 if key not in contents:
                     contents.append(key)
@@ -102,6 +103,7 @@ class InazumaEleven3World(World):
         return {"goal": self.options.goal.value, "goal_chapter": goal, "goal_story_step": locations.chapter_end_step(goal),
                 # The client holds each new chapter until its Progressive Chapter item is received (chapters.py).
                 "progressive_chapters": self.options.progressive_chapters.value,
+                "captain_chests": self.options.captain_chests.value,
                 "exp_multiplier": self.options.exp_multiplier.value,
                 "shop_checks": self.options.shop_checks.value,
                 "friendly_matches": self.options.friendly_matches.value,

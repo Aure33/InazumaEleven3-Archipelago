@@ -12,6 +12,7 @@ La liste est celle d'IE1 / IE2, mêmes noms (D21). **Liste finale de la premièr
 | Dons de l'histoire (lieux) | fait (11 lieux, C56), un don essayé avec le client (C57), ceux du ch. 10 vus en jeu (C77) | — |
 | `death_link` + `death_link_penalty` | fait (#47, D45), essayé dans les deux sens avec un 2e joueur (C93) | essayé aussi sur un Défi au hasard (C94) ; 2e partie de match après une 1re perdue pas vue |
 | `friendly_matches` + `friendly_match_grades` | fait pour 5 équipes (D35), essayé avec le client (C83) | équipes à objet et à ticket ([matchs_amicaux.md](matchs_amicaux.md)) |
+| `captain_chests` | codé (C106, D51), pas encore essayé en jeu | battre un capitaine, ouvrir un coffre derrière lui |
 | `friendly_match_extra_teams` | fait (D41), essayé avec le client (C94) | – |
 | `challenge_wins` | fait (D36), essayé avec le client (C94) | – |
 | `recruits` + `special_recruits` | fait (D37, D40), essayé avec le client (C94) | un capitaine recruté pas vu |

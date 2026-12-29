@@ -5,6 +5,11 @@ This file lists the notable changes to the world. Versions follow `world_version
 
 ## Unreleased
 
+- New option **Captain Chests** (off by default): the 31 chests of Hokkaido, Kyoto, Ehime, Inazuma Station, Umbrella Junior
+  High and Royal Academy become checks. These places open once you beat a captain of the Exhibition Route. Nothing needed
+  to go on is placed there. Needs a new seed, and the new PopTracker pack.
+- Fixed: with **Friendly Match Extra Teams**, the captains of Shuriken and Umbrella were expected without the Map of Naniwa
+  Land. Nothing needed is ever placed there, so no seed was blocked.
 - **Shop Checks**: in a shop, each good still to buy now shows **what it sends and to whom** in place of its name, as in
   the first two games. Works with the seeds already generated.
 - **Progressive Chapters**: when a chapter opens, BizHawk and the client now say **where the story goes on** (for chapter 2,

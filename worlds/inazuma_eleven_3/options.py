@@ -84,6 +84,16 @@ class ShopChecks(Range):
     default = 0
 
 
+class CaptainChests(Toggle):
+    """
+    Adds the 31 chests of six places of Japan that open once you beat a captain of the Exhibition Route: Hokkaido (12),
+    Kyoto (7), Ehime (5), Inazuma Station (3), Umbrella Junior High (3) and Royal Academy (1). The captains wait on the
+    map from chapter 2 on. Nothing needed to go on is placed there. Off: these chests keep their own items.
+    """
+
+    display_name = "Captain Chests"
+
+
 class FriendlyMatches(Toggle):
     """
     Winning a friendly match of the Extra Competition Route (offered by Mr Firewill in the Raimon dormitory) sends a
@@ -167,6 +177,7 @@ class InazumaEleven3Options(PerGameCommonOptions):
     progressive_chapters: ProgressiveChapters
     exp_multiplier: ExpMultiplier
     shop_checks: ShopChecks
+    captain_chests: CaptainChests
     friendly_matches: FriendlyMatches
     friendly_match_grades: FriendlyMatchGrades
     friendly_match_extra_teams: FriendlyMatchExtraTeams

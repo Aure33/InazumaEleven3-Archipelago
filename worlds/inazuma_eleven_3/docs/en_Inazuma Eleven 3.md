@@ -35,6 +35,13 @@ While the client is connected, a chest says which item it really holds and for w
   shop shows, in place of the name of a good still to buy, what it sends and to whom; once bought, the good has its own
   name again. The client also lists them when you come in.
 
+- **Captain Chests**: adds the 31 chests of six places that only open once you beat a captain waiting on the map: Hokkaido,
+  Kyoto, Ehime, Inazuma Station, Umbrella Junior High and Royal Academy. Which captain opens which place depends on your
+  release. In *Team Ogre Attacks!*: Brainwashing (near the Football Federation Building, in Tokyo) opens Hokkaido, Otaku
+  (Naniwa Land) opens Inazuma Station, Shuriken (Inazuma Station) opens Umbrella, Occult (Nara) opens Kyoto, Cloister
+  Divinity (Kyoto) opens Royal Academy and Mary Times (Okinawa) opens Ehime. Nothing needed to go on is placed there.
+  Without the option, these chests keep their own items.
+
 - **Friendly Matches**: winning against All-Girls, Neo National, Big Waves, Desert Lions or Fire Dragon on the Extra
   Competition Route sends a check. Talk to Mr Firewill, near the entrance of the Raimon dormitory; from chapter 5 on,
   go back to Japan. Desert Lions and Fire Dragon open by beating the team before them. **Friendly Match Grades** adds

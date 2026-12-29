@@ -79,6 +79,9 @@ class TestExtraTeams(WorldContents, InazumaEleven3TestBase):
 
     def test_captain_behind_a_region_map(self) -> None:
         self.collect(self.get_items_by_name("Progressive Chapter"))
+        self.assertTrue(self.can_reach_location("Friendly Match - Farm"))
+        self.assertFalse(self.can_reach_location("Friendly Match - Shuriken"))
+        self.collect(self.world.create_item("Map of Naniwa Land"))
         self.assertTrue(self.can_reach_location("Friendly Match - Shuriken"))
         self.assertFalse(self.can_reach_location("Friendly Match - Royal Academy"))
         self.collect(self.world.create_item("Map of Nara"))
