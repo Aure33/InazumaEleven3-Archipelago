@@ -149,7 +149,8 @@ Premier regard sur les ROM : [research/etude_rom.md](research/etude_rom.md). Dé
   - **Retours d'un testeur, 2026-12-28** (#107, #108, C104, C105, D50) : le client dit où aller quand un chapitre s'ouvre ; dans une
     boutique, chaque article porte le nom de ce qu'il envoie. Publié dans la `dev`.
   - **#111 codé** (2026-12-29, C106, D51) : option `captain_chests`, 31 coffres derrière un capitaine (Hokkaido, Kyoto, Ehime, gare
-    d'Inazuma, Umbrella, Royal Academy) ; **pas encore essayé en jeu**, PR en brouillon.
+    d'Inazuma, Umbrella, Royal Academy) ; essayé en jeu avec
+    le vrai client : Brainwashing battu, Hokkaido ouvert, ses 12 coffres envoyés (C107).
   - **À faire ensuite** : #17, la partie de l'utilisateur avec ses amis, puis v1.0.0 avec son accord ; #10 :
     il ne reste que des adresses que le client n'utilise pas.
 
