@@ -5,6 +5,8 @@ This file lists the notable changes to the world. Versions follow `world_version
 
 ## Unreleased
 
+- PopTracker pack: a new counter, next to the chapter reached, shows how many **Progressive Chapter** items you received.
+  Works with the seeds already generated.
 - New option **Captain Chests** (off by default): the 31 chests of Hokkaido, Kyoto, Ehime, Inazuma Station, Umbrella Junior
   High and Royal Academy become checks. These places open once you beat a captain of the Exhibition Route. Nothing needed
   to go on is placed there. Tried in game in Hokkaido. Needs a new seed, and the new PopTracker pack.

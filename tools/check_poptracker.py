@@ -5,7 +5,8 @@ the world's. Then, for each of the 512 sets of
 keys and region maps, the locations the world can reach are compared with the ones the pack shows as available, with
 the story chapter set to the goal (PopTracker rules: any rule of the list, each rule a comma-separated list of codes that
 are all needed). The same with every key and each number of Progressive Chapter items: the pack is given the chapter the
-client sends for it (chapters.reachable_chapter). Also checked: the location ids of scripts/mapping.lua and the item codes.
+client sends for it (chapters.reachable_chapter). Also checked: the location ids of scripts/mapping.lua, the item codes, and
+that the Progressive Chapter items are counted and shown.
 Run after tools/build_poptracker.py, with the Python of the Archipelago clone:
     ~/Coding/ArchipelagoRom/Archipelago/.venv/bin/python tools/check_poptracker.py
 """
@@ -75,6 +76,16 @@ def main() -> int:
     item_mapping, location_mapping = mappings()
     if set(item_mapping) != {ITEM_NAME_TO_ID[name] for name in PROGRESSION_ITEMS}:
         errors.append(f"ITEM_MAPPING: {sorted(item_mapping)}")
+    if f"CHAPTER_ITEM_ID = {ITEM_NAME_TO_ID[PROGRESSIVE_CHAPTER]}\n" not in (PACK / "scripts/mapping.lua").read_text():
+        errors.append("CHAPTER_ITEM_ID: not the id of the Progressive Chapter item")
+    counter = next((item for item in json.loads((PACK / "items/items.json").read_text())
+                    if item["codes"] == "progchapter"), {})
+    if counter.get("max_quantity") != items_needed(10):
+        errors.append(f"Progressive Chapter counter: {counter}")
+    layouts = json.loads((PACK / "layouts/tracker.json").read_text())
+    for grid in (layouts["tracker_default"]["content"][0], layouts["tracker_broadcast"]):
+        if not any("progchapter" in row for row in grid["rows"]):
+            errors.append("Progressive Chapter counter: not in the layout")
     code_of = {name: item_mapping[ITEM_NAME_TO_ID[name]] for name in PROGRESSION_ITEMS}
     for location_id, name in location_mapping.items():
         if LOCATION_NAME_TO_ID.get(name) != location_id:
